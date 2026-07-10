@@ -1,0 +1,17 @@
+{
+  "name": "memora",
+  "private": true,
+  "workspaces": [
+    "app/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build"
+  },
+  "author": "jfachard",
+  "license": "ISC",
+  "devDependencies": {
+    "turbo": "^2.10.3"
+  }
+}
