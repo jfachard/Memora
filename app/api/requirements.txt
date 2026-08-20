@@ -1,8 +1,8 @@
 fastapi
 uvicorn[standard]
 motor
-pydantic
+pydantic[email]
 pydantic-settings
 python-jose[cryptography]
-passlib[bcrypt]
 python-dotenv
+bcrypt
