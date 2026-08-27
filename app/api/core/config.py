@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings
+from typing import Optional
 
 class Settings(BaseSettings):
     mongodb_url: str
@@ -6,7 +7,7 @@ class Settings(BaseSettings):
     jwt_secret: str
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60
-    cloudinary_url: str
+    cloudinary_url: Optional[str] = None
 
     class Config:
         env_file = ".env"
