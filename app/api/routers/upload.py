@@ -11,3 +11,11 @@ async def upload_image(
     current_user: dict = Depends(get_current_user),
 ):
     return await upload_service.upload_image(file, current_user["sub"])
+
+
+@router.post("/pdf")
+async def upload_pdf(
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user),
+):
+    return await upload_service.upload_pdf(file, current_user["sub"])

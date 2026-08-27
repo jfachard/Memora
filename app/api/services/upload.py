@@ -1,13 +1,20 @@
 import asyncio
+import uuid
 from urllib.parse import urlparse
 from fastapi import HTTPException, UploadFile, status
 import cloudinary
 import cloudinary.uploader
+from supabase import create_client, Client
 from core.config import settings
 
 MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
+
+MAX_PDF_SIZE = 20 * 1024 * 1024  # 20MB
+ALLOWED_PDF_CONTENT_TYPES = {"application/pdf", "application/x-pdf"}
+
+_supabase: Client | None = None
 
 
 def _detect_image_type(data: bytes) -> str | None:
@@ -81,3 +88,73 @@ async def upload_image(file: UploadFile, user_id: str) -> dict:
         )
 
     return {"url": result["secure_url"]}
+
+
+def _get_supabase() -> Client:
+    global _supabase
+    if not settings.supabase_url or not settings.supabase_key:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="SUPABASE_URL / SUPABASE_KEY is not configured",
+        )
+    if _supabase is None:
+        _supabase = create_client(settings.supabase_url, settings.supabase_key)
+    return _supabase
+
+
+def _upload_pdf_bytes(contents: bytes, path: str) -> str:
+    client = _get_supabase()
+    bucket = client.storage.from_(settings.supabase_bucket)
+    bucket.upload(
+        path=path,
+        file=contents,
+        file_options={
+            "content-type": "application/pdf",
+            "upsert": "true",
+        },
+    )
+    return client.storage.from_(settings.supabase_bucket).get_public_url(path).rstrip("?")
+
+
+async def upload_pdf(file: UploadFile, user_id: str) -> dict:
+    _get_supabase()
+
+    filename = (file.filename or "").lower()
+    extension = filename[filename.rfind("."):] if "." in filename else ""
+    content_type = (file.content_type or "").lower()
+
+    if extension != ".pdf" or (
+        content_type and content_type not in ALLOWED_PDF_CONTENT_TYPES | {"application/octet-stream"}
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid file type. Allowed: pdf",
+        )
+
+    contents = await file.read(MAX_PDF_SIZE + 1)
+    if not contents:
+        raise HTTPException(status_code=400, detail="Empty file")
+    if len(contents) > MAX_PDF_SIZE:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="File too large. Max size is 20MB",
+        )
+    if not contents.startswith(b"%PDF"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid file type. Allowed: pdf",
+        )
+
+    path = f"{user_id}/{uuid.uuid4()}.pdf"
+    try:
+        url = await asyncio.to_thread(_upload_pdf_bytes, contents, path)
+    except HTTPException:
+        raise
+    except Exception as e:
+        print(f"Supabase upload failed: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="PDF upload failed",
+        )
+
+    return {"url": url}

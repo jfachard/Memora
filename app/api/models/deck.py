@@ -8,6 +8,7 @@ class DeckModel(BaseModel):
     title: str
     category: str
     tags: list[str] = []
+    source_pdf_url: Optional[str] = None
     is_archived: bool = False
     created_at: datetime = Field(default_factory=datetime.utcnow)
     updated_at: datetime = Field(default_factory=datetime.utcnow)

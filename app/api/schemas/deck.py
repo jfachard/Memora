@@ -50,3 +50,4 @@ class UpdateDeckSchema(BaseModel):
     title: Optional[str] = None
     categories: Optional[list[DeckCategory]] = None
     tags: Optional[list[str]] = None
+    source_pdf_url: Optional[str] = None

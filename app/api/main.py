@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from db.mongodb import connect_db, close_db
 from routers import auth, decks, cards, upload
 
-app = FastAPI(title="Memora API", version="0.1.0")
+app = FastAPI(title="Memora API", version="0.1.0", redirect_slashes=False)
 
 # Register the router — equivalent of AuthModule in app.module.ts
 app.include_router(auth.router)
@@ -21,3 +21,15 @@ async def shutdown():
 @app.get("/")
 async def root():
     return {"message": "Memora API is running 🧠"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        "main:app",
+        host="127.0.0.1",
+        port=8000,
+        reload=True,
+        reload_excludes=["venv*", "**/venv/**", "*.pyc"],
+    )

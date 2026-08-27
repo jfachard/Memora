@@ -18,6 +18,7 @@ async def create_deck(data: CreateDeckSchema, user_id: str) -> dict:
         "title": data.title,
         "categories": [c.value for c in data.categories],
         "tags": data.tags,
+        "source_pdf_url": None,
         "is_archived": False,
         "created_at": datetime.now(timezone.utc),
         "updated_at": datetime.now(timezone.utc),
