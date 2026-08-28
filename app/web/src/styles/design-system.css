@@ -1,0 +1,617 @@
+/**
+ * Memora design system — Direction 1A (Quiet)
+ * Source: Memora.dc.html tokens & component specs
+ */
+
+:root {
+  /* Color — core */
+  --memora-paper: #f6f4ef;
+  --memora-surface: #ffffff;
+  --memora-ink: #211e19;
+  --memora-muted: #8c8578;
+  --memora-accent: #4f7a66;
+  --memora-accent-ink: #3c5e4f;
+  --memora-accent-soft: #e6ede8;
+  --memora-danger: #b0573e;
+  --memora-warn: #8c7a2f;
+
+  /* Color — extended UI */
+  --memora-chrome: #efede8;
+  --memora-progress-track: #e4e0d7;
+  --memora-progress-bg: #efebe3;
+  --memora-mastery-muted: #a9c3b5;
+  --memora-learning-bg: #f2ecd6;
+  --memora-new-bg: #f1efe9;
+  --memora-tab-inactive: #b7b1a4;
+  --memora-good-hint: #5e8270;
+  --memora-dot-muted: #d8d3c7;
+  --memora-canvas: #e7e4dc;
+
+  /* Borders & overlays */
+  --memora-border: rgb(33 30 25 / 0.08);
+  --memora-border-strong: rgb(33 30 25 / 0.14);
+  --memora-border-subtle: rgb(33 30 25 / 0.07);
+  --memora-border-accent: rgb(79 122 102 / 0.2);
+  --memora-border-accent-soft: rgb(79 122 102 / 0.25);
+  --memora-border-dashed: rgb(33 30 25 / 0.18);
+
+  /* Heatmap scale (0 → 20+ reviews / day) */
+  --memora-heat-0: #e9e5dc;
+  --memora-heat-1: #cbe0d4;
+  --memora-heat-2: #9dc4b0;
+  --memora-heat-3: #6fa589;
+  --memora-heat-4: #4f7a66;
+
+  /* Radius */
+  --memora-radius-btn: 9px;
+  --memora-radius-btn-lg: 11px;
+  --memora-radius-nav: 8px;
+  --memora-radius-card: 14px;
+  --memora-radius-sheet: 18px;
+  --memora-radius-pill: 9999px;
+  --memora-radius-heat: 3px;
+
+  /* Shadow — soft stack */
+  --memora-shadow-stack:
+    0 1px 2px rgb(33 30 25 / 0.04),
+    0 14px 30px -22px rgb(33 30 25 / 0.22);
+  --memora-shadow-raised:
+    0 2px 4px rgb(33 30 25 / 0.05),
+    0 24px 50px -24px rgb(33 30 25 / 0.3);
+  --memora-shadow-frame:
+    0 2px 4px rgb(33 30 25 / 0.05),
+    0 30px 70px -36px rgb(33 30 25 / 0.4);
+  --memora-shadow-accent: 0 10px 22px -10px rgb(79 122 102 / 0.6);
+
+  /* Motion */
+  --memora-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --memora-duration-flip: 550ms;
+  --memora-duration-progress: 400ms;
+
+  /* Typography */
+  --memora-font-sans: var(--font-sans), "Hanken Grotesk", system-ui, sans-serif;
+  --memora-font-display: var(--font-display), "Newsreader", serif;
+  --memora-font-mono: ui-monospace, Menlo, monospace;
+
+  --memora-text-kicker: 10px;
+  --memora-text-xs: 11px;
+  --memora-text-sm: 12px;
+  --memora-text-base: 13px;
+  --memora-text-md: 14px;
+  --memora-text-lg: 15px;
+  --memora-text-xl: 19px;
+  --memora-text-2xl: 22px;
+  --memora-text-3xl: 32px;
+  --memora-text-display: 40px;
+
+  /* Spacing — 4pt base */
+  --memora-space-1: 4px;
+  --memora-space-2: 8px;
+  --memora-space-3: 12px;
+  --memora-space-4: 16px;
+  --memora-space-5: 20px;
+  --memora-space-6: 24px;
+  --memora-space-8: 32px;
+  --memora-space-10: 40px;
+
+  /* Layout */
+  --memora-app-bar-height: 66px;
+  --memora-page-padding-x: 36px;
+  --memora-content-max: 1320px;
+}
+
+/* ——— Base ——— */
+
+.memora-app,
+.memora-app body {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.memora-app *,
+.memora-app *::before,
+.memora-app *::after {
+  box-sizing: border-box;
+}
+
+.memora-body {
+  background: var(--memora-paper);
+  color: var(--memora-ink);
+  font-family: var(--memora-font-sans);
+  font-size: var(--memora-text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ——— Typography ——— */
+
+.memora-display {
+  font-family: var(--memora-font-display);
+  font-weight: 300;
+  color: var(--memora-ink);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.memora-display-lg {
+  font-size: var(--memora-text-3xl);
+}
+
+.memora-display-xl {
+  font-size: var(--memora-text-display);
+  line-height: 1;
+}
+
+.memora-heading {
+  font-family: var(--memora-font-display);
+  font-weight: 400;
+  color: var(--memora-ink);
+  line-height: 1.1;
+}
+
+.memora-kicker {
+  font-family: var(--memora-font-mono);
+  font-size: var(--memora-text-kicker);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--memora-muted);
+}
+
+.memora-kicker-accent {
+  color: var(--memora-accent);
+}
+
+.memora-text-muted {
+  color: var(--memora-muted);
+}
+
+.memora-text-accent {
+  color: var(--memora-accent);
+}
+
+.memora-text-accent-ink {
+  color: var(--memora-accent-ink);
+}
+
+.memora-text-danger {
+  color: var(--memora-danger);
+}
+
+/* ——— Surfaces ——— */
+
+.memora-surface {
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border);
+  border-radius: var(--memora-radius-card);
+  box-shadow: var(--memora-shadow-stack);
+}
+
+.memora-surface-hero {
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border);
+  border-left: 3px solid var(--memora-accent);
+  border-radius: var(--memora-radius-sheet);
+  box-shadow:
+    0 1px 2px rgb(33 30 25 / 0.04),
+    0 18px 40px -24px rgb(33 30 25 / 0.28);
+}
+
+.memora-surface-sheet {
+  border-radius: var(--memora-radius-sheet);
+  box-shadow: var(--memora-shadow-raised);
+}
+
+/* ——— Buttons ——— */
+
+.memora-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--memora-space-2);
+  font-family: var(--memora-font-sans);
+  font-size: var(--memora-text-md);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--memora-radius-btn-lg);
+  padding: 13px 20px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.15s var(--memora-ease),
+    border-color 0.15s var(--memora-ease),
+    color 0.15s var(--memora-ease),
+    box-shadow 0.15s var(--memora-ease);
+}
+
+.memora-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.memora-btn-primary {
+  background: var(--memora-accent);
+  color: var(--memora-surface);
+  box-shadow: var(--memora-shadow-accent);
+}
+
+.memora-btn-primary:hover:not(:disabled) {
+  background: #466d5b;
+}
+
+.memora-btn-secondary {
+  background: var(--memora-surface);
+  color: var(--memora-ink);
+  border-color: var(--memora-border-strong);
+}
+
+.memora-btn-secondary:hover:not(:disabled) {
+  background: var(--memora-chrome);
+}
+
+.memora-btn-ink {
+  background: var(--memora-ink);
+  color: var(--memora-surface);
+}
+
+.memora-btn-ink:hover:not(:disabled) {
+  background: #2f2b25;
+}
+
+.memora-btn-lg {
+  padding: 15px 30px;
+  font-size: var(--memora-text-md);
+}
+
+.memora-btn-block {
+  width: 100%;
+}
+
+/* ——— Form ——— */
+
+.memora-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-2);
+}
+
+.memora-label {
+  font-size: var(--memora-text-sm);
+  font-weight: 600;
+  color: var(--memora-ink);
+}
+
+.memora-input {
+  width: 100%;
+  font-family: var(--memora-font-sans);
+  font-size: var(--memora-text-md);
+  color: var(--memora-ink);
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border-strong);
+  border-radius: var(--memora-radius-btn-lg);
+  padding: 12px 14px;
+  outline: none;
+  transition:
+    border-color 0.15s var(--memora-ease),
+    box-shadow 0.15s var(--memora-ease);
+}
+
+.memora-input::placeholder {
+  color: var(--memora-muted);
+}
+
+.memora-input:focus {
+  border-color: var(--memora-accent);
+  box-shadow: 0 0 0 3px rgb(79 122 102 / 0.15);
+}
+
+.memora-input-error {
+  border-color: var(--memora-danger);
+}
+
+.memora-field-error {
+  font-size: var(--memora-text-sm);
+  color: var(--memora-danger);
+}
+
+/* ——— Pills & badges ——— */
+
+.memora-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--memora-text-xs);
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: var(--memora-radius-pill);
+  line-height: 1.2;
+}
+
+.memora-pill-due {
+  color: var(--memora-accent-ink);
+  background: var(--memora-accent-soft);
+  border: 1px solid var(--memora-border-accent);
+}
+
+.memora-pill-mastered {
+  color: var(--memora-accent-ink);
+  background: var(--memora-accent-soft);
+}
+
+.memora-pill-learning {
+  color: var(--memora-warn);
+  background: var(--memora-learning-bg);
+}
+
+.memora-pill-new {
+  color: var(--memora-muted);
+  background: var(--memora-new-bg);
+}
+
+.memora-pill-streak {
+  color: var(--memora-accent-ink);
+  background: var(--memora-accent-soft);
+  border: 1px solid var(--memora-border-accent);
+  padding: 6px 12px;
+  font-size: var(--memora-text-sm);
+}
+
+/* ——— Nav ——— */
+
+.memora-nav-link {
+  font-size: var(--memora-text-base);
+  font-weight: 500;
+  color: var(--memora-muted);
+  padding: 6px 12px;
+  border-radius: var(--memora-radius-nav);
+  text-decoration: none;
+  transition: background-color 0.15s var(--memora-ease);
+}
+
+.memora-nav-link:hover {
+  color: var(--memora-ink);
+}
+
+.memora-nav-link-active {
+  font-weight: 600;
+  color: var(--memora-ink);
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border);
+}
+
+/* ——— Progress ——— */
+
+.memora-progress {
+  height: 6px;
+  background: var(--memora-progress-track);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.memora-progress-bar {
+  height: 100%;
+  background: var(--memora-accent);
+  border-radius: 4px;
+  transition: width var(--memora-duration-progress) var(--memora-ease);
+}
+
+.memora-mastery-track {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--memora-progress-bg);
+  overflow: hidden;
+}
+
+.memora-mastery-bar {
+  height: 100%;
+  background: var(--memora-accent);
+}
+
+.memora-mastery-bar-muted {
+  background: var(--memora-mastery-muted);
+}
+
+/* ——— Auth layout (web) ——— */
+
+.memora-auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--memora-space-6) var(--memora-space-4);
+  background: var(--memora-paper);
+}
+
+.memora-auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border);
+  border-radius: var(--memora-radius-sheet);
+  box-shadow: var(--memora-shadow-raised);
+  padding: var(--memora-space-8) var(--memora-space-6);
+}
+
+.memora-auth-header {
+  margin-bottom: var(--memora-space-6);
+  text-align: center;
+}
+
+.memora-auth-title {
+  font-family: var(--memora-font-display);
+  font-weight: 300;
+  font-size: var(--memora-text-3xl);
+  line-height: 1.1;
+  color: var(--memora-ink);
+  margin: var(--memora-space-2) 0 0;
+}
+
+.memora-auth-subtitle {
+  margin-top: var(--memora-space-2);
+  font-size: var(--memora-text-md);
+  color: var(--memora-muted);
+}
+
+.memora-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-4);
+}
+
+.memora-auth-footer {
+  margin-top: var(--memora-space-6);
+  text-align: center;
+  font-size: var(--memora-text-sm);
+  color: var(--memora-muted);
+}
+
+.memora-auth-footer a {
+  color: var(--memora-accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.memora-auth-footer a:hover {
+  color: var(--memora-accent);
+}
+
+/* ——— Logo mark ——— */
+
+.memora-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: var(--memora-text-lg);
+  letter-spacing: 0.02em;
+  color: var(--memora-ink);
+  text-decoration: none;
+}
+
+.memora-logo-icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ——— App chrome ——— */
+
+.memora-app-bar {
+  height: var(--memora-app-bar-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--memora-page-padding-x);
+  gap: 28px;
+  background: var(--memora-paper);
+  border-bottom: 1px solid var(--memora-border-subtle);
+}
+
+.memora-page {
+  padding: 38px var(--memora-page-padding-x) 44px;
+}
+
+.memora-container {
+  max-width: var(--memora-content-max);
+  margin: 0 auto;
+}
+
+/* ——— Flashcard (review) ——— */
+
+.memora-flashcard {
+  perspective: 1600px;
+  cursor: pointer;
+}
+
+.memora-flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--memora-duration-flip) var(--memora-ease);
+}
+
+.memora-flashcard-flipped .memora-flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.memora-flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--memora-radius-sheet);
+  padding: 38px 44px;
+  display: flex;
+  flex-direction: column;
+}
+
+.memora-flashcard-front {
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border);
+  border-left: 3px solid var(--memora-accent);
+  box-shadow: var(--memora-shadow-raised);
+  justify-content: space-between;
+}
+
+.memora-flashcard-back {
+  transform: rotateY(180deg);
+  background: var(--memora-accent);
+  color: var(--memora-surface);
+  box-shadow: 0 24px 50px -24px rgb(79 122 102 / 0.55);
+  justify-content: center;
+}
+
+/* ——— Grade buttons ——— */
+
+.memora-grade-row {
+  display: flex;
+  gap: var(--memora-space-3);
+  flex-wrap: wrap;
+}
+
+.memora-grade-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 108px;
+  padding: 13px 26px;
+  border-radius: var(--memora-radius-card);
+  border: 1px solid var(--memora-border-strong);
+  background: var(--memora-surface);
+  cursor: pointer;
+  font-family: var(--memora-font-sans);
+}
+
+.memora-grade-btn-again {
+  color: var(--memora-danger);
+}
+
+.memora-grade-btn-good {
+  background: var(--memora-accent-soft);
+  border-color: var(--memora-border-accent-soft);
+  color: var(--memora-accent-ink);
+}
+
+.memora-grade-btn-easy {
+  background: var(--memora-accent);
+  border-color: var(--memora-accent);
+  color: var(--memora-surface);
+  box-shadow: var(--memora-shadow-accent);
+}
+
+.memora-grade-interval {
+  font-size: var(--memora-text-xs);
+  font-weight: 500;
+  color: var(--memora-muted);
+}
+
+.memora-grade-btn-easy .memora-grade-interval {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.memora-grade-btn-good .memora-grade-interval {
+  color: var(--memora-good-hint);
+}

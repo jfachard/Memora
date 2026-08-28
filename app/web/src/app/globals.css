@@ -1,26 +1,33 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/design-system.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Memora palette → Tailwind utilities (bg-paper, text-accent, etc.) */
+  --color-paper: var(--memora-paper);
+  --color-surface: var(--memora-surface);
+  --color-ink: var(--memora-ink);
+  --color-muted: var(--memora-muted);
+  --color-accent: var(--memora-accent);
+  --color-accent-ink: var(--memora-accent-ink);
+  --color-accent-soft: var(--memora-accent-soft);
+  --color-danger: var(--memora-danger);
+  --color-warn: var(--memora-warn);
+  --color-chrome: var(--memora-chrome);
+  --color-learning-bg: var(--memora-learning-bg);
+  --color-new-bg: var(--memora-new-bg);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  --radius-btn: var(--memora-radius-btn);
+  --radius-btn-lg: var(--memora-radius-btn-lg);
+  --radius-card: var(--memora-radius-card);
+  --radius-sheet: var(--memora-radius-sheet);
+  --radius-pill: var(--memora-radius-pill);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --shadow-stack: var(--memora-shadow-stack);
+  --shadow-raised: var(--memora-shadow-raised);
+  --shadow-accent: var(--memora-shadow-accent);
+  --shadow-frame: var(--memora-shadow-frame);
+
+  --font-sans: var(--memora-font-sans);
+  --font-display: var(--memora-font-display);
+  --font-mono: var(--memora-font-mono);
 }
