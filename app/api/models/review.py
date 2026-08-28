@@ -6,6 +6,7 @@ class ReviewStateModel(BaseModel):
     id: Optional[str] = Field(default=None, alias="_id")
     card_id: str
     user_id: str
+    deck_id: Optional[str] = None
     ease_factor: float = 2.5
     interval: int = 0
     repetitions: int = 0

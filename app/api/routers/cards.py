@@ -6,7 +6,7 @@ from core.dependencies import get_current_user
 router = APIRouter(prefix="/decks/{deck_id}/cards", tags=["cards"])
 
 
-@router.post("/")
+@router.post("")
 async def create_card(
     deck_id: str,
     data: CreateCardSchema,
@@ -15,7 +15,7 @@ async def create_card(
     return await card_service.create_card(deck_id, data, current_user["sub"])
 
 
-@router.get("/")
+@router.get("")
 async def get_cards(
     deck_id: str,
     current_user: dict = Depends(get_current_user),
