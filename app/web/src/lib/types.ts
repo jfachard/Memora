@@ -52,3 +52,18 @@ export type DashboardDeck = Deck & {
   new: number;
   mastery_pct: number;
 };
+
+export type Card = {
+  _id: string;
+  deck_id: string;
+  front_text: string;
+  back_text: string;
+  front_image_url: string | null;
+  back_image_url: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type UploadUrlResponse = {
+  url: string;
+};

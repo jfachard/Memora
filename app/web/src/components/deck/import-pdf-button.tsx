@@ -1,0 +1,74 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { FileUp, LoaderCircle } from "lucide-react";
+import { apiFetch } from "@/lib/api";
+import { uploadPdf } from "@/lib/upload";
+import type { Deck } from "@/lib/types";
+
+type ImportPdfButtonProps = {
+  deckId: string;
+  sourcePdfUrl?: string | null;
+  onImported: (deck: Deck) => void;
+  onError?: (message: string | null) => void;
+};
+
+export function ImportPdfButton({
+  deckId,
+  sourcePdfUrl,
+  onImported,
+  onError,
+}: ImportPdfButtonProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [loading, setLoading] = useState(false);
+
+  const onPick = async (file: File | undefined) => {
+    if (!file) return;
+    setLoading(true);
+    onError?.(null);
+
+    try {
+      const { url } = await uploadPdf(file);
+      const deck = await apiFetch<Deck>(`/decks/${deckId}`, {
+        method: "PATCH",
+        body: JSON.stringify({ source_pdf_url: url }),
+      });
+      onImported(deck);
+    } catch (err) {
+      onError?.(err instanceof Error ? err.message : "Import PDF impossible");
+    } finally {
+      setLoading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        className="memora-btn memora-btn-secondary"
+        disabled={loading}
+        onClick={() => inputRef.current?.click()}
+      >
+        {loading ? (
+          <LoaderCircle size={16} strokeWidth={1.75} className="memora-spin" aria-hidden />
+        ) : (
+          <FileUp size={16} strokeWidth={1.75} aria-hidden />
+        )}
+        {loading
+          ? "Import…"
+          : sourcePdfUrl
+            ? "Remplacer le PDF"
+            : "Importer un PDF"}
+      </button>
+
+      <input
+        ref={inputRef}
+        type="file"
+        accept="application/pdf,.pdf"
+        hidden
+        onChange={(event) => void onPick(event.target.files?.[0])}
+      />
+    </>
+  );
+}

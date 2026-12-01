@@ -1,0 +1,240 @@
+"use client";
+
+import { useEffect } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Plus, Save, X } from "lucide-react";
+import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
+import { FormField } from "@/components/auth/form-field";
+import { CardContentPreview } from "@/components/deck/card-content-preview";
+import { CardRichEditor } from "@/components/deck/card-rich-editor";
+import { ImageUploadField } from "@/components/deck/image-upload-field";
+import { apiFetch } from "@/lib/api";
+import type { Card } from "@/lib/types";
+import {
+  cardFormSchema,
+  toCardPayload,
+  type CardFormInput,
+} from "@/lib/validations/card";
+
+type CardFormModalProps = {
+  open: boolean;
+  deckId: string;
+  card?: Card | null;
+  onClose: () => void;
+  onSaved: (card: Card) => void;
+};
+
+export function CardFormModal({
+  open,
+  deckId,
+  card,
+  onClose,
+  onSaved,
+}: CardFormModalProps) {
+  const isEdit = Boolean(card);
+
+  const {
+    control,
+    handleSubmit,
+    reset,
+    watch,
+    setValue,
+    setError,
+    clearErrors,
+    formState: { errors, isSubmitting },
+  } = useForm<CardFormInput>({
+    resolver: zodResolver(cardFormSchema),
+    defaultValues: {
+      front_text: "",
+      back_text: "",
+      front_image_url: "",
+      back_image_url: "",
+    },
+  });
+
+  const frontText = watch("front_text");
+  const backText = watch("back_text");
+  const frontImage = watch("front_image_url");
+  const backImage = watch("back_image_url");
+
+  useEffect(() => {
+    if (!open) return;
+
+    reset({
+      front_text: card?.front_text ?? "",
+      back_text: card?.back_text ?? "",
+      front_image_url: card?.front_image_url ?? "",
+      back_image_url: card?.back_image_url ?? "",
+    });
+    clearErrors();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (document.querySelector(".memora-math-dialog")) return;
+      onClose();
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, card, onClose, reset, clearErrors]);
+
+  if (!open) return null;
+
+  const onSubmit = handleSubmit(async (values) => {
+    clearErrors("root");
+
+    try {
+      const payload = toCardPayload(values);
+      const saved = isEdit && card
+        ? await apiFetch<Card>(`/decks/${deckId}/cards/${card._id}`, {
+            method: "PATCH",
+            body: JSON.stringify(payload),
+          })
+        : await apiFetch<Card>(`/decks/${deckId}/cards`, {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+
+      onSaved(saved);
+      onClose();
+    } catch (error) {
+      setError("root", {
+        message: error instanceof Error ? error.message : "Enregistrement impossible",
+      });
+    }
+  });
+
+  return (
+    <div className="memora-modal-backdrop" onClick={onClose} role="presentation">
+      <div
+        className="memora-modal memora-modal-wide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="card-form-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="memora-modal-header">
+          <div>
+            <p className="memora-kicker memora-kicker-accent">
+              {isEdit ? "Édition" : "Nouvelle carte"}
+            </p>
+            <h2 id="card-form-title" className="memora-modal-title">
+              {isEdit ? "Modifier la carte" : "Ajouter une carte"}
+            </h2>
+          </div>
+          <button
+            type="button"
+            className="memora-btn memora-btn-secondary"
+            onClick={onClose}
+            aria-label="Fermer"
+          >
+            <X size={16} strokeWidth={1.75} aria-hidden />
+          </button>
+        </div>
+
+        <form className="memora-card-form" onSubmit={onSubmit} noValidate>
+          {errors.root?.message ? (
+            <AuthErrorBanner message={errors.root.message} />
+          ) : null}
+
+          <div className="memora-card-form-grid">
+            <div className="memora-card-form-col">
+              <FormField
+                id="front_text"
+                label="Recto"
+                error={errors.front_text?.message}
+              >
+                <Controller
+                  name="front_text"
+                  control={control}
+                  render={({ field }) => (
+                    <CardRichEditor
+                      id="front_text"
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="Question, définition…"
+                      invalid={Boolean(errors.front_text)}
+                    />
+                  )}
+                />
+              </FormField>
+
+              <ImageUploadField
+                label="Image recto (optionnel)"
+                value={frontImage}
+                onChange={(url) => setValue("front_image_url", url, { shouldDirty: true })}
+                onClear={() => setValue("front_image_url", "", { shouldDirty: true })}
+              />
+
+              <div className="memora-field">
+                <span className="memora-label">Aperçu recto</span>
+                <CardContentPreview text={frontText ?? ""} imageUrl={frontImage} />
+              </div>
+            </div>
+
+            <div className="memora-card-form-col">
+              <FormField
+                id="back_text"
+                label="Verso"
+                error={errors.back_text?.message}
+              >
+                <Controller
+                  name="back_text"
+                  control={control}
+                  render={({ field }) => (
+                    <CardRichEditor
+                      id="back_text"
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="Réponse…"
+                      invalid={Boolean(errors.back_text)}
+                    />
+                  )}
+                />
+              </FormField>
+
+              <ImageUploadField
+                label="Image verso (optionnel)"
+                value={backImage}
+                onChange={(url) => setValue("back_image_url", url, { shouldDirty: true })}
+                onClear={() => setValue("back_image_url", "", { shouldDirty: true })}
+              />
+
+              <div className="memora-field">
+                <span className="memora-label">Aperçu verso</span>
+                <CardContentPreview text={backText ?? ""} imageUrl={backImage} />
+              </div>
+            </div>
+          </div>
+
+          <div className="memora-modal-actions">
+            <button
+              type="button"
+              className="memora-btn memora-btn-secondary"
+              onClick={onClose}
+            >
+              Annuler
+            </button>
+            <button
+              type="submit"
+              className="memora-btn memora-btn-primary"
+              disabled={isSubmitting}
+            >
+              {isEdit ? (
+                <Save size={16} strokeWidth={1.75} aria-hidden />
+              ) : (
+                <Plus size={16} strokeWidth={1.75} aria-hidden />
+              )}
+              {isSubmitting
+                ? "Enregistrement…"
+                : isEdit
+                  ? "Enregistrer"
+                  : "Ajouter la carte"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
