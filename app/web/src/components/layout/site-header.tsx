@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogIn, Sparkles } from "lucide-react";
 import { MemoraLogo } from "@/components/auth/logo";
 import { ROUTES } from "@/lib/routes";
 
@@ -11,18 +12,13 @@ export function SiteHeader({ showAuthLinks = true }: SiteHeaderProps) {
     <header className="memora-app-bar">
       <MemoraLogo />
       {showAuthLinks ? (
-        <nav
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "var(--memora-space-3)",
-            marginLeft: "auto",
-          }}
-        >
+        <nav className="memora-app-nav">
           <Link href={ROUTES.login} className="memora-btn memora-btn-secondary">
+            <LogIn size={16} strokeWidth={1.75} aria-hidden />
             Connexion
           </Link>
           <Link href={ROUTES.register} className="memora-btn memora-btn-primary">
+            <Sparkles size={16} strokeWidth={1.75} aria-hidden />
             Commencer
           </Link>
         </nav>

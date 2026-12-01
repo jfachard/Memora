@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { LogIn } from "lucide-react";
 import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { FormField } from "@/components/auth/form-field";
@@ -79,6 +80,7 @@ export default function LoginPage() {
           className="memora-btn memora-btn-primary memora-btn-block memora-btn-lg"
           disabled={isSubmitting}
         >
+          <LogIn size={16} strokeWidth={1.75} aria-hidden />
           {isSubmitting ? "Connexion…" : "Se connecter"}
         </button>
       </form>

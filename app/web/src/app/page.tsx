@@ -1,20 +1,29 @@
 import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
+import { Flame, Library, Timer } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HomeHeroActions } from "@/components/home/home-hero-actions";
 import { ROUTES } from "@/lib/routes";
 
-const features = [
+const features: {
+  title: string;
+  body: string;
+  icon: LucideIcon;
+}[] = [
   {
     title: "Répétition espacée",
     body: "Révise au bon moment — pas trop tôt, pas trop tard.",
+    icon: Timer,
   },
   {
     title: "Decks organisés",
     body: "Regroupe tes cartes par sujet et suis ta progression.",
+    icon: Library,
   },
   {
     title: "Routine calme",
     body: "Une interface sobre pour tenir ta streak sans friction.",
+    icon: Flame,
   },
 ];
 
@@ -62,23 +71,33 @@ export default function HomePage() {
               gap: "var(--memora-space-4)",
             }}
           >
-            {features.map((feature) => (
-              <article
-                key={feature.title}
-                className="memora-surface"
-                style={{ padding: "var(--memora-space-5) var(--memora-space-5)" }}
-              >
-                <h2
-                  className="memora-heading"
-                  style={{ fontSize: "var(--memora-text-xl)", marginBottom: "var(--memora-space-2)" }}
+            {features.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <article
+                  key={feature.title}
+                  className="memora-surface"
+                  style={{ padding: "var(--memora-space-5) var(--memora-space-5)" }}
                 >
-                  {feature.title}
-                </h2>
-                <p className="memora-text-muted" style={{ lineHeight: 1.55 }}>
-                  {feature.body}
-                </p>
-              </article>
-            ))}
+                  <div className="memora-feature-icon" aria-hidden>
+                    <Icon size={18} strokeWidth={1.75} />
+                  </div>
+                  <h2
+                    className="memora-heading"
+                    style={{
+                      fontSize: "var(--memora-text-xl)",
+                      marginBottom: "var(--memora-space-2)",
+                      marginTop: "var(--memora-space-3)",
+                    }}
+                  >
+                    {feature.title}
+                  </h2>
+                  <p className="memora-text-muted" style={{ lineHeight: 1.55 }}>
+                    {feature.body}
+                  </p>
+                </article>
+              );
+            })}
           </section>
 
           <p
