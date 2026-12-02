@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Check, X } from "lucide-react";
 import type { MathfieldElement } from "mathlive";
+import { t } from "@/lib/i18n";
 import "mathlive/fonts.css";
 import "mathlive/static.css";
 
@@ -77,23 +78,23 @@ export function MathFormulaDialog({
       >
         <div className="memora-modal-header">
           <div>
-            <p className="memora-kicker memora-kicker-accent">Formule</p>
+            <p className="memora-kicker memora-kicker-accent">{t("card.formulaKicker")}</p>
             <h2 id="math-dialog-title" className="memora-modal-title">
-              Insérer une formule
+              {t("card.formulaTitle")}
             </h2>
           </div>
           <button
             type="button"
             className="memora-btn memora-btn-secondary"
             onClick={onCancel}
-            aria-label="Fermer"
+            aria-label={t("common.close")}
           >
             <X size={16} strokeWidth={1.75} aria-hidden />
           </button>
         </div>
 
         <p className="memora-text-muted" style={{ marginBottom: "var(--memora-space-4)" }}>
-          Tape ou utilise le clavier mathématique — pas besoin de connaître LaTeX.
+          {t("card.formulaHint")}
         </p>
 
         <div ref={hostRef} className="memora-mathfield-host" />
@@ -104,7 +105,7 @@ export function MathFormulaDialog({
             className="memora-btn memora-btn-secondary"
             onClick={onCancel}
           >
-            Annuler
+            {t("common.cancel")}
           </button>
           <button
             type="button"
@@ -116,7 +117,7 @@ export function MathFormulaDialog({
             }}
           >
             <Check size={16} strokeWidth={1.75} aria-hidden />
-            Insérer
+            {t("card.insert")}
           </button>
         </div>
       </div>

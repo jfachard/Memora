@@ -11,6 +11,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { FormField } from "@/components/auth/form-field";
 import { authRequest } from "@/lib/api";
 import { type AuthTokens, setTokens } from "@/lib/auth-storage";
+import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
 
@@ -36,26 +37,26 @@ export default function RegisterPage() {
       router.replace(ROUTES.dashboard);
     } catch (error) {
       setApiError(
-        error instanceof Error ? error.message : "Inscription impossible",
+        error instanceof Error ? error.message : t("auth.couldntCreateAccount"),
       );
     }
   });
 
   return (
     <AuthShell
-      title="Créer un compte"
-      subtitle="Commence à mémoriser avec des flashcards intelligentes."
+      title={t("auth.registerTitle")}
+      subtitle={t("auth.registerSubtitle")}
       footer={
         <>
-          Déjà un compte ?{" "}
-          <Link href="/auth/login">Se connecter</Link>
+          {t("auth.alreadyAccount")}{" "}
+          <Link href="/auth/login">{t("home.signIn")}</Link>
         </>
       }
     >
       <form className="memora-auth-form" onSubmit={onSubmit} noValidate>
         {apiError ? <AuthErrorBanner message={apiError} /> : null}
 
-        <FormField id="username" label="Pseudo" error={errors.username?.message}>
+        <FormField id="username" label={t("auth.username")} error={errors.username?.message}>
           <input
             id="username"
             type="text"
@@ -66,7 +67,7 @@ export default function RegisterPage() {
           />
         </FormField>
 
-        <FormField id="email" label="Email" error={errors.email?.message}>
+        <FormField id="email" label={t("auth.email")} error={errors.email?.message}>
           <input
             id="email"
             type="email"
@@ -76,7 +77,7 @@ export default function RegisterPage() {
           />
         </FormField>
 
-        <FormField id="password" label="Mot de passe" error={errors.password?.message}>
+        <FormField id="password" label={t("auth.password")} error={errors.password?.message}>
           <input
             id="password"
             type="password"
@@ -92,7 +93,7 @@ export default function RegisterPage() {
           disabled={isSubmitting}
         >
           <UserPlus size={16} strokeWidth={1.75} aria-hidden />
-          {isSubmitting ? "Création…" : "Créer mon compte"}
+          {isSubmitting ? t("auth.creating") : t("auth.registerSubmit")}
         </button>
       </form>
     </AuthShell>

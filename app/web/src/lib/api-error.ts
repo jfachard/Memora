@@ -1,3 +1,5 @@
+import { t } from "@/lib/i18n";
+
 export class ApiError extends Error {
   constructor(
     public readonly status: number,
@@ -12,7 +14,10 @@ type FastApiErrorBody = {
   detail?: string | { msg: string }[];
 };
 
-export function parseApiError(body: unknown, fallback = "Une erreur est survenue"): string {
+export function parseApiError(
+  body: unknown,
+  fallback = t("errors.generic"),
+): string {
   if (!body || typeof body !== "object") return fallback;
 
   const { detail } = body as FastApiErrorBody;
@@ -25,15 +30,6 @@ export function parseApiError(body: unknown, fallback = "Une erreur est survenue
   return fallback;
 }
 
-const API_ERROR_MESSAGES: Record<string, string> = {
-  "Email or username already taken": "Cet email ou pseudo est déjà utilisé",
-  "Email not found": "Email introuvable",
-  "Invalid password": "Mot de passe incorrect",
-  "Invalid token type": "Session invalide",
-  "User not found": "Compte introuvable",
-  "Refresh token has been revoked": "Session expirée, reconnectez-vous",
-};
-
 export function localizeApiMessage(message: string): string {
-  return API_ERROR_MESSAGES[message] ?? message;
+  return message;
 }

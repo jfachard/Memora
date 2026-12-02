@@ -39,6 +39,22 @@ export type StatsSummary = {
   current_streak: number;
 };
 
+export type StreakDay = {
+  date: string;
+  cards_reviewed: number;
+};
+
+export type StreakStats = {
+  current_streak: number;
+  longest_streak: number;
+  activity: StreakDay[];
+};
+
+export type ReviewHistoryPoint = {
+  date: string;
+  reviews: number;
+};
+
 export type ReviewState = {
   _id: string;
   card_id: string;

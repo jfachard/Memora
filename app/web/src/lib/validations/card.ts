@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { htmlToPlainPreview, isBlankHtml, isHtmlContent } from "@/lib/card-content";
+import { t } from "@/lib/i18n";
 
 function requiredCardSide(message: string) {
   return z.string().refine((value) => {
@@ -11,8 +12,8 @@ function requiredCardSide(message: string) {
 }
 
 export const cardFormSchema = z.object({
-  front_text: requiredCardSide("Recto requis"),
-  back_text: requiredCardSide("Verso requis"),
+  front_text: requiredCardSide(t("validation.frontRequired")),
+  back_text: requiredCardSide(t("validation.backRequired")),
   front_image_url: z.string().optional(),
   back_image_url: z.string().optional(),
 });

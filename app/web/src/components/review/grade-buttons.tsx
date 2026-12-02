@@ -1,5 +1,6 @@
 "use client";
 
+import { t } from "@/lib/i18n";
 import { GRADE_OPTIONS, previewIntervalLabel } from "@/lib/review";
 import type { GradeValue, ReviewCard } from "@/lib/types";
 
@@ -14,7 +15,7 @@ export function GradeButtons({ card, disabled, onGrade }: GradeButtonsProps) {
   const interval = card.review_state?.interval ?? 0;
 
   return (
-    <div className="memora-grade-row" role="group" aria-label="Noter la carte">
+    <div className="memora-grade-row" role="group" aria-label={t("review.gradeCard")}>
       {GRADE_OPTIONS.map((option) => (
         <button
           key={option.value}

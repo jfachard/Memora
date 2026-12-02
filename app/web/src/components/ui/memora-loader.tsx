@@ -1,10 +1,12 @@
+import { t } from "@/lib/i18n";
+
 type MemoraLoaderProps = {
   label?: string;
   size?: "sm" | "md" | "lg";
 };
 
 export function MemoraLoader({
-  label = "Chargement…",
+  label = t("common.loading"),
   size = "md",
 }: MemoraLoaderProps) {
   return (
@@ -103,7 +105,7 @@ export function ListLoadingSkeleton({
   );
 }
 
-export function PageLoading({ label = "Chargement…" }: { label?: string }) {
+export function PageLoading({ label = t("common.loading") }: { label?: string }) {
   return (
     <div className="memora-page-loading">
       <MemoraLoader size="lg" label={label} />

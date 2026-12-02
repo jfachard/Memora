@@ -6,6 +6,7 @@ import { RequireAuth } from "@/components/auth/require-auth";
 import { AppHeader } from "@/components/layout/app-header";
 import { ReviewSession } from "@/components/review/review-session";
 import { PageLoading } from "@/components/ui/memora-loader";
+import { t } from "@/lib/i18n";
 
 function ReviewPageContent() {
   const searchParams = useSearchParams();
@@ -26,7 +27,7 @@ function ReviewPageContent() {
 export default function ReviewPage() {
   return (
     <RequireAuth>
-      <Suspense fallback={<PageLoading label="Ouverture de la session…" />}>
+      <Suspense fallback={<PageLoading label={t("review.opening")} />}>
         <ReviewPageContent />
       </Suspense>
     </RequireAuth>

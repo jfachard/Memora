@@ -11,6 +11,7 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { FormField } from "@/components/auth/form-field";
 import { authRequest } from "@/lib/api";
 import { type AuthTokens, setTokens } from "@/lib/auth-storage";
+import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 
@@ -36,26 +37,26 @@ export default function LoginPage() {
       router.replace(ROUTES.dashboard);
     } catch (error) {
       setApiError(
-        error instanceof Error ? error.message : "Connexion impossible",
+        error instanceof Error ? error.message : t("auth.couldntSignIn"),
       );
     }
   });
 
   return (
     <AuthShell
-      title="Connexion"
-      subtitle="Retrouve tes decks et ta routine de révision."
+      title={t("auth.signInTitle")}
+      subtitle={t("auth.signInSubtitle")}
       footer={
         <>
-          Pas encore un compte ?{" "}
-          <Link href="/auth/register">Créer un compte</Link>
+          {t("auth.noAccount")}{" "}
+          <Link href="/auth/register">{t("auth.createAccountLink")}</Link>
         </>
       }
     >
       <form className="memora-auth-form" onSubmit={onSubmit} noValidate>
         {apiError ? <AuthErrorBanner message={apiError} /> : null}
 
-        <FormField id="email" label="Email" error={errors.email?.message}>
+        <FormField id="email" label={t("auth.email")} error={errors.email?.message}>
           <input
             id="email"
             type="email"
@@ -65,7 +66,7 @@ export default function LoginPage() {
           />
         </FormField>
 
-        <FormField id="password" label="Mot de passe" error={errors.password?.message}>
+        <FormField id="password" label={t("auth.password")} error={errors.password?.message}>
           <input
             id="password"
             type="password"
@@ -81,7 +82,7 @@ export default function LoginPage() {
           disabled={isSubmitting}
         >
           <LogIn size={16} strokeWidth={1.75} aria-hidden />
-          {isSubmitting ? "Connexion…" : "Se connecter"}
+          {isSubmitting ? t("auth.signingIn") : t("auth.signInSubmit")}
         </button>
       </form>
     </AuthShell>

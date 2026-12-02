@@ -10,6 +10,7 @@ import { CardContentPreview } from "@/components/deck/card-content-preview";
 import { CardRichEditor } from "@/components/deck/card-rich-editor";
 import { ImageUploadField } from "@/components/deck/image-upload-field";
 import { apiFetch } from "@/lib/api";
+import { t } from "@/lib/i18n";
 import type { Card } from "@/lib/types";
 import {
   cardFormSchema,
@@ -100,7 +101,7 @@ export function CardFormModal({
       onClose();
     } catch (error) {
       setError("root", {
-        message: error instanceof Error ? error.message : "Enregistrement impossible",
+        message: error instanceof Error ? error.message : t("card.couldntSave"),
       });
     }
   });
@@ -117,17 +118,17 @@ export function CardFormModal({
         <div className="memora-modal-header">
           <div>
             <p className="memora-kicker memora-kicker-accent">
-              {isEdit ? "Édition" : "Nouvelle carte"}
+              {isEdit ? t("card.editingKicker") : t("card.newKicker")}
             </p>
             <h2 id="card-form-title" className="memora-modal-title">
-              {isEdit ? "Modifier la carte" : "Ajouter une carte"}
+              {isEdit ? t("card.editTitle") : t("card.addTitle")}
             </h2>
           </div>
           <button
             type="button"
             className="memora-btn memora-btn-secondary"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={t("common.close")}
           >
             <X size={16} strokeWidth={1.75} aria-hidden />
           </button>
@@ -142,7 +143,7 @@ export function CardFormModal({
             <div className="memora-card-form-col">
               <FormField
                 id="front_text"
-                label="Recto"
+                label={t("card.front")}
                 error={errors.front_text?.message}
               >
                 <Controller
@@ -153,7 +154,7 @@ export function CardFormModal({
                       id="front_text"
                       value={field.value}
                       onChange={field.onChange}
-                      placeholder="Question, définition…"
+                      placeholder={t("card.frontPlaceholder")}
                       invalid={Boolean(errors.front_text)}
                     />
                   )}
@@ -161,14 +162,14 @@ export function CardFormModal({
               </FormField>
 
               <ImageUploadField
-                label="Image recto (optionnel)"
+                label={t("card.frontImage")}
                 value={frontImage}
                 onChange={(url) => setValue("front_image_url", url, { shouldDirty: true })}
                 onClear={() => setValue("front_image_url", "", { shouldDirty: true })}
               />
 
               <div className="memora-field">
-                <span className="memora-label">Aperçu recto</span>
+                <span className="memora-label">{t("card.frontPreview")}</span>
                 <CardContentPreview text={frontText ?? ""} imageUrl={frontImage} />
               </div>
             </div>
@@ -176,7 +177,7 @@ export function CardFormModal({
             <div className="memora-card-form-col">
               <FormField
                 id="back_text"
-                label="Verso"
+                label={t("card.back")}
                 error={errors.back_text?.message}
               >
                 <Controller
@@ -187,7 +188,7 @@ export function CardFormModal({
                       id="back_text"
                       value={field.value}
                       onChange={field.onChange}
-                      placeholder="Réponse…"
+                      placeholder={t("card.backPlaceholder")}
                       invalid={Boolean(errors.back_text)}
                     />
                   )}
@@ -195,14 +196,14 @@ export function CardFormModal({
               </FormField>
 
               <ImageUploadField
-                label="Image verso (optionnel)"
+                label={t("card.backImage")}
                 value={backImage}
                 onChange={(url) => setValue("back_image_url", url, { shouldDirty: true })}
                 onClear={() => setValue("back_image_url", "", { shouldDirty: true })}
               />
 
               <div className="memora-field">
-                <span className="memora-label">Aperçu verso</span>
+                <span className="memora-label">{t("card.backPreview")}</span>
                 <CardContentPreview text={backText ?? ""} imageUrl={backImage} />
               </div>
             </div>
@@ -214,7 +215,7 @@ export function CardFormModal({
               className="memora-btn memora-btn-secondary"
               onClick={onClose}
             >
-              Annuler
+              {t("common.cancel")}
             </button>
             <button
               type="submit"
@@ -227,10 +228,10 @@ export function CardFormModal({
                 <Plus size={16} strokeWidth={1.75} aria-hidden />
               )}
               {isSubmitting
-                ? "Enregistrement…"
+                ? t("card.saving")
                 : isEdit
-                  ? "Enregistrer"
-                  : "Ajouter la carte"}
+                  ? t("card.save")
+                  : t("card.addSubmit")}
             </button>
           </div>
         </form>

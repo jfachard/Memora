@@ -7,6 +7,7 @@ import { Plus, X } from "lucide-react";
 import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { FormField } from "@/components/auth/form-field";
 import { apiFetch } from "@/lib/api";
+import { t } from "@/lib/i18n";
 import type { Deck } from "@/lib/types";
 import {
   createDeckSchema,
@@ -72,7 +73,7 @@ export function CreateDeckModal({
     } catch (error) {
       setError("root", {
         message:
-          error instanceof Error ? error.message : "Création impossible",
+          error instanceof Error ? error.message : t("deck.couldntCreate"),
       });
     }
   });
@@ -88,16 +89,16 @@ export function CreateDeckModal({
       >
         <div className="memora-modal-header">
           <div>
-            <p className="memora-kicker memora-kicker-accent">Nouveau deck</p>
+            <p className="memora-kicker memora-kicker-accent">{t("deck.newDeckKicker")}</p>
             <h2 id="create-deck-title" className="memora-modal-title">
-              Créer un deck
+              {t("deck.createTitle")}
             </h2>
           </div>
           <button
             type="button"
             className="memora-btn memora-btn-secondary"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={t("common.close")}
           >
             <X size={16} strokeWidth={1.75} aria-hidden />
           </button>
@@ -108,7 +109,7 @@ export function CreateDeckModal({
             <AuthErrorBanner message={errors.root.message} />
           ) : null}
 
-          <FormField id="title" label="Titre" error={errors.title?.message}>
+          <FormField id="title" label={t("deck.titleLabel")} error={errors.title?.message}>
             <input
               id="title"
               type="text"
@@ -120,7 +121,7 @@ export function CreateDeckModal({
 
           <FormField
             id="categories"
-            label="Catégories"
+            label={t("deck.categoriesLabel")}
             error={errors.categories?.message}
           >
             <div className="memora-category-grid">
@@ -139,7 +140,7 @@ export function CreateDeckModal({
 
           <FormField
             id="tags"
-            label="Tags (optionnel, séparés par des virgules)"
+            label={t("deck.tagsLabel")}
             error={
               typeof errors.tags?.message === "string"
                 ? errors.tags.message
@@ -149,7 +150,7 @@ export function CreateDeckModal({
             <input
               id="tags"
               type="text"
-              placeholder="ex. bac, chapitre-3"
+              placeholder={t("deck.tagsPlaceholder")}
               className="memora-input"
               {...register("tags")}
             />
@@ -161,7 +162,7 @@ export function CreateDeckModal({
               className="memora-btn memora-btn-secondary"
               onClick={onClose}
             >
-              Annuler
+              {t("common.cancel")}
             </button>
             <button
               type="submit"
@@ -169,7 +170,7 @@ export function CreateDeckModal({
               disabled={isSubmitting}
             >
               <Plus size={16} strokeWidth={1.75} aria-hidden />
-              {isSubmitting ? "Création…" : "Créer le deck"}
+              {isSubmitting ? t("deck.creating") : t("deck.createSubmit")}
             </button>
           </div>
         </form>

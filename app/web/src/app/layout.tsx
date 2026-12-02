@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { t } from "@/lib/i18n";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -16,7 +17,7 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: "Memora",
-  description: "Calm flashcard review with spaced repetition",
+  description: t("home.metaDescription"),
 };
 
 export const viewport = {
@@ -32,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="fr"
+      lang="en"
       className={`${hankenGrotesk.variable} ${newsreader.variable} memora-app h-full antialiased`}
       suppressHydrationWarning
     >

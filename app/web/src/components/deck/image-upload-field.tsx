@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ImagePlus, LoaderCircle, Trash2 } from "lucide-react";
+import { t } from "@/lib/i18n";
 import { uploadImage } from "@/lib/upload";
 
 type ImageUploadFieldProps = {
@@ -30,7 +31,7 @@ export function ImageUploadField({
       const { url } = await uploadImage(file);
       onChange(url);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Upload impossible");
+      setError(err instanceof Error ? err.message : t("card.uploadFailed"));
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -51,7 +52,7 @@ export function ImageUploadField({
             onClick={onClear}
           >
             <Trash2 size={14} strokeWidth={1.75} aria-hidden />
-            Retirer
+            {t("card.remove")}
           </button>
         </div>
       ) : (
@@ -66,7 +67,7 @@ export function ImageUploadField({
           ) : (
             <ImagePlus size={16} strokeWidth={1.75} aria-hidden />
           )}
-          {uploading ? "Upload…" : "Ajouter une image"}
+          {uploading ? t("card.uploading") : t("card.addImage")}
         </button>
       )}
 

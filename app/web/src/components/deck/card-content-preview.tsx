@@ -9,6 +9,7 @@ import {
   isHtmlContent,
   renderCardHtml,
 } from "@/lib/card-content";
+import { t } from "@/lib/i18n";
 
 type CardContentPreviewProps = {
   text: string;
@@ -19,7 +20,7 @@ type CardContentPreviewProps = {
 export function CardContentPreview({
   text,
   imageUrl,
-  emptyLabel = "Vide",
+  emptyLabel = t("card.empty"),
 }: CardContentPreviewProps) {
   const trimmed = text.trim();
   const htmlMode = isHtmlContent(trimmed);

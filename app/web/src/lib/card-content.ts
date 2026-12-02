@@ -28,7 +28,7 @@ export function htmlToPlainPreview(html: string) {
     .trim();
 }
 
-/** Convertit l'ancien Markdown/$LaTeX$ (ou HTML TipTap naïf) vers le HTML éditeur avec puces formule. */
+/** Convert legacy Markdown/$LaTeX$ (or naive TipTap HTML) into editor HTML with math chips. */
 export function toEditorContent(raw: string) {
   const value = raw.trim();
   if (!value) return "";

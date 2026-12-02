@@ -2,6 +2,7 @@
 
 import { Image as ImageIcon, Pencil, Trash2 } from "lucide-react";
 import { CardContentPreview } from "@/components/deck/card-content-preview";
+import { t } from "@/lib/i18n";
 import type { Card } from "@/lib/types";
 
 type CardRowProps = {
@@ -17,17 +18,17 @@ export function CardRow({ card, onEdit, onDelete }: CardRowProps) {
     <article className="memora-card-row">
       <div className="memora-card-row-main">
         <div className="memora-card-row-top">
-          <p className="memora-kicker">Recto</p>
+          <p className="memora-kicker">{t("card.front")}</p>
           {hasImage ? (
             <span className="memora-pill memora-pill-new">
               <ImageIcon size={12} strokeWidth={1.75} aria-hidden />
-              Image
+              {t("card.image")}
             </span>
           ) : null}
         </div>
         <CardContentPreview text={card.front_text} imageUrl={card.front_image_url} />
         <details className="memora-card-back-details">
-          <summary>Voir le verso</summary>
+          <summary>{t("card.showBack")}</summary>
           <CardContentPreview text={card.back_text} imageUrl={card.back_image_url} />
         </details>
       </div>
@@ -39,7 +40,7 @@ export function CardRow({ card, onEdit, onDelete }: CardRowProps) {
           onClick={() => onEdit(card)}
         >
           <Pencil size={16} strokeWidth={1.75} aria-hidden />
-          Éditer
+          {t("card.edit")}
         </button>
         <button
           type="button"
@@ -47,7 +48,7 @@ export function CardRow({ card, onEdit, onDelete }: CardRowProps) {
           onClick={() => onDelete(card)}
         >
           <Trash2 size={16} strokeWidth={1.75} aria-hidden />
-          Supprimer
+          {t("card.delete")}
         </button>
       </div>
     </article>

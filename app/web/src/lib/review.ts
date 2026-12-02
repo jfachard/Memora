@@ -1,4 +1,5 @@
 import { apiFetch } from "@/lib/api";
+import { t } from "@/lib/i18n";
 import type { GradeResult, GradeValue, ReviewCard } from "@/lib/types";
 
 const MIN_EASE_FACTOR = 1.3;
@@ -10,10 +11,10 @@ export const GRADE_OPTIONS: {
   shortcut: string;
   className: string;
 }[] = [
-  { value: 0, label: "Again", shortcut: "1", className: "memora-grade-btn-again" },
-  { value: 1, label: "Hard", shortcut: "2", className: "memora-grade-btn-hard" },
-  { value: 2, label: "Good", shortcut: "3", className: "memora-grade-btn-good" },
-  { value: 3, label: "Easy", shortcut: "4", className: "memora-grade-btn-easy" },
+  { value: 0, label: t("review.gradeAgain"), shortcut: "1", className: "memora-grade-btn-again" },
+  { value: 1, label: t("review.gradeHard"), shortcut: "2", className: "memora-grade-btn-hard" },
+  { value: 2, label: t("review.gradeGood"), shortcut: "3", className: "memora-grade-btn-good" },
+  { value: 3, label: t("review.gradeEasy"), shortcut: "4", className: "memora-grade-btn-easy" },
 ];
 
 export async function fetchDueCards(deckId?: string | null) {
@@ -34,7 +35,7 @@ export function previewIntervalLabel(
   easeFactor = 2.5,
   interval = 0,
 ): string {
-  if (grade === 0) return "10m";
+  if (grade === 0) return t("review.intervalMinutes");
 
   if (grade === 1) {
     const days = interval <= 0 ? 1 : interval;
@@ -48,7 +49,7 @@ export function previewIntervalLabel(
 }
 
 export function formatIntervalHint(days: number) {
-  if (days <= 0) return "10m";
-  if (days === 1) return "1j";
-  return `${days}j`;
+  if (days <= 0) return t("review.intervalMinutes");
+  if (days === 1) return t("review.intervalDay");
+  return t("review.intervalDays", { days });
 }

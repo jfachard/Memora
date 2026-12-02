@@ -1,5 +1,6 @@
 import { PageLoading } from "@/components/ui/memora-loader";
+import { t } from "@/lib/i18n";
 
-export default function DeckDetailLoading() {
-  return <PageLoading label="Ouverture du deck…" />;
+export default function DeckLoading() {
+  return <PageLoading label={t("deck.opening")} />;
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { PageLoading } from "@/components/ui/memora-loader";
 import { isAuthenticated } from "@/lib/auth-storage";
+import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 
 export function RequireAuth({ children }: { children: ReactNode }) {
@@ -21,7 +22,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   }, [router]);
 
   if (!ready || !ok) {
-    return <PageLoading label="Préparation de ta session…" />;
+    return <PageLoading label={t("auth.preparingSession")} />;
   }
 
   return children;

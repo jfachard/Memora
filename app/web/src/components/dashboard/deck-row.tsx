@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Archive, ArrowRight, Clock3, Play } from "lucide-react";
+import { t } from "@/lib/i18n";
 import type { DashboardDeck } from "@/lib/types";
 import { ROUTES } from "@/lib/routes";
 import { DECK_CATEGORY_LABELS } from "@/lib/validations/deck";
@@ -13,7 +14,7 @@ export function DeckRow({ deck }: DeckRowProps) {
   const category = deck.categories[0];
   const categoryLabel = category
     ? DECK_CATEGORY_LABELS[category]
-    : "Sans catégorie";
+    : t("deck.uncategorized");
 
   return (
     <article
@@ -30,13 +31,13 @@ export function DeckRow({ deck }: DeckRowProps) {
             {due ? (
               <span className="memora-pill memora-pill-due">
                 <Clock3 size={12} strokeWidth={1.75} aria-hidden />
-                {deck.due_count} due
+                {t("deck.dueCount", { count: deck.due_count })}
               </span>
             ) : null}
             {deck.is_archived ? (
               <span className="memora-pill memora-pill-new">
                 <Archive size={12} strokeWidth={1.75} aria-hidden />
-                Archivé
+                {t("deck.archived")}
               </span>
             ) : null}
           </div>
@@ -45,8 +46,11 @@ export function DeckRow({ deck }: DeckRowProps) {
         <p className="memora-deck-meta">
           {categoryLabel}
           {deck.total > 0
-            ? ` · ${deck.mastered}/${deck.total} maîtrisées`
-            : " · Aucune carte"}
+            ? t("deck.masteredMeta", {
+                mastered: deck.mastered,
+                total: deck.total,
+              })
+            : t("deck.noCards")}
         </p>
 
         <div className="memora-deck-mastery">
@@ -69,14 +73,14 @@ export function DeckRow({ deck }: DeckRowProps) {
             className="memora-btn memora-btn-primary"
           >
             <Play size={16} strokeWidth={1.75} aria-hidden />
-            Réviser
+            {t("deck.review")}
           </Link>
         ) : (
           <Link
             href={ROUTES.deck(deck._id)}
             className="memora-btn memora-btn-secondary"
           >
-            Ouvrir
+            {t("deck.open")}
             <ArrowRight size={16} strokeWidth={1.75} aria-hidden />
           </Link>
         )}

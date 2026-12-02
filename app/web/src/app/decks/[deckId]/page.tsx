@@ -21,6 +21,7 @@ import {
 import { apiFetch } from "@/lib/api";
 import { htmlToPlainPreview } from "@/lib/card-content";
 import { fetchDeckDetail } from "@/lib/deck-detail";
+import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import type { Card, Deck, DeckStat } from "@/lib/types";
 import { DECK_CATEGORY_LABELS } from "@/lib/validations/deck";
@@ -55,7 +56,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
       setCards(data.cards);
       setStats(data.stats);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Chargement impossible");
+      setError(err instanceof Error ? err.message : t("errors.couldntLoad"));
     } finally {
       setLoading(false);
     }
@@ -80,8 +81,9 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
   };
 
   const onDelete = async (card: Card) => {
-    const preview = htmlToPlainPreview(card.front_text).slice(0, 60) || "sans titre";
-    const ok = window.confirm(`Supprimer la carte « ${preview} » ?`);
+    const preview =
+      htmlToPlainPreview(card.front_text).slice(0, 60) || t("deck.untitled");
+    const ok = window.confirm(t("deck.deleteConfirm", { preview }));
     if (!ok) return;
 
     setDeletingId(card._id);
@@ -92,7 +94,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
       setCards((prev) => prev.filter((item) => item._id !== card._id));
       void load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Suppression impossible");
+      setError(err instanceof Error ? err.message : t("deck.couldntDelete"));
     } finally {
       setDeletingId(null);
     }
@@ -101,18 +103,18 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
   const category = deck?.categories[0];
   const categoryLabel = category
     ? DECK_CATEGORY_LABELS[category]
-    : "Sans catégorie";
+    : t("deck.uncategorized");
 
   return (
     <>
-      <AppHeader />
+      <AppHeader active="dashboard" />
 
       <main className="memora-page">
         <div className="memora-container">
           <div className="memora-deck-detail-top">
             <Link href={ROUTES.dashboard} className="memora-back-link">
               <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
-              Retour dashboard
+              {t("deck.backToDashboard")}
             </Link>
 
             {loading && !deck ? (
@@ -138,8 +140,11 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
                     {deck.title}
                   </h1>
                   <p className="memora-text-muted memora-dashboard-subtitle">
-                    {stats.total} carte{stats.total > 1 ? "s" : ""}
-                    {deck.is_archived ? " · Archivé" : ""}
+                    {t(
+                      stats.total === 1 ? "deck.cardCount" : "deck.cardCountPlural",
+                      { count: stats.total },
+                    )}
+                    {deck.is_archived ? ` · ${t("deck.archived")}` : ""}
                     {deck.tags.length > 0 ? ` · ${deck.tags.join(", ")}` : ""}
                     {deck.source_pdf_url ? (
                       <>
@@ -151,7 +156,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
                           className="memora-text-accent-ink"
                           style={{ fontWeight: 600 }}
                         >
-                          Voir le PDF source
+                          {t("deck.viewSourcePdf")}
                         </a>
                       </>
                     ) : null}
@@ -175,14 +180,14 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
                       onClick={openCreate}
                     >
                       <Plus size={16} strokeWidth={1.75} aria-hidden />
-                      Ajouter une carte
+                      {t("deck.addCard")}
                     </button>
                     <Link
                       href={ROUTES.reviewDeck(deckId)}
                       className="memora-btn memora-btn-primary memora-btn-lg"
                     >
                       <Play size={16} strokeWidth={1.75} aria-hidden />
-                      Start review
+                      {t("deck.startReview")}
                     </Link>
                   </div>
                   {pdfError ? (
@@ -199,24 +204,24 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
             ) : (
               <>
                 <article className="memora-surface memora-stat-card">
-                  <p className="memora-kicker">Total</p>
+                  <p className="memora-kicker">{t("deck.total")}</p>
                   <p className="memora-stat-value">{stats.total}</p>
                 </article>
                 <article className="memora-surface memora-stat-card">
                   <p className="memora-kicker">
-                    <span className="memora-pill memora-pill-mastered">Maîtrisées</span>
+                    <span className="memora-pill memora-pill-mastered">{t("deck.mastered")}</span>
                   </p>
                   <p className="memora-stat-value">{stats.mastered}</p>
                 </article>
                 <article className="memora-surface memora-stat-card">
                   <p className="memora-kicker">
-                    <span className="memora-pill memora-pill-learning">En cours</span>
+                    <span className="memora-pill memora-pill-learning">{t("deck.learning")}</span>
                   </p>
                   <p className="memora-stat-value">{stats.learning}</p>
                 </article>
                 <article className="memora-surface memora-stat-card">
                   <p className="memora-kicker">
-                    <span className="memora-pill memora-pill-new">Nouvelles</span>
+                    <span className="memora-pill memora-pill-new">{t("deck.new")}</span>
                   </p>
                   <p className="memora-stat-value">{stats.new}</p>
                 </article>
@@ -227,9 +232,9 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
           <section className="memora-deck-section">
             <div className="memora-deck-section-header">
               <div>
-                <h2 className="memora-section-title">Cartes</h2>
+                <h2 className="memora-section-title">{t("deck.cardsSection")}</h2>
                 <p className="memora-text-muted">
-                  Aperçu du recto — texte, listes et formules.
+                  {t("deck.cardsSubtitle")}
                 </p>
               </div>
             </div>
@@ -243,7 +248,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
                   onClick={() => void load()}
                 >
                   <RefreshCw size={16} strokeWidth={1.75} aria-hidden />
-                  Réessayer
+                  {t("common.retry")}
                 </button>
               </div>
             ) : null}
@@ -252,14 +257,14 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
               <ListLoadingSkeleton
                 variant="card"
                 count={4}
-                label="Chargement des cartes…"
+                label={t("deck.loadingCards")}
               />
             ) : null}
 
             {!error && !loading && cards.length === 0 ? (
               <div className="memora-surface memora-empty-state">
                 <p className="memora-text-muted">
-                  Ce deck est vide. Ajoute ta première carte.
+                  {t("deck.emptyCards")}
                 </p>
                 <button
                   type="button"
@@ -267,7 +272,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
                   onClick={openCreate}
                 >
                   <Plus size={16} strokeWidth={1.75} aria-hidden />
-                  Ajouter une carte
+                  {t("deck.addCard")}
                 </button>
               </div>
             ) : null}

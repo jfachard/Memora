@@ -18,6 +18,7 @@ import {
   isBlankHtml,
   toEditorContent,
 } from "@/lib/card-content";
+import { t } from "@/lib/i18n";
 
 type CardRichEditorProps = {
   id: string;
@@ -31,7 +32,7 @@ export function CardRichEditor({
   id,
   value,
   onChange,
-  placeholder = "Écris ta carte…",
+  placeholder = t("card.writePlaceholder"),
   invalid = false,
 }: CardRichEditorProps) {
   const [mathOpen, setMathOpen] = useState(false);
@@ -70,7 +71,7 @@ export function CardRichEditor({
 
     editor.commands.setContent(next || "", { emitUpdate: false });
 
-    // Migre l'ancien $LaTeX$/Markdown vers le HTML éditeur dès l'ouverture
+    // Migrate legacy $LaTeX$/Markdown into editor HTML on open
     if (normalizeHtml(value || "") !== normalizeHtml(next)) {
       onChange(isBlankHtml(next) ? "" : next);
     }
@@ -83,12 +84,12 @@ export function CardRichEditor({
   return (
     <>
       <div className={`memora-rich-editor${invalid ? " is-invalid" : ""}`}>
-        <div className="memora-rich-toolbar" role="toolbar" aria-label="Mise en forme">
+        <div className="memora-rich-toolbar" role="toolbar" aria-label={t("card.formatting")}>
           <button
             type="button"
             className={toolbarClass(editor.isActive("bold"))}
             onClick={() => editor.chain().focus().toggleBold().run()}
-            aria-label="Gras"
+            aria-label={t("card.bold")}
           >
             <Bold size={15} strokeWidth={1.75} />
           </button>
@@ -96,7 +97,7 @@ export function CardRichEditor({
             type="button"
             className={toolbarClass(editor.isActive("italic"))}
             onClick={() => editor.chain().focus().toggleItalic().run()}
-            aria-label="Italique"
+            aria-label={t("card.italic")}
           >
             <Italic size={15} strokeWidth={1.75} />
           </button>
@@ -104,7 +105,7 @@ export function CardRichEditor({
             type="button"
             className={toolbarClass(editor.isActive("bulletList"))}
             onClick={() => editor.chain().focus().toggleBulletList().run()}
-            aria-label="Liste"
+            aria-label={t("card.bulletList")}
           >
             <List size={15} strokeWidth={1.75} />
           </button>
@@ -112,7 +113,7 @@ export function CardRichEditor({
             type="button"
             className={toolbarClass(editor.isActive("orderedList"))}
             onClick={() => editor.chain().focus().toggleOrderedList().run()}
-            aria-label="Liste numérotée"
+            aria-label={t("card.numberedList")}
           >
             <ListOrdered size={15} strokeWidth={1.75} />
           </button>
@@ -128,11 +129,11 @@ export function CardRichEditor({
               }
               setMathOpen(true);
             }}
-            aria-label="Insérer une formule"
-            title="Formule mathématique"
+            aria-label={t("card.insertFormula")}
+            title={t("card.mathFormula")}
           >
             <Sigma size={15} strokeWidth={1.75} />
-            Formule
+            {t("card.formula")}
           </button>
         </div>
 

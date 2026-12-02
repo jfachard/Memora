@@ -11,6 +11,7 @@ import {
   getRefreshToken,
   setTokens,
 } from "./auth-storage";
+import { t } from "./i18n";
 
 let refreshInFlight: Promise<boolean> | null = null;
 
@@ -81,7 +82,7 @@ export async function apiFetch<T>(
     if (refreshed) {
       return apiFetch<T>(path, options, false);
     }
-    throw new ApiError(401, "Session expirée");
+    throw new ApiError(401, t("errors.sessionExpired"));
   }
 
   if (!res.ok) {

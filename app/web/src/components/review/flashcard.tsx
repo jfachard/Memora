@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { CardContentPreview } from "@/components/deck/card-content-preview";
+import { t } from "@/lib/i18n";
 import type { ReviewCard } from "@/lib/types";
 
 type FlashcardProps = {
@@ -16,7 +17,7 @@ export function Flashcard({ card, flipped, onFlip }: FlashcardProps) {
       type="button"
       className={`memora-flashcard${flipped ? " memora-flashcard-flipped" : ""}`}
       onClick={onFlip}
-      aria-label={flipped ? "Carte verso — recliquer pour le recto" : "Afficher le verso"}
+      aria-label={flipped ? t("review.flipBackAria") : t("review.flipAria")}
     >
       <motion.div
         className="memora-flashcard-inner"
@@ -25,24 +26,24 @@ export function Flashcard({ card, flipped, onFlip }: FlashcardProps) {
         style={{ transformStyle: "preserve-3d" }}
       >
         <div className="memora-flashcard-face memora-flashcard-front">
-          <p className="memora-kicker memora-kicker-accent">Recto</p>
+          <p className="memora-kicker memora-kicker-accent">{t("review.front")}</p>
           <div className="memora-flashcard-body">
             <CardContentPreview
               text={card.front_text}
               imageUrl={card.front_image_url}
-              emptyLabel="Recto vide"
+              emptyLabel={t("card.emptyFront")}
             />
           </div>
-          <p className="memora-flashcard-hint">Espace / clic pour retourner</p>
+          <p className="memora-flashcard-hint">{t("review.spaceHint")}</p>
         </div>
 
         <div className="memora-flashcard-face memora-flashcard-back">
-          <p className="memora-flashcard-back-kicker">Verso</p>
+          <p className="memora-flashcard-back-kicker">{t("review.back")}</p>
           <div className="memora-flashcard-body memora-flashcard-body-back">
             <CardContentPreview
               text={card.back_text}
               imageUrl={card.back_image_url}
-              emptyLabel="Verso vide"
+              emptyLabel={t("card.emptyBack")}
             />
           </div>
         </div>

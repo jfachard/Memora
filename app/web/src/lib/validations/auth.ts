@@ -1,17 +1,18 @@
 import { z } from "zod";
+import { t } from "@/lib/i18n";
 
 export const loginSchema = z.object({
-  email: z.email("Email invalide"),
-  password: z.string().min(1, "Mot de passe requis"),
+  email: z.email(t("validation.invalidEmail")),
+  password: z.string().min(1, t("validation.passwordRequired")),
 });
 
 export const registerSchema = z.object({
   username: z
     .string()
-    .min(1, "Pseudo requis")
-    .max(20, "Maximum 20 caractères"),
-  email: z.email("Email invalide"),
-  password: z.string().min(8, "Minimum 8 caractères"),
+    .min(1, t("validation.usernameRequired"))
+    .max(20, t("validation.usernameMax")),
+  email: z.email(t("validation.invalidEmail")),
+  password: z.string().min(8, t("validation.passwordMin")),
 });
 
 export type LoginInput = z.infer<typeof loginSchema>;

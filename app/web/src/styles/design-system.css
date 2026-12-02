@@ -1497,6 +1497,228 @@
   box-shadow: 0 0 0 3px rgb(79 122 102 / 0.15);
 }
 
+/* ——— Stats ——— */
+
+.memora-stats-panel {
+  padding: var(--memora-space-5);
+}
+
+.memora-stats-charts {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--memora-space-4);
+}
+
+.memora-heatmap {
+  --memora-heat-col: minmax(0, 1fr);
+  --memora-heat-row: auto;
+  --memora-heat-gap: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-4);
+  width: 100%;
+}
+
+.memora-heatmap-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.memora-heatmap-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.memora-heatmap-months {
+  display: grid;
+  gap: var(--memora-heat-gap);
+  min-height: 16px;
+  width: 100%;
+}
+
+.memora-heatmap-month {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--memora-muted);
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.memora-heatmap-grid {
+  display: grid;
+  grid-auto-flow: column;
+  gap: var(--memora-heat-gap);
+  width: 100%;
+}
+
+.memora-heat-cell {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--memora-radius-heat);
+  background: var(--memora-heat-0);
+}
+
+.memora-heat-cell.is-empty {
+  visibility: hidden;
+}
+
+.memora-heat-0 { background: var(--memora-heat-0); }
+.memora-heat-1 { background: var(--memora-heat-1); }
+.memora-heat-2 { background: var(--memora-heat-2); }
+.memora-heat-3 { background: var(--memora-heat-3); }
+.memora-heat-4 { background: var(--memora-heat-4); }
+
+.memora-heatmap-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--memora-space-4);
+  flex-wrap: wrap;
+}
+
+.memora-heatmap-weekdays {
+  display: none;
+}
+
+.memora-heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  font-size: var(--memora-text-xs);
+  color: var(--memora-muted);
+}
+
+.memora-heatmap-legend .memora-heat-cell {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  aspect-ratio: auto;
+}
+
+.memora-chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-3);
+  min-height: 220px;
+}
+
+.memora-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--memora-space-3);
+}
+
+.memora-chart-metric {
+  margin: 0;
+  font-family: var(--memora-font-display);
+  font-size: var(--memora-text-2xl);
+  font-weight: 300;
+  color: var(--memora-ink);
+}
+
+.memora-chart-svg {
+  width: 100%;
+  height: 180px;
+}
+
+.memora-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--memora-text-xs);
+  color: var(--memora-muted);
+}
+
+.memora-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 160px;
+}
+
+.memora-bar-col {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.memora-bar-track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  background: var(--memora-progress-bg);
+  border-radius: 3px 3px 2px 2px;
+  overflow: hidden;
+}
+
+.memora-bar-fill {
+  width: 100%;
+  background: var(--memora-accent);
+  border-radius: 3px 3px 0 0;
+  min-height: 0;
+  transition: height var(--memora-duration-progress) var(--memora-ease);
+}
+
+.memora-mastery-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-3);
+}
+
+.memora-mastery-card {
+  padding: var(--memora-space-5);
+}
+
+.memora-mastery-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--memora-space-3);
+  margin-bottom: var(--memora-space-3);
+}
+
+.memora-mastery-stack {
+  display: flex;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--memora-progress-bg);
+}
+
+.memora-mastery-stack-seg {
+  display: block;
+  height: 100%;
+}
+
+.memora-mastery-stack-seg.is-mastered {
+  background: var(--memora-accent);
+}
+
+.memora-mastery-stack-seg.is-learning {
+  background: var(--memora-warn);
+  opacity: 0.75;
+}
+
+.memora-mastery-stack-seg.is-new {
+  background: var(--memora-dot-muted);
+}
+
+.memora-mastery-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--memora-space-2);
+  margin-top: var(--memora-space-3);
+}
+
 /* ——— Review session ——— */
 
 .memora-review-container {
@@ -1602,21 +1824,63 @@
 
 /* ——— Home landing ——— */
 
-.memora-home-hero {
-  padding: var(--memora-space-10) var(--memora-space-8);
-  margin-bottom: var(--memora-space-8);
+.memora-home {
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 8%, rgb(79 122 102 / 0.14), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 88% 18%, rgb(233 229 220 / 0.9), transparent 52%),
+    radial-gradient(ellipse 50% 40% at 70% 88%, rgb(230 237 232 / 0.55), transparent 60%),
+    var(--memora-paper);
 }
 
-.memora-home-hero-title {
-  margin-top: var(--memora-space-4);
-  max-width: 28rem;
+.memora-home .memora-app-bar {
+  background: rgb(246 244 239 / 0.72);
+  backdrop-filter: blur(10px);
 }
 
-.memora-home-hero-copy {
+.memora-home-stage {
+  min-height: calc(100svh - var(--memora-app-bar-height));
+  display: flex;
+  align-items: center;
+  padding: var(--memora-space-8) var(--memora-page-padding-x) var(--memora-space-10);
+}
+
+.memora-home-stage-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  width: 100%;
+}
+
+.memora-home-stage-copy {
+  max-width: 34rem;
+}
+
+.memora-home-brand {
+  margin: 0;
+  font-family: var(--memora-font-display);
+  font-size: clamp(3.4rem, 8vw, 5.6rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--memora-ink);
+}
+
+.memora-home-stage-title {
+  margin: var(--memora-space-5) 0 0;
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--memora-accent-ink);
+  max-width: 18ch;
+}
+
+.memora-home-stage-copy-text {
   margin-top: var(--memora-space-4);
   font-size: var(--memora-text-lg);
-  max-width: 34rem;
   line-height: 1.6;
+  max-width: 34rem;
 }
 
 .memora-home-hero-actions {
@@ -1629,27 +1893,300 @@
   flex-wrap: wrap;
 }
 
-.memora-home-features {
+.memora-home-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 360px;
+}
+
+.memora-home-visual-stack {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 4 / 3.15;
+}
+
+.memora-home-visual-ghost {
+  position: absolute;
+  inset: 8% 6% 4% 6%;
+  border-radius: var(--memora-radius-sheet);
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border);
+  box-shadow: var(--memora-shadow-stack);
+}
+
+.memora-home-visual-ghost-a {
+  transform: rotate(-7deg) translate(-10px, 8px);
+  opacity: 0.55;
+}
+
+.memora-home-visual-ghost-b {
+  transform: rotate(5deg) translate(12px, -6px);
+  opacity: 0.78;
+  background: var(--memora-accent-soft);
+  border-color: var(--memora-border-accent);
+}
+
+.memora-home-demo-card {
+  position: absolute;
+  inset: 4% 2% 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  perspective: 1400px;
+  text-align: left;
+}
+
+.memora-home-demo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.memora-home-demo-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--memora-radius-sheet);
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.memora-home-demo-front {
+  background: var(--memora-surface);
+  border: 1px solid var(--memora-border);
+  border-left: 3px solid var(--memora-accent);
+  box-shadow: var(--memora-shadow-frame);
+}
+
+.memora-home-demo-back {
+  transform: rotateY(180deg);
+  background: var(--memora-accent);
+  color: var(--memora-surface);
+  box-shadow: 0 24px 50px -24px rgb(79 122 102 / 0.55);
+}
+
+.memora-home-demo-copy {
+  margin: 0;
+  font-family: var(--memora-font-display);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.memora-home-demo-hint {
+  margin: 0;
+  font-size: var(--memora-text-sm);
+  color: var(--memora-muted);
+}
+
+.memora-home-demo-back-kicker {
+  margin: 0;
+  font-family: var(--memora-font-mono);
+  font-size: var(--memora-text-kicker);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.memora-home-demo-back .memora-home-demo-copy {
+  color: var(--memora-surface);
+}
+
+.memora-home-pillars {
+  margin-top: var(--memora-space-4);
+  padding: var(--memora-space-8) 0 var(--memora-space-6);
+  border-top: 1px solid var(--memora-border);
+}
+
+.memora-home-pillars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--memora-space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: var(--memora-space-5);
 }
 
-.memora-home-feature {
-  padding: var(--memora-space-5);
+.memora-home-pillar {
+  padding: var(--memora-space-2) var(--memora-space-5) var(--memora-space-2) 0;
 }
 
-.memora-home-feature-title {
+.memora-home-pillar + .memora-home-pillar {
+  padding-left: var(--memora-space-5);
+  border-left: 1px solid var(--memora-border);
+}
+
+.memora-home-pillar-title {
   font-size: var(--memora-text-xl);
   margin: var(--memora-space-3) 0 var(--memora-space-2);
 }
 
-.memora-home-feature-body {
+.memora-home-pillar-body {
   line-height: 1.55;
+  max-width: 28ch;
+}
+
+.memora-home-science {
+  margin-top: var(--memora-space-6);
+  padding: var(--memora-space-8) 0;
+  border-top: 1px solid var(--memora-border);
+}
+
+.memora-home-science-title {
+  margin: var(--memora-space-3) 0 0;
+  max-width: 22ch;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.15;
+}
+
+.memora-home-science-lead {
+  margin-top: var(--memora-space-3);
+  max-width: 42rem;
+  line-height: 1.6;
+  font-size: var(--memora-text-md);
+}
+
+.memora-home-science-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  margin-top: var(--memora-space-6);
+}
+
+.memora-home-science-figure {
+  margin: 0;
+}
+
+.memora-home-science-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: rgb(255 255 255 / 0.45);
+  border: 1px solid var(--memora-border);
+  border-radius: var(--memora-radius-sheet);
+  padding: 12px 8px 4px;
+}
+
+.memora-home-science-axis {
+  fill: var(--memora-muted);
+  font-size: 10px;
+  font-family: var(--memora-font-sans);
+  letter-spacing: 0.04em;
+}
+
+.memora-home-science-grid {
+  stroke: var(--memora-border-strong);
+  stroke-width: 1;
+}
+
+.memora-home-science-decay {
+  stroke: var(--memora-dot-muted);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.memora-home-science-reviews {
+  stroke: var(--memora-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.memora-home-science-dot {
+  fill: var(--memora-accent);
+}
+
+.memora-home-science-caption {
+  margin-top: var(--memora-space-3);
+  font-size: var(--memora-text-sm);
+  line-height: 1.45;
+}
+
+.memora-home-science-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-5);
+}
+
+.memora-home-science-point {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--memora-space-3);
+}
+
+.memora-home-science-index {
+  font-family: var(--memora-font-mono);
+  font-size: var(--memora-text-xs);
+  letter-spacing: 0.08em;
+  color: var(--memora-accent);
+  padding-top: 4px;
+}
+
+.memora-home-science-point-title {
+  margin: 0;
+  font-size: var(--memora-text-lg);
+}
+
+.memora-home-science-point-body {
+  margin: var(--memora-space-2) 0 0;
+  line-height: 1.55;
+  font-size: var(--memora-text-md);
+}
+
+.memora-home-science-how {
+  margin-top: var(--memora-space-7);
+  padding-top: var(--memora-space-5);
+  border-top: 1px solid var(--memora-border);
+  max-width: 44rem;
+}
+
+.memora-home-science-how-title {
+  margin: 0;
+  font-size: var(--memora-text-xl);
+}
+
+.memora-home-science-how-body {
+  margin: var(--memora-space-2) 0 0;
+  line-height: 1.6;
+  font-size: var(--memora-text-md);
+}
+
+.memora-home-science-sources {
+  margin-top: var(--memora-space-6);
+}
+
+.memora-home-science-sources ul {
+  list-style: none;
+  margin: var(--memora-space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.memora-home-science-sources a {
+  color: var(--memora-accent-ink);
+  font-size: var(--memora-text-sm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--memora-border-accent);
+}
+
+.memora-home-science-sources a:hover {
+  color: var(--memora-ink);
 }
 
 .memora-home-footer {
-  margin-top: var(--memora-space-8);
+  margin: var(--memora-space-8) 0 var(--memora-space-10);
   text-align: center;
   font-size: var(--memora-text-sm);
 }
@@ -1671,8 +2208,36 @@
     padding: 32px var(--memora-page-padding-x) 40px;
   }
 
-  .memora-home-hero {
-    padding: var(--memora-space-8) var(--memora-space-6);
+  .memora-home-stage-inner {
+    grid-template-columns: 1fr;
+    gap: var(--memora-space-8);
+  }
+
+  .memora-home-visual {
+    order: -1;
+    min-height: 280px;
+  }
+
+  .memora-home-visual-stack {
+    width: min(100%, 360px);
+  }
+
+  .memora-home-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memora-home-pillar,
+  .memora-home-pillar + .memora-home-pillar {
+    padding: var(--memora-space-4) 0;
+    border-left: none;
+  }
+
+  .memora-home-pillar + .memora-home-pillar {
+    border-top: 1px solid var(--memora-border);
+  }
+
+  .memora-home-science-layout {
+    grid-template-columns: 1fr;
   }
 
   .memora-dashboard-hero,
@@ -1692,6 +2257,10 @@
   .memora-modal-wide {
     max-width: min(920px, calc(100vw - 32px));
   }
+
+  .memora-stats-charts {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1701,6 +2270,32 @@
     --memora-text-display: 30px;
     --memora-text-3xl: 26px;
     --memora-text-2xl: 20px;
+  }
+
+  .memora-heatmap {
+    --memora-heat-col: 12px;
+    --memora-heat-row: 12px;
+    --memora-heat-gap: 3px;
+  }
+
+  .memora-heatmap-board {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .memora-heatmap-months,
+  .memora-heatmap-grid {
+    width: max-content;
+  }
+
+  .memora-heat-cell {
+    width: var(--memora-heat-col);
+    height: var(--memora-heat-col);
+    aspect-ratio: auto;
+  }
+
+  .memora-heatmap-month {
+    font-size: 10px;
   }
 
   .memora-page {
@@ -1726,9 +2321,14 @@
     font-size: var(--memora-text-sm);
   }
 
-  .memora-home-hero {
-    padding: var(--memora-space-6) var(--memora-space-4);
-    margin-bottom: var(--memora-space-6);
+  .memora-home-stage {
+    padding-top: var(--memora-space-6);
+    padding-bottom: var(--memora-space-8);
+    min-height: auto;
+  }
+
+  .memora-home-brand {
+    font-size: clamp(2.8rem, 14vw, 3.6rem);
   }
 
   .memora-home-actions {
@@ -1737,10 +2337,6 @@
 
   .memora-home-actions .memora-btn {
     width: 100%;
-  }
-
-  .memora-home-features {
-    grid-template-columns: 1fr;
   }
 
   .memora-dashboard-hero,
@@ -1932,7 +2528,7 @@
     padding: 14px 18px;
   }
 
-  .memora-home-hero-copy {
+  .memora-home-stage-copy-text {
     font-size: var(--memora-text-md);
   }
 

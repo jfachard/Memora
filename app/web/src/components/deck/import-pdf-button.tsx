@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { FileUp, LoaderCircle } from "lucide-react";
 import { apiFetch } from "@/lib/api";
+import { t } from "@/lib/i18n";
 import { uploadPdf } from "@/lib/upload";
 import type { Deck } from "@/lib/types";
 
@@ -35,7 +36,7 @@ export function ImportPdfButton({
       });
       onImported(deck);
     } catch (err) {
-      onError?.(err instanceof Error ? err.message : "Import PDF impossible");
+      onError?.(err instanceof Error ? err.message : t("deck.couldntImportPdf"));
     } finally {
       setLoading(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -56,10 +57,10 @@ export function ImportPdfButton({
           <FileUp size={16} strokeWidth={1.75} aria-hidden />
         )}
         {loading
-          ? "Import…"
+          ? t("deck.importing")
           : sourcePdfUrl
-            ? "Remplacer le PDF"
-            : "Importer un PDF"}
+            ? t("deck.replacePdf")
+            : t("deck.importPdf")}
       </button>
 
       <input

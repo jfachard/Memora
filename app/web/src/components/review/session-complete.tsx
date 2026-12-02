@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, LayoutDashboard, RotateCcw } from "lucide-react";
+import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 
 type SessionCompleteProps = {
@@ -15,24 +16,29 @@ export function SessionComplete({
 }: SessionCompleteProps) {
   return (
     <section className="memora-session-complete">
-      <p className="memora-kicker memora-kicker-accent">Session terminée</p>
-      <h1 className="memora-display memora-display-lg">Bien joué.</h1>
+      <p className="memora-kicker memora-kicker-accent">{t("review.sessionComplete")}</p>
+      <h1 className="memora-display memora-display-lg">{t("review.niceWork")}</h1>
       <p className="memora-text-muted memora-session-complete-copy">
         {totalGraded > 0
-          ? `${totalGraded} carte${totalGraded > 1 ? "s" : ""} révisée${totalGraded > 1 ? "s" : ""} — streak mise à jour.`
-          : "Rien à réviser pour le moment."}
+          ? t(
+              totalGraded === 1
+                ? "review.cardsReviewed"
+                : "review.cardsReviewedPlural",
+              { count: totalGraded },
+            )
+          : t("review.nothingToReview")}
       </p>
 
       <div className="memora-session-complete-actions">
         {deckId ? (
           <Link href={ROUTES.deck(deckId)} className="memora-btn memora-btn-secondary">
             <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
-            Retour au deck
+            {t("review.backToDeck")}
           </Link>
         ) : null}
         <Link href={ROUTES.dashboard} className="memora-btn memora-btn-primary">
           <LayoutDashboard size={16} strokeWidth={1.75} aria-hidden />
-          Dashboard
+          {t("common.dashboard")}
         </Link>
         {onRestart ? (
           <button
@@ -41,7 +47,7 @@ export function SessionComplete({
             onClick={onRestart}
           >
             <RotateCcw size={16} strokeWidth={1.75} aria-hidden />
-            Relancer
+            {t("review.reviewAgain")}
           </button>
         ) : null}
       </div>

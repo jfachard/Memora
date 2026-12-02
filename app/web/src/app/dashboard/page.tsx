@@ -20,6 +20,7 @@ import {
   StatGridSkeleton,
 } from "@/components/ui/memora-loader";
 import { fetchDashboardData } from "@/lib/dashboard";
+import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import type { DashboardDeck, StatsSummary } from "@/lib/types";
 
@@ -44,7 +45,7 @@ function DashboardContent() {
       setTotalDue(data.totalDue);
       setFocusDeck(data.focusDeck);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Chargement impossible");
+      setError(err instanceof Error ? err.message : t("errors.couldntLoad"));
     } finally {
       setLoading(false);
     }
@@ -58,6 +59,8 @@ function DashboardContent() {
     ? decks
     : decks.filter((deck) => !deck.is_archived);
 
+  const streak = summary?.current_streak ?? 0;
+
   return (
     <>
       <AppHeader active="dashboard" />
@@ -66,14 +69,19 @@ function DashboardContent() {
         <div className="memora-container">
           <div className="memora-dashboard-hero">
             <div>
-              <p className="memora-kicker memora-kicker-accent">Dashboard</p>
+              <p className="memora-kicker memora-kicker-accent">{t("dashboard.kicker")}</p>
               <h1 className="memora-display memora-display-lg memora-dashboard-title">
-                Bon retour.
+                {t("dashboard.title")}
               </h1>
               <p className="memora-text-muted memora-dashboard-subtitle">
                 {totalDue > 0
-                  ? `${totalDue} carte${totalDue > 1 ? "s" : ""} à réviser aujourd’hui.`
-                  : "Rien de dû pour l’instant — streak intact si tu as déjà révisé."}
+                  ? t(
+                      totalDue === 1
+                        ? "dashboard.cardsDue"
+                        : "dashboard.cardsDuePlural",
+                      { count: totalDue },
+                    )
+                  : t("dashboard.nothingDue")}
               </p>
             </div>
 
@@ -84,7 +92,7 @@ function DashboardContent() {
                 onClick={() => setCreateOpen(true)}
               >
                 <Plus size={16} strokeWidth={1.75} aria-hidden />
-                Créer un deck
+                {t("dashboard.createDeck")}
               </button>
               {focusDeck ? (
                 <Link
@@ -92,7 +100,7 @@ function DashboardContent() {
                   className="memora-btn memora-btn-primary memora-btn-lg"
                 >
                   <Play size={16} strokeWidth={1.75} aria-hidden />
-                  Start review · {focusDeck.title}
+                  {t("dashboard.startReviewWithDeck", { title: focusDeck.title })}
                 </Link>
               ) : (
                 <button
@@ -101,7 +109,7 @@ function DashboardContent() {
                   disabled
                 >
                   <Play size={16} strokeWidth={1.75} aria-hidden />
-                  Start review
+                  {t("dashboard.startReview")}
                 </button>
               )}
             </div>
@@ -115,27 +123,31 @@ function DashboardContent() {
                 <article className="memora-surface memora-stat-card">
                   <p className="memora-kicker memora-stat-kicker">
                     <Layers size={12} strokeWidth={1.75} aria-hidden />
-                    À réviser aujourd&apos;hui
+                    {t("dashboard.dueToday")}
                   </p>
                   <p className="memora-stat-value">{totalDue}</p>
                 </article>
                 <article className="memora-surface memora-stat-card">
                   <p className="memora-kicker memora-stat-kicker">
                     <Library size={12} strokeWidth={1.75} aria-hidden />
-                    Decks actifs
+                    {t("dashboard.activeDecks")}
                   </p>
                   <p className="memora-stat-value">{summary?.total_decks ?? 0}</p>
                 </article>
                 <article className="memora-surface memora-stat-card">
                   <p className="memora-kicker memora-stat-kicker">
                     <Flame size={12} strokeWidth={1.75} aria-hidden />
-                    Streak
+                    {t("dashboard.streak")}
                   </p>
                   <p className="memora-stat-value">
                     <span className="memora-pill memora-pill-streak">
                       <Flame size={14} strokeWidth={1.75} aria-hidden />
-                      {summary?.current_streak ?? 0} jour
-                      {(summary?.current_streak ?? 0) > 1 ? "s" : ""}
+                      {t(
+                        streak === 1
+                          ? "stats.streakValue"
+                          : "stats.streakValuePlural",
+                        { count: streak },
+                      )}
                     </span>
                   </p>
                 </article>
@@ -146,9 +158,9 @@ function DashboardContent() {
           <section className="memora-deck-section">
             <div className="memora-deck-section-header">
               <div>
-                <h2 className="memora-section-title">Tes decks</h2>
+                <h2 className="memora-section-title">{t("dashboard.yourDecks")}</h2>
                 <p className="memora-text-muted">
-                  Maîtrise et cartes dues, triés par priorité.
+                  {t("dashboard.decksSubtitle")}
                 </p>
               </div>
 
@@ -159,7 +171,7 @@ function DashboardContent() {
                   onChange={(event) => setShowArchived(event.target.checked)}
                 />
                 <Archive size={14} strokeWidth={1.75} aria-hidden />
-                <span>Afficher les archives</span>
+                <span>{t("dashboard.showArchived")}</span>
               </label>
             </div>
 
@@ -172,7 +184,7 @@ function DashboardContent() {
                   onClick={() => void load(showArchived)}
                 >
                   <RefreshCw size={16} strokeWidth={1.75} aria-hidden />
-                  Réessayer
+                  {t("common.retry")}
                 </button>
               </div>
             ) : null}
@@ -181,7 +193,7 @@ function DashboardContent() {
               <ListLoadingSkeleton
                 variant="deck"
                 count={4}
-                label="Chargement des decks…"
+                label={t("dashboard.loadingDecks")}
               />
             ) : null}
 
@@ -189,7 +201,7 @@ function DashboardContent() {
               <div className="memora-surface memora-empty-state">
                 <Library size={28} strokeWidth={1.5} className="memora-empty-icon" aria-hidden />
                 <p className="memora-text-muted">
-                  Aucun deck pour l’instant. Crée-en un pour commencer.
+                  {t("dashboard.emptyDecks")}
                 </p>
                 <button
                   type="button"
@@ -197,7 +209,7 @@ function DashboardContent() {
                   onClick={() => setCreateOpen(true)}
                 >
                   <Plus size={16} strokeWidth={1.75} aria-hidden />
-                  Créer un deck
+                  {t("dashboard.createDeck")}
                 </button>
               </div>
             ) : null}

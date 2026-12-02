@@ -7,10 +7,11 @@ import { Flashcard } from "@/components/review/flashcard";
 import { GradeButtons } from "@/components/review/grade-buttons";
 import { SessionComplete } from "@/components/review/session-complete";
 import { SessionProgress } from "@/components/review/session-progress";
+import { ListLoadingSkeleton } from "@/components/ui/memora-loader";
+import { t } from "@/lib/i18n";
 import { fetchDueCards, gradeCard } from "@/lib/review";
 import { ROUTES } from "@/lib/routes";
 import type { GradeValue, ReviewCard } from "@/lib/types";
-import { ListLoadingSkeleton } from "@/components/ui/memora-loader";
 
 type ReviewSessionProps = {
   deckId?: string | null;
@@ -38,7 +39,7 @@ export function ReviewSession({ deckId }: ReviewSessionProps) {
       setTotal(cards.length);
       setComplete(cards.length === 0);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Chargement impossible");
+      setError(err instanceof Error ? err.message : t("review.couldntLoad"));
     } finally {
       setLoading(false);
     }
@@ -71,7 +72,7 @@ export function ReviewSession({ deckId }: ReviewSessionProps) {
           setComplete(true);
         }
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Notation impossible");
+        setError(err instanceof Error ? err.message : t("review.couldntGrade"));
       } finally {
         setGrading(false);
       }
@@ -117,7 +118,7 @@ export function ReviewSession({ deckId }: ReviewSessionProps) {
 
   if (loading) {
     return (
-      <ListLoadingSkeleton variant="card" count={2} label="Préparation de la session…" />
+      <ListLoadingSkeleton variant="card" count={2} label={t("review.preparing")} />
     );
   }
 
@@ -131,7 +132,7 @@ export function ReviewSession({ deckId }: ReviewSessionProps) {
           onClick={() => void load()}
         >
           <RefreshCw size={16} strokeWidth={1.75} aria-hidden />
-          Réessayer
+          {t("common.retry")}
         </button>
       </div>
     );
@@ -155,7 +156,7 @@ export function ReviewSession({ deckId }: ReviewSessionProps) {
           className="memora-back-link"
         >
           <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
-          {deckId ? "Retour au deck" : "Retour dashboard"}
+          {deckId ? t("review.backToDeck") : t("review.backToDashboard")}
         </Link>
         <SessionProgress total={total} remaining={queue.length} />
       </div>
@@ -169,7 +170,7 @@ export function ReviewSession({ deckId }: ReviewSessionProps) {
           <GradeButtons card={current} disabled={grading} onGrade={(g) => void onGrade(g)} />
         ) : (
           <p className="memora-text-muted memora-review-grades-hint">
-            Retourne la carte pour noter — raccourcis 1 / 2 / 3 / 4
+            {t("review.flipHint")}
           </p>
         )}
       </div>

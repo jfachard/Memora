@@ -1,3 +1,5 @@
+import { t } from "@/lib/i18n";
+
 type SessionProgressProps = {
   total: number;
   remaining: number;
@@ -10,9 +12,9 @@ export function SessionProgress({ total, remaining }: SessionProgressProps) {
   return (
     <div className="memora-session-progress">
       <div className="memora-session-progress-meta">
-        <span className="memora-kicker">Session</span>
+        <span className="memora-kicker">{t("review.session")}</span>
         <span className="memora-text-muted">
-          {remaining} restante{remaining > 1 ? "s" : ""} · {done}/{total}
+          {t("review.leftMeta", { remaining, done, total })}
         </span>
       </div>
       <div
@@ -21,7 +23,7 @@ export function SessionProgress({ total, remaining }: SessionProgressProps) {
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={done}
-        aria-label="Progression de la session"
+        aria-label={t("review.sessionProgress")}
       >
         <div className="memora-progress-bar" style={{ width: `${pct}%` }} />
       </div>
