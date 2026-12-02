@@ -2,21 +2,21 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { MemoraLogo } from "@/components/auth/logo";
-import { clearTokens } from "@/lib/auth-storage";
+import { logoutSession } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 
 type AppHeaderProps = {
-  active?: "dashboard" | "stats";
+  active?: "dashboard" | "stats" | "settings";
 };
 
 export function AppHeader({ active }: AppHeaderProps) {
   const router = useRouter();
 
-  const logout = () => {
-    clearTokens();
+  const logout = async () => {
+    await logoutSession();
     router.replace(ROUTES.login);
   };
 
@@ -36,10 +36,18 @@ export function AppHeader({ active }: AppHeaderProps) {
         >
           {t("common.stats")}
         </Link>
+        <Link
+          href={ROUTES.settings}
+          className={`memora-btn memora-btn-secondary${active === "settings" ? " memora-nav-link-active" : ""}`}
+          aria-label={t("common.settings")}
+        >
+          <Settings size={16} strokeWidth={1.75} aria-hidden />
+          <span className="memora-btn-label">{t("common.settings")}</span>
+        </Link>
         <button
           type="button"
           className="memora-btn memora-btn-secondary"
-          onClick={logout}
+          onClick={() => void logout()}
           aria-label={t("auth.signOut")}
         >
           <LogOut size={16} strokeWidth={1.75} aria-hidden />

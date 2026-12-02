@@ -90,3 +90,71 @@ async def logout(user_id: str) -> dict:
         {"$inc": {"token_version": 1}}   # $inc est l'équivalent de { increment: 1 } de Prisma
     )
     return {"message": "Logged out successfully"}
+
+
+def _public_user(user: dict) -> dict:
+    return {
+        "id": str(user["_id"]),
+        "username": user["username"],
+        "email": user["email"],
+        "created_at": user["created_at"],
+    }
+
+
+async def get_me(user_id: str) -> dict:
+    db = get_db()
+    user = await db.users.find_one({"_id": ObjectId(user_id)})
+    if not user:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+    return _public_user(user)
+
+
+async def change_password(user_id: str, current_password: str, new_password: str) -> dict:
+    db = get_db()
+    user = await db.users.find_one({"_id": ObjectId(user_id)})
+    if not user:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+
+    if not verify_password(current_password, user["password_hash"]):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid password",
+        )
+
+    await db.users.update_one(
+        {"_id": ObjectId(user_id)},
+        {
+            "$set": {"password_hash": hash_password(new_password)},
+            "$inc": {"token_version": 1},
+        },
+    )
+    return {"message": "Password updated successfully"}
+
+
+async def delete_account(user_id: str, password: str) -> dict:
+    db = get_db()
+    oid = ObjectId(user_id)
+    user = await db.users.find_one({"_id": oid})
+    if not user:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+
+    if not verify_password(password, user["password_hash"]):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid password",
+        )
+
+    deck_ids: list[str] = []
+    async for deck in db.decks.find({"user_id": user_id}, {"_id": 1}):
+        deck_ids.append(str(deck["_id"]))
+
+    if deck_ids:
+        await db.cards.delete_many({"deck_id": {"$in": deck_ids}})
+        await db.decks.delete_many({"user_id": user_id})
+
+    await db.review_states.delete_many({"user_id": user_id})
+    await db.review_logs.delete_many({"user_id": user_id})
+    await db.study_streaks.delete_many({"user_id": user_id})
+    await db.users.delete_one({"_id": oid})
+
+    return {"message": "Account deleted successfully"}

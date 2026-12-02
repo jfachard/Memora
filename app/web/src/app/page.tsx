@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/site-header";
 import { HomeHeroCopy } from "@/components/home/home-hero-copy";
@@ -6,6 +7,14 @@ import { HomePillars } from "@/components/home/home-pillars";
 import { HomeScience } from "@/components/home/home-science";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: t("home.metaTitle"),
+  description: t("home.metaDescription"),
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   return (

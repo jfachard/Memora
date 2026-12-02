@@ -2,17 +2,24 @@
 
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
+  Archive,
+  ArchiveRestore,
   ArrowLeft,
+  Pencil,
   Plus,
   RefreshCw,
   Play,
+  Trash2,
 } from "lucide-react";
 import { RequireAuth } from "@/components/auth/require-auth";
+import { DeckFormModal } from "@/components/dashboard/deck-form-modal";
 import { CardFormModal } from "@/components/deck/card-form-modal";
 import { CardRow } from "@/components/deck/card-row";
 import { ImportPdfButton } from "@/components/deck/import-pdf-button";
 import { AppHeader } from "@/components/layout/app-header";
+import { Tooltip } from "@/components/ui/tooltip";
 import {
   ListLoadingSkeleton,
   SkeletonPulse,
@@ -31,6 +38,7 @@ type DeckDetailPageProps = {
 };
 
 function DeckDetailContent({ deckId }: { deckId: string }) {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [deck, setDeck] = useState<Deck | null>(null);
@@ -42,8 +50,10 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
     new: 0,
   });
   const [formOpen, setFormOpen] = useState(false);
+  const [deckEditOpen, setDeckEditOpen] = useState(false);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deckBusy, setDeckBusy] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
@@ -97,6 +107,40 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
       setError(err instanceof Error ? err.message : t("deck.couldntDelete"));
     } finally {
       setDeletingId(null);
+    }
+  };
+
+  const onToggleArchive = async () => {
+    if (!deck) return;
+    setDeckBusy(true);
+    setError(null);
+    try {
+      const next = await apiFetch<Deck>(`/decks/${deckId}/archive`, {
+        method: "PATCH",
+      });
+      setDeck(next);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("deck.couldntArchive"));
+    } finally {
+      setDeckBusy(false);
+    }
+  };
+
+  const onDeleteDeck = async () => {
+    if (!deck) return;
+    const ok = window.confirm(
+      t("deck.deleteDeckConfirm", { title: deck.title }),
+    );
+    if (!ok) return;
+
+    setDeckBusy(true);
+    setError(null);
+    try {
+      await apiFetch(`/decks/${deckId}`, { method: "DELETE" });
+      router.replace(ROUTES.dashboard);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t("deck.couldntDeleteDeck"));
+      setDeckBusy(false);
     }
   };
 
@@ -164,19 +208,10 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
                 </div>
 
                 <div className="memora-deck-detail-actions">
-                  <div className="memora-dashboard-actions">
-                    <ImportPdfButton
-                      deckId={deckId}
-                      sourcePdfUrl={deck.source_pdf_url}
-                      onImported={(next) => {
-                        setDeck(next);
-                        setPdfError(null);
-                      }}
-                      onError={setPdfError}
-                    />
+                  <div className="memora-deck-detail-primary">
                     <button
                       type="button"
-                      className="memora-btn memora-btn-secondary"
+                      className="memora-btn memora-btn-secondary memora-btn-lg"
                       onClick={openCreate}
                     >
                       <Plus size={16} strokeWidth={1.75} aria-hidden />
@@ -190,6 +225,54 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
                       {t("deck.startReview")}
                     </Link>
                   </div>
+
+                  <div className="memora-deck-detail-manage" role="group" aria-label={t("deck.manageDeck")}>
+                    <button
+                      type="button"
+                      className="memora-btn memora-btn-secondary"
+                      onClick={() => setDeckEditOpen(true)}
+                      disabled={deckBusy}
+                    >
+                      <Pencil size={16} strokeWidth={1.75} aria-hidden />
+                      {t("deck.editDeck")}
+                    </button>
+                    <button
+                      type="button"
+                      className="memora-btn memora-btn-secondary"
+                      onClick={() => void onToggleArchive()}
+                      disabled={deckBusy}
+                    >
+                      {deck.is_archived ? (
+                        <ArchiveRestore size={16} strokeWidth={1.75} aria-hidden />
+                      ) : (
+                        <Archive size={16} strokeWidth={1.75} aria-hidden />
+                      )}
+                      {deck.is_archived
+                        ? t("deck.unarchiveDeck")
+                        : t("deck.archiveDeck")}
+                    </button>
+                    <ImportPdfButton
+                      deckId={deckId}
+                      sourcePdfUrl={deck.source_pdf_url}
+                      onImported={(next) => {
+                        setDeck(next);
+                        setPdfError(null);
+                      }}
+                      onError={setPdfError}
+                    />
+                    <Tooltip content={t("deck.deleteDeck")}>
+                      <button
+                        type="button"
+                        className="memora-btn memora-btn-ghost-danger"
+                        onClick={() => void onDeleteDeck()}
+                        disabled={deckBusy}
+                        aria-label={t("deck.deleteDeck")}
+                      >
+                        <Trash2 size={16} strokeWidth={1.75} aria-hidden />
+                      </button>
+                    </Tooltip>
+                  </div>
+
                   {pdfError ? (
                     <p className="memora-field-error">{pdfError}</p>
                   ) : null}
@@ -306,6 +389,13 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
           setEditingCard(null);
         }}
         onSaved={onSaved}
+      />
+
+      <DeckFormModal
+        open={deckEditOpen}
+        deck={deck}
+        onClose={() => setDeckEditOpen(false)}
+        onSaved={(next) => setDeck(next)}
       />
     </>
   );

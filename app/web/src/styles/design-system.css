@@ -985,7 +985,89 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  gap: var(--memora-space-3);
+}
+
+.memora-deck-detail-primary,
+.memora-deck-detail-manage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   gap: var(--memora-space-2);
+  flex-wrap: wrap;
+}
+
+.memora-deck-detail-manage {
+  padding-top: var(--memora-space-1);
+}
+
+.memora-btn-ghost-danger {
+  background: transparent;
+  color: var(--memora-danger);
+  border-color: transparent;
+  padding-inline: 10px;
+}
+
+.memora-btn-ghost-danger:hover:not(:disabled) {
+  background: rgb(176 87 62 / 0.08);
+  border-color: rgb(176 87 62 / 0.18);
+}
+
+.memora-tooltip-trigger {
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.memora-tooltip {
+  position: fixed;
+  z-index: 80;
+  transform: translate(-50%, calc(-100% - 10px));
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--memora-ink);
+  color: var(--memora-surface);
+  font-family: var(--memora-font-sans);
+  font-size: var(--memora-text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  box-shadow: var(--memora-shadow-raised);
+  pointer-events: none;
+  animation: memora-tooltip-in 0.14s var(--memora-ease);
+}
+
+.memora-tooltip-bottom {
+  transform: translate(-50%, 10px);
+}
+
+.memora-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: var(--memora-ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.memora-tooltip-bottom::after {
+  top: -5px;
+  bottom: auto;
+}
+
+@keyframes memora-tooltip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.memora-pdf-attach {
+  display: contents;
 }
 
 .memora-card-list {
@@ -1501,6 +1583,63 @@
 
 .memora-stats-panel {
   padding: var(--memora-space-5);
+}
+
+.memora-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-5);
+}
+
+.memora-settings-panel {
+  padding: var(--memora-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-4);
+}
+
+.memora-settings-dl {
+  margin: 0;
+  display: grid;
+  gap: var(--memora-space-3);
+}
+
+.memora-settings-dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 10rem) 1fr;
+  gap: var(--memora-space-3);
+  align-items: baseline;
+}
+
+.memora-settings-dl dt {
+  margin: 0;
+  font-size: var(--memora-text-sm);
+  color: var(--memora-muted);
+}
+
+.memora-settings-dl dd {
+  margin: 0;
+  font-size: var(--memora-text-md);
+  color: var(--memora-ink);
+}
+
+.memora-settings-success {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--memora-radius-btn);
+  background: var(--memora-accent-soft);
+  color: var(--memora-accent-ink);
+  font-size: var(--memora-text-sm);
+}
+
+.memora-settings-danger {
+  border-color: rgb(176 87 62 / 0.28);
+}
+
+.memora-app-nav .memora-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .memora-stats-charts {
@@ -2344,12 +2483,16 @@
     gap: var(--memora-space-4);
   }
 
-  .memora-dashboard-actions {
+  .memora-dashboard-actions,
+  .memora-deck-detail-primary,
+  .memora-deck-detail-manage {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .memora-dashboard-actions .memora-btn {
+  .memora-dashboard-actions .memora-btn,
+  .memora-deck-detail-primary .memora-btn,
+  .memora-deck-detail-manage .memora-btn {
     width: 100%;
     justify-content: center;
   }

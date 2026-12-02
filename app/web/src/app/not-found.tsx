@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Home, LayoutDashboard } from "lucide-react";
 import { MemoraLogo } from "@/components/auth/logo";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: t("seo.notFoundTitle"),
+  description: t("seo.notFoundDescription"),
+  path: "/404",
+  noIndex: true,
+});
 
 export default function NotFound() {
   return (

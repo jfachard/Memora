@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { InlineMath } from "@/components/deck/math-extension";
 import { MathFormulaDialog } from "@/components/deck/math-formula-dialog";
+import { Tooltip } from "@/components/ui/tooltip";
 import {
   htmlToPlainPreview,
   isBlankHtml,
@@ -118,23 +119,24 @@ export function CardRichEditor({
             <ListOrdered size={15} strokeWidth={1.75} />
           </button>
           <span className="memora-rich-toolbar-sep" />
-          <button
-            type="button"
-            className={toolbarClass(editor.isActive("inlineMath"))}
-            onClick={() => {
-              if (editor.isActive("inlineMath")) {
-                setMathDraft(String(editor.getAttributes("inlineMath").latex ?? ""));
-              } else {
-                setMathDraft("");
-              }
-              setMathOpen(true);
-            }}
-            aria-label={t("card.insertFormula")}
-            title={t("card.mathFormula")}
-          >
-            <Sigma size={15} strokeWidth={1.75} />
-            {t("card.formula")}
-          </button>
+          <Tooltip content={t("card.mathFormula")}>
+            <button
+              type="button"
+              className={toolbarClass(editor.isActive("inlineMath"))}
+              onClick={() => {
+                if (editor.isActive("inlineMath")) {
+                  setMathDraft(String(editor.getAttributes("inlineMath").latex ?? ""));
+                } else {
+                  setMathDraft("");
+                }
+                setMathOpen(true);
+              }}
+              aria-label={t("card.insertFormula")}
+            >
+              <Sigma size={15} strokeWidth={1.75} />
+              {t("card.formula")}
+            </button>
+          </Tooltip>
         </div>
 
         <EditorContent editor={editor} />

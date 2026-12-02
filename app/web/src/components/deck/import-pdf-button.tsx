@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { FileUp, LoaderCircle } from "lucide-react";
+import { Tooltip } from "@/components/ui/tooltip";
 import { apiFetch } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import { uploadPdf } from "@/lib/upload";
@@ -36,7 +37,7 @@ export function ImportPdfButton({
       });
       onImported(deck);
     } catch (err) {
-      onError?.(err instanceof Error ? err.message : t("deck.couldntImportPdf"));
+      onError?.(err instanceof Error ? err.message : t("deck.couldntAttachPdf"));
     } finally {
       setLoading(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -45,23 +46,25 @@ export function ImportPdfButton({
 
   return (
     <>
-      <button
-        type="button"
-        className="memora-btn memora-btn-secondary"
-        disabled={loading}
-        onClick={() => inputRef.current?.click()}
-      >
-        {loading ? (
-          <LoaderCircle size={16} strokeWidth={1.75} className="memora-spin" aria-hidden />
-        ) : (
-          <FileUp size={16} strokeWidth={1.75} aria-hidden />
-        )}
-        {loading
-          ? t("deck.importing")
-          : sourcePdfUrl
-            ? t("deck.replacePdf")
-            : t("deck.importPdf")}
-      </button>
+      <Tooltip content={t("deck.pdfHint")}>
+        <button
+          type="button"
+          className="memora-btn memora-btn-secondary"
+          disabled={loading}
+          onClick={() => inputRef.current?.click()}
+        >
+          {loading ? (
+            <LoaderCircle size={16} strokeWidth={1.75} className="memora-spin" aria-hidden />
+          ) : (
+            <FileUp size={16} strokeWidth={1.75} aria-hidden />
+          )}
+          {loading
+            ? t("deck.attachingPdf")
+            : sourcePdfUrl
+              ? t("deck.replacePdf")
+              : t("deck.attachPdf")}
+        </button>
+      </Tooltip>
 
       <input
         ref={inputRef}

@@ -1,3 +1,10 @@
+export type UserProfile = {
+  id: string;
+  username: string;
+  email: string;
+  created_at: string;
+};
+
 export type DeckCategory =
   | "mathematics"
   | "history"

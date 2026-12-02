@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
-import { t } from "@/lib/i18n";
+import { rootMetadata } from "@/lib/seo";
 import "./globals.css";
 
 const hankenGrotesk = Hanken_Grotesk({
@@ -15,15 +15,17 @@ const newsreader = Newsreader({
   weight: ["300", "400", "500"],
 });
 
-export const metadata: Metadata = {
-  title: "Memora",
-  description: t("home.metaDescription"),
-};
+export const metadata: Metadata = rootMetadata;
 
-export const viewport = {
+export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  viewportFit: "cover" as const,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f4ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#4f7a66" },
+  ],
+  colorScheme: "light",
 };
 
 export default function RootLayout({
