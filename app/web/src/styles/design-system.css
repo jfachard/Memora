@@ -524,6 +524,14 @@
 .memora-flashcard {
   perspective: 1600px;
   cursor: pointer;
+  width: 100%;
+  max-width: 720px;
+  height: min(420px, 58vh);
+  margin: 0 auto;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
 }
 
 .memora-flashcard-inner {
@@ -531,17 +539,13 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform var(--memora-duration-flip) var(--memora-ease);
-}
-
-.memora-flashcard-flipped .memora-flashcard-inner {
-  transform: rotateY(180deg);
 }
 
 .memora-flashcard-face {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   border-radius: var(--memora-radius-sheet);
   padding: 38px 44px;
   display: flex;
@@ -590,10 +594,23 @@
   color: var(--memora-danger);
 }
 
+.memora-grade-btn-hard {
+  color: var(--memora-warn);
+  background: var(--memora-learning-bg);
+  border-color: rgb(140 122 47 / 0.28);
+}
+
 .memora-grade-btn-good {
   background: var(--memora-accent-soft);
   border-color: var(--memora-border-accent-soft);
   color: var(--memora-accent-ink);
+}
+
+.memora-grade-shortcut {
+  font-size: var(--memora-text-xs);
+  font-weight: 500;
+  opacity: 0.65;
+  margin-left: 4px;
 }
 
 .memora-grade-btn-easy {
@@ -1480,6 +1497,109 @@
   box-shadow: 0 0 0 3px rgb(79 122 102 / 0.15);
 }
 
+/* ——— Review session ——— */
+
+.memora-review-container {
+  max-width: 860px;
+}
+
+.memora-review-session {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-5);
+}
+
+.memora-review-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--memora-space-3);
+}
+
+.memora-session-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--memora-space-3);
+  margin-bottom: var(--memora-space-2);
+}
+
+.memora-flashcard-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  overflow: auto;
+}
+
+.memora-flashcard-body .memora-card-preview {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-height: 0;
+}
+
+.memora-flashcard-hint {
+  margin: var(--memora-space-3) 0 0;
+  font-size: var(--memora-text-sm);
+  color: var(--memora-muted);
+}
+
+.memora-flashcard-back-kicker {
+  margin: 0;
+  font-family: var(--memora-font-mono);
+  font-size: var(--memora-text-kicker);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.72);
+}
+
+.memora-flashcard-body-back .memora-md,
+.memora-flashcard-body-back .memora-text-muted {
+  color: var(--memora-surface);
+}
+
+.memora-flashcard-body-back .memora-md code {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--memora-surface);
+}
+
+.memora-review-grades {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memora-review-grades-hint {
+  text-align: center;
+  font-size: var(--memora-text-sm);
+}
+
+.memora-review-error {
+  text-align: center;
+}
+
+.memora-session-complete {
+  text-align: center;
+  padding: var(--memora-space-10) var(--memora-space-4);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.memora-session-complete-copy {
+  margin-top: var(--memora-space-3);
+  line-height: 1.55;
+}
+
+.memora-session-complete-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--memora-space-3);
+  margin-top: var(--memora-space-6);
+}
+
 /* ——— Home landing ——— */
 
 .memora-home-hero {
@@ -1765,8 +1885,24 @@
     width: 100%;
   }
 
+  .memora-flashcard {
+    height: min(380px, 52vh);
+  }
+
   .memora-flashcard-face {
     padding: 24px 20px;
+  }
+
+  .memora-session-complete-actions {
+    flex-direction: column;
+  }
+
+  .memora-session-complete-actions .memora-btn {
+    width: 100%;
+  }
+
+  .memora-review-grades .memora-grade-row {
+    width: 100%;
   }
 }
 

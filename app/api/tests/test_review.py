@@ -38,9 +38,18 @@ def test_new_card_without_state_is_due():
     assert is_due(None, NOW) is True
 
 
-def test_card_scheduled_today_is_due():
+def test_card_scheduled_in_the_future_today_is_not_due_yet():
     later_today = NOW.replace(hour=23)
-    assert is_due(later_today, NOW) is True
+    assert is_due(later_today, NOW) is False
+
+
+def test_card_scheduled_now_or_past_is_due():
+    assert is_due(NOW, NOW) is True
+    assert is_due(NOW - timedelta(minutes=5), NOW) is True
+
+
+def test_card_scheduled_in_ten_minutes_is_not_due_yet():
+    assert is_due(NOW + timedelta(minutes=10), NOW) is False
 
 
 def test_card_scheduled_tomorrow_is_not_due():
@@ -49,7 +58,7 @@ def test_card_scheduled_tomorrow_is_not_due():
 
 
 def test_naive_datetime_is_treated_as_utc():
-    naive = datetime(2026, 8, 28, 23, 0)
+    naive = datetime(2026, 8, 28, 12, 0)  # before NOW (14:30)
     assert is_due(naive, NOW) is True
 
 

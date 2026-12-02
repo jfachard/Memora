@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 MIN_EASE_FACTOR = 1.3
 HARD_PENALTY = 0.15
 EASY_BONUS = 1.3
+AGAIN_DELAY = timedelta(minutes=10)
 
 
 @dataclass(frozen=True)
@@ -28,11 +29,27 @@ def compute_sm2(
         now = datetime.now(timezone.utc)
 
     if grade == 0:
-        interval = 1
-        repetitions = 0
-    elif grade == 1:
-        ease_factor -= HARD_PENALTY
-    elif grade == 2:
+        # Failed recall → short requeue (learning), reset streak of successes
+        return SM2Result(
+            ease_factor=max(MIN_EASE_FACTOR, ease_factor),
+            interval=0,
+            repetitions=0,
+            next_review_at=now + AGAIN_DELAY,
+        )
+
+    if grade == 1:
+        # Hard: lower ease; learning cards graduate to 1 day, reviews keep interval
+        ease_factor = max(MIN_EASE_FACTOR, ease_factor - HARD_PENALTY)
+        if interval <= 0:
+            interval = 1
+        return SM2Result(
+            ease_factor=ease_factor,
+            interval=interval,
+            repetitions=repetitions,
+            next_review_at=now + timedelta(days=interval),
+        )
+
+    if grade == 2:
         interval = _next_interval(interval, ease_factor)
         repetitions += 1
     else:

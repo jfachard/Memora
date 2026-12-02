@@ -1,4 +1,9 @@
 {
   "python.defaultInterpreterPath": "${workspaceFolder}/app/api/venv/Scripts/python.exe",
-  "python.analysis.extraPaths": ["${workspaceFolder}/app/api"]
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/app/api"
+  ],
+  "cursorpyright.analysis.extraPaths": [
+    "${workspaceFolder}/app/api"
+  ]
 }

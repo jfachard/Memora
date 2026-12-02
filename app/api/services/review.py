@@ -23,9 +23,10 @@ def start_of_next_day(now: datetime) -> datetime:
 
 
 def is_due(next_review_at: datetime | None, now: datetime) -> bool:
+    """Due when unset or scheduled at/before now (supports sub-day Again delays)."""
     if next_review_at is None:
         return True
-    return as_utc(next_review_at) < start_of_next_day(now)
+    return as_utc(next_review_at) <= as_utc(now)
 
 
 def streak_date(now: datetime) -> str:

@@ -2,21 +2,31 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from services.sm2 import MIN_EASE_FACTOR, compute_sm2
+from services.sm2 import AGAIN_DELAY, MIN_EASE_FACTOR, compute_sm2
 
 NOW = datetime(2026, 8, 28, 12, 0, tzinfo=timezone.utc)
 
 
-def test_again_resets_interval_and_repetitions():
+def test_again_requeues_in_ten_minutes_and_resets_repetitions():
     result = compute_sm2(2.5, 12, 4, 0, now=NOW)
+
+    assert result.interval == 0
+    assert result.repetitions == 0
+    assert result.ease_factor == 2.5
+    assert result.next_review_at == NOW + AGAIN_DELAY
+    assert AGAIN_DELAY == timedelta(minutes=10)
+
+
+def test_hard_on_learning_card_schedules_one_day():
+    result = compute_sm2(2.5, 0, 0, 1, now=NOW)
 
     assert result.interval == 1
     assert result.repetitions == 0
-    assert result.ease_factor == 2.5
+    assert result.ease_factor == pytest.approx(2.35)
     assert result.next_review_at == NOW + timedelta(days=1)
 
 
-def test_hard_keeps_interval_and_decreases_ease():
+def test_hard_on_review_keeps_interval_and_decreases_ease():
     result = compute_sm2(2.5, 12, 4, 1, now=NOW)
 
     assert result.interval == 12

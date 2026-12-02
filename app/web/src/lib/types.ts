@@ -39,9 +39,43 @@ export type StatsSummary = {
   current_streak: number;
 };
 
-export type DueCard = {
+export type ReviewState = {
+  _id: string;
+  card_id: string;
+  user_id: string;
+  deck_id?: string | null;
+  ease_factor: number;
+  interval: number;
+  repetitions: number;
+  last_grade: number | null;
+  next_review_at: string;
+  last_reviewed_at: string | null;
+};
+
+export type ReviewCard = {
   _id: string;
   deck_id: string;
+  front_text: string;
+  back_text: string;
+  front_image_url?: string | null;
+  back_image_url?: string | null;
+  created_at: string;
+  updated_at: string;
+  review_state: ReviewState | null;
+};
+
+/** Alias used by dashboard due aggregation */
+export type DueCard = ReviewCard;
+
+export type GradeValue = 0 | 1 | 2 | 3;
+
+export type GradeResult = {
+  card_id: string;
+  ease_factor: number;
+  interval: number;
+  repetitions: number;
+  next_review_at: string;
+  last_grade: number;
 };
 
 export type DashboardDeck = Deck & {
