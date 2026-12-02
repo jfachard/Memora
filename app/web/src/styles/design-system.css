@@ -121,6 +121,7 @@
   font-size: var(--memora-text-md);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 /* ——— Typography ——— */
@@ -1479,33 +1480,327 @@
   box-shadow: 0 0 0 3px rgb(79 122 102 / 0.15);
 }
 
-@media (max-width: 720px) {
+/* ——— Home landing ——— */
+
+.memora-home-hero {
+  padding: var(--memora-space-10) var(--memora-space-8);
+  margin-bottom: var(--memora-space-8);
+}
+
+.memora-home-hero-title {
+  margin-top: var(--memora-space-4);
+  max-width: 28rem;
+}
+
+.memora-home-hero-copy {
+  margin-top: var(--memora-space-4);
+  font-size: var(--memora-text-lg);
+  max-width: 34rem;
+  line-height: 1.6;
+}
+
+.memora-home-hero-actions {
+  margin-top: var(--memora-space-6);
+}
+
+.memora-home-actions {
+  display: flex;
+  gap: var(--memora-space-3);
+  flex-wrap: wrap;
+}
+
+.memora-home-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--memora-space-4);
+}
+
+.memora-home-feature {
+  padding: var(--memora-space-5);
+}
+
+.memora-home-feature-title {
+  font-size: var(--memora-text-xl);
+  margin: var(--memora-space-3) 0 var(--memora-space-2);
+}
+
+.memora-home-feature-body {
+  line-height: 1.55;
+}
+
+.memora-home-footer {
+  margin-top: var(--memora-space-8);
+  text-align: center;
+  font-size: var(--memora-text-sm);
+}
+
+.memora-home-footer a {
+  font-weight: 600;
+}
+
+/* ——— Responsive ——— */
+
+@media (max-width: 960px) {
+  :root {
+    --memora-page-padding-x: 24px;
+    --memora-text-display: 34px;
+    --memora-text-3xl: 28px;
+  }
+
   .memora-page {
-    padding: 28px 20px 36px;
+    padding: 32px var(--memora-page-padding-x) 40px;
+  }
+
+  .memora-home-hero {
+    padding: var(--memora-space-8) var(--memora-space-6);
+  }
+
+  .memora-dashboard-hero,
+  .memora-deck-detail-hero {
+    align-items: stretch;
+  }
+
+  .memora-dashboard-actions,
+  .memora-deck-detail-actions {
+    width: 100%;
+  }
+
+  .memora-deck-detail-actions {
+    align-items: stretch;
+  }
+
+  .memora-modal-wide {
+    max-width: min(920px, calc(100vw - 32px));
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --memora-page-padding-x: 16px;
+    --memora-app-bar-height: 58px;
+    --memora-text-display: 30px;
+    --memora-text-3xl: 26px;
+    --memora-text-2xl: 20px;
+  }
+
+  .memora-page {
+    padding: 24px var(--memora-page-padding-x) 32px;
   }
 
   .memora-app-bar {
-    padding: 0 20px;
+    padding: 0 var(--memora-page-padding-x);
+    gap: var(--memora-space-2);
+  }
+
+  .memora-app-nav {
+    gap: var(--memora-space-2);
+  }
+
+  .memora-app-nav .memora-btn {
+    padding: 10px 12px;
+    font-size: var(--memora-text-sm);
+  }
+
+  .memora-nav-link {
+    padding: 6px 8px;
+    font-size: var(--memora-text-sm);
+  }
+
+  .memora-home-hero {
+    padding: var(--memora-space-6) var(--memora-space-4);
+    margin-bottom: var(--memora-space-6);
+  }
+
+  .memora-home-actions {
+    flex-direction: column;
+  }
+
+  .memora-home-actions .memora-btn {
+    width: 100%;
+  }
+
+  .memora-home-features {
+    grid-template-columns: 1fr;
+  }
+
+  .memora-dashboard-hero,
+  .memora-deck-detail-hero {
+    gap: var(--memora-space-4);
+  }
+
+  .memora-dashboard-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .memora-dashboard-actions .memora-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .memora-deck-section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .memora-stat-grid {
+    grid-template-columns: 1fr 1fr;
     gap: var(--memora-space-3);
+  }
+
+  .memora-stat-value {
+    font-size: var(--memora-text-2xl);
   }
 
   .memora-deck-row,
   .memora-card-row {
     flex-direction: column;
     align-items: stretch;
+    padding: var(--memora-space-4);
   }
 
   .memora-deck-row-actions,
   .memora-card-row-actions {
     width: 100%;
+    flex-direction: row;
   }
 
   .memora-deck-row-actions .memora-btn,
   .memora-card-row-actions .memora-btn {
     width: 100%;
+    justify-content: center;
+  }
+
+  .memora-deck-mastery {
+    max-width: none;
+  }
+
+  .memora-auth-page {
+    padding: var(--memora-space-4) var(--memora-space-3);
+    align-items: flex-start;
+  }
+
+  .memora-auth-card {
+    padding: var(--memora-space-6) var(--memora-space-4);
+    border-radius: var(--memora-radius-card);
+  }
+
+  .memora-auth-title {
+    font-size: var(--memora-text-2xl);
+  }
+
+  .memora-modal-backdrop {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .memora-modal,
+  .memora-modal-wide,
+  .memora-math-dialog {
+    max-width: none;
+    width: 100%;
+    max-height: 100vh;
+    min-height: 100vh;
+    border-radius: 0;
+    padding: var(--memora-space-5) var(--memora-space-4);
+  }
+
+  .memora-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--memora-surface);
+    padding-bottom: var(--memora-space-3);
+  }
+
+  .memora-modal-actions {
+    flex-direction: column-reverse;
+    position: sticky;
+    bottom: 0;
+    background: var(--memora-surface);
+    padding-top: var(--memora-space-3);
+  }
+
+  .memora-modal-actions .memora-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   .memora-card-form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .memora-category-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .memora-rich-toolbar {
+    gap: 2px;
+  }
+
+  .memora-rich-tool {
+    padding: 6px;
+  }
+
+  .memora-not-found {
+    margin-top: 36px;
+    padding: 0 var(--memora-space-1);
+  }
+
+  .memora-not-found-actions {
+    flex-direction: column;
+  }
+
+  .memora-not-found-actions .memora-btn {
+    width: 100%;
+  }
+
+  .memora-grade-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .memora-grade-btn {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .memora-flashcard-face {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --memora-text-display: 28px;
+    --memora-text-3xl: 24px;
+  }
+
+  .memora-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memora-app-nav .memora-nav-link {
+    display: none;
+  }
+
+  .memora-logo {
+    font-size: var(--memora-text-md);
+  }
+
+  .memora-category-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memora-btn-lg {
+    padding: 14px 18px;
+  }
+
+  .memora-home-hero-copy {
+    font-size: var(--memora-text-md);
+  }
+
+  .memora-app-nav .memora-btn-secondary .memora-btn-label {
+    display: none;
   }
 }

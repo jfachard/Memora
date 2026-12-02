@@ -33,9 +33,10 @@ export function AppHeader({ active }: AppHeaderProps) {
           type="button"
           className="memora-btn memora-btn-secondary"
           onClick={logout}
+          aria-label="Déconnexion"
         >
           <LogOut size={16} strokeWidth={1.75} aria-hidden />
-          Déconnexion
+          <span className="memora-btn-label">Déconnexion</span>
         </button>
       </nav>
     </header>

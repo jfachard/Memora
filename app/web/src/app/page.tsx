@@ -33,66 +33,32 @@ export default function HomePage() {
       <SiteHeader />
       <main className="memora-page">
         <div className="memora-container">
-          <section
-            className="memora-surface-hero"
-            style={{
-              padding: "var(--memora-space-10) var(--memora-space-8)",
-              marginBottom: "var(--memora-space-8)",
-            }}
-          >
+          <section className="memora-surface-hero memora-home-hero">
             <p className="memora-kicker memora-kicker-accent">Flashcards intelligentes</p>
-            <h1
-              className="memora-display memora-display-xl"
-              style={{ marginTop: "var(--memora-space-4)", maxWidth: "28rem" }}
-            >
+            <h1 className="memora-display memora-display-xl memora-home-hero-title">
               Mémorise avec calme.
             </h1>
-            <p
-              className="memora-text-muted"
-              style={{
-                marginTop: "var(--memora-space-4)",
-                fontSize: "var(--memora-text-lg)",
-                maxWidth: "34rem",
-                lineHeight: 1.6,
-              }}
-            >
+            <p className="memora-text-muted memora-home-hero-copy">
               Memora t&apos;aide à retenir ce qui compte — decks, révisions quotidiennes
               et suivi de progression, sans bruit.
             </p>
-            <div style={{ marginTop: "var(--memora-space-6)" }}>
+            <div className="memora-home-hero-actions">
               <HomeHeroActions />
             </div>
           </section>
 
-          <section
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: "var(--memora-space-4)",
-            }}
-          >
+          <section className="memora-home-features">
             {features.map((feature) => {
               const Icon = feature.icon;
               return (
-                <article
-                  key={feature.title}
-                  className="memora-surface"
-                  style={{ padding: "var(--memora-space-5) var(--memora-space-5)" }}
-                >
+                <article key={feature.title} className="memora-surface memora-home-feature">
                   <div className="memora-feature-icon" aria-hidden>
                     <Icon size={18} strokeWidth={1.75} />
                   </div>
-                  <h2
-                    className="memora-heading"
-                    style={{
-                      fontSize: "var(--memora-text-xl)",
-                      marginBottom: "var(--memora-space-2)",
-                      marginTop: "var(--memora-space-3)",
-                    }}
-                  >
+                  <h2 className="memora-heading memora-home-feature-title">
                     {feature.title}
                   </h2>
-                  <p className="memora-text-muted" style={{ lineHeight: 1.55 }}>
+                  <p className="memora-text-muted memora-home-feature-body">
                     {feature.body}
                   </p>
                 </article>
@@ -100,16 +66,9 @@ export default function HomePage() {
             })}
           </section>
 
-          <p
-            className="memora-text-muted"
-            style={{
-              marginTop: "var(--memora-space-8)",
-              textAlign: "center",
-              fontSize: "var(--memora-text-sm)",
-            }}
-          >
+          <p className="memora-text-muted memora-home-footer">
             Déjà membre ?{" "}
-            <Link href={ROUTES.login} className="memora-text-accent-ink" style={{ fontWeight: 600 }}>
+            <Link href={ROUTES.login} className="memora-text-accent-ink">
               Connexion
             </Link>
           </p>

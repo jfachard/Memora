@@ -15,11 +15,11 @@ export function SiteHeader({ showAuthLinks = true }: SiteHeaderProps) {
         <nav className="memora-app-nav">
           <Link href={ROUTES.login} className="memora-btn memora-btn-secondary">
             <LogIn size={16} strokeWidth={1.75} aria-hidden />
-            Connexion
+            <span className="memora-btn-label">Connexion</span>
           </Link>
           <Link href={ROUTES.register} className="memora-btn memora-btn-primary">
             <Sparkles size={16} strokeWidth={1.75} aria-hidden />
-            Commencer
+            <span className="memora-btn-label">Commencer</span>
           </Link>
         </nav>
       ) : null}

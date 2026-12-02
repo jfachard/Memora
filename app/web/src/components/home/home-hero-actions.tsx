@@ -15,7 +15,7 @@ export function HomeHeroActions() {
 
   if (authed) {
     return (
-      <div style={{ display: "flex", gap: "var(--memora-space-3)", flexWrap: "wrap" }}>
+      <div className="memora-home-actions">
         <Link href={ROUTES.dashboard} className="memora-btn memora-btn-primary memora-btn-lg">
           <LayoutDashboard size={16} strokeWidth={1.75} aria-hidden />
           Ouvrir le dashboard
@@ -25,7 +25,7 @@ export function HomeHeroActions() {
   }
 
   return (
-    <div style={{ display: "flex", gap: "var(--memora-space-3)", flexWrap: "wrap" }}>
+    <div className="memora-home-actions">
       <Link href={ROUTES.register} className="memora-btn memora-btn-primary memora-btn-lg">
         <UserPlus size={16} strokeWidth={1.75} aria-hidden />
         Créer un compte
