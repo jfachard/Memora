@@ -2,21 +2,24 @@
 
 import Link from "next/link";
 import { use, useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
-  LogOut,
   Plus,
   RefreshCw,
   Play,
 } from "lucide-react";
-import { MemoraLogo } from "@/components/auth/logo";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { CardFormModal } from "@/components/deck/card-form-modal";
 import { CardRow } from "@/components/deck/card-row";
 import { ImportPdfButton } from "@/components/deck/import-pdf-button";
+import { AppHeader } from "@/components/layout/app-header";
+import {
+  ListLoadingSkeleton,
+  SkeletonPulse,
+  StatGridSkeleton,
+} from "@/components/ui/memora-loader";
 import { apiFetch } from "@/lib/api";
-import { clearTokens } from "@/lib/auth-storage";
+import { htmlToPlainPreview } from "@/lib/card-content";
 import { fetchDeckDetail } from "@/lib/deck-detail";
 import { ROUTES } from "@/lib/routes";
 import type { Card, Deck, DeckStat } from "@/lib/types";
@@ -27,7 +30,6 @@ type DeckDetailPageProps = {
 };
 
 function DeckDetailContent({ deckId }: { deckId: string }) {
-  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [deck, setDeck] = useState<Deck | null>(null);
@@ -63,11 +65,6 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
     void load();
   }, [load]);
 
-  const logout = () => {
-    clearTokens();
-    router.replace(ROUTES.login);
-  };
-
   const openCreate = () => {
     setEditingCard(null);
     setFormOpen(true);
@@ -78,21 +75,13 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
     setFormOpen(true);
   };
 
-  const onSaved = (card: Card) => {
-    setCards((prev) => {
-      const exists = prev.some((item) => item._id === card._id);
-      if (exists) {
-        return prev.map((item) => (item._id === card._id ? card : item));
-      }
-      return [card, ...prev];
-    });
+  const onSaved = () => {
     void load();
   };
 
   const onDelete = async (card: Card) => {
-    const ok = window.confirm(
-      `Supprimer la carte « ${card.front_text.slice(0, 60) || "sans titre"} » ?`,
-    );
+    const preview = htmlToPlainPreview(card.front_text).slice(0, 60) || "sans titre";
+    const ok = window.confirm(`Supprimer la carte « ${preview} » ?`);
     if (!ok) return;
 
     setDeletingId(card._id);
@@ -116,22 +105,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
 
   return (
     <>
-      <header className="memora-app-bar">
-        <MemoraLogo href={ROUTES.dashboard} />
-        <nav className="memora-app-nav">
-          <Link href={ROUTES.dashboard} className="memora-nav-link">
-            Dashboard
-          </Link>
-          <button
-            type="button"
-            className="memora-btn memora-btn-secondary"
-            onClick={logout}
-          >
-            <LogOut size={16} strokeWidth={1.75} aria-hidden />
-            Déconnexion
-          </button>
-        </nav>
-      </header>
+      <AppHeader />
 
       <main className="memora-page">
         <div className="memora-container">
@@ -140,6 +114,21 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
               <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
               Retour dashboard
             </Link>
+
+            {loading && !deck ? (
+              <div className="memora-deck-detail-hero">
+                <div className="memora-deck-detail-hero-skeleton">
+                  <SkeletonPulse className="memora-skeleton-line memora-skeleton-line-sm" />
+                  <SkeletonPulse className="memora-skeleton-line memora-skeleton-hero-title" />
+                  <SkeletonPulse className="memora-skeleton-line memora-skeleton-meta" />
+                </div>
+                <div className="memora-dashboard-actions">
+                  <SkeletonPulse className="memora-skeleton-btn" />
+                  <SkeletonPulse className="memora-skeleton-btn" />
+                  <SkeletonPulse className="memora-skeleton-btn memora-skeleton-btn-lg" />
+                </div>
+              </div>
+            ) : null}
 
             {deck ? (
               <div className="memora-deck-detail-hero">
@@ -205,28 +194,34 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
           </div>
 
           <section className="memora-stat-grid">
-            <article className="memora-surface memora-stat-card">
-              <p className="memora-kicker">Total</p>
-              <p className="memora-stat-value">{loading ? "—" : stats.total}</p>
-            </article>
-            <article className="memora-surface memora-stat-card">
-              <p className="memora-kicker">
-                <span className="memora-pill memora-pill-mastered">Maîtrisées</span>
-              </p>
-              <p className="memora-stat-value">{loading ? "—" : stats.mastered}</p>
-            </article>
-            <article className="memora-surface memora-stat-card">
-              <p className="memora-kicker">
-                <span className="memora-pill memora-pill-learning">En cours</span>
-              </p>
-              <p className="memora-stat-value">{loading ? "—" : stats.learning}</p>
-            </article>
-            <article className="memora-surface memora-stat-card">
-              <p className="memora-kicker">
-                <span className="memora-pill memora-pill-new">Nouvelles</span>
-              </p>
-              <p className="memora-stat-value">{loading ? "—" : stats.new}</p>
-            </article>
+            {loading ? (
+              <StatGridSkeleton count={4} />
+            ) : (
+              <>
+                <article className="memora-surface memora-stat-card">
+                  <p className="memora-kicker">Total</p>
+                  <p className="memora-stat-value">{stats.total}</p>
+                </article>
+                <article className="memora-surface memora-stat-card">
+                  <p className="memora-kicker">
+                    <span className="memora-pill memora-pill-mastered">Maîtrisées</span>
+                  </p>
+                  <p className="memora-stat-value">{stats.mastered}</p>
+                </article>
+                <article className="memora-surface memora-stat-card">
+                  <p className="memora-kicker">
+                    <span className="memora-pill memora-pill-learning">En cours</span>
+                  </p>
+                  <p className="memora-stat-value">{stats.learning}</p>
+                </article>
+                <article className="memora-surface memora-stat-card">
+                  <p className="memora-kicker">
+                    <span className="memora-pill memora-pill-new">Nouvelles</span>
+                  </p>
+                  <p className="memora-stat-value">{stats.new}</p>
+                </article>
+              </>
+            )}
           </section>
 
           <section className="memora-deck-section">
@@ -254,9 +249,11 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
             ) : null}
 
             {!error && loading ? (
-              <div className="memora-surface memora-empty-state">
-                <p className="memora-text-muted">Chargement des cartes…</p>
-              </div>
+              <ListLoadingSkeleton
+                variant="card"
+                count={4}
+                label="Chargement des cartes…"
+              />
             ) : null}
 
             {!error && !loading && cards.length === 0 ? (

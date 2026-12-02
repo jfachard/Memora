@@ -2,28 +2,28 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import {
   Archive,
   Flame,
   Layers,
   Library,
-  LogOut,
   Play,
   Plus,
   RefreshCw,
 } from "lucide-react";
-import { MemoraLogo } from "@/components/auth/logo";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { CreateDeckModal } from "@/components/dashboard/create-deck-modal";
 import { DeckRow } from "@/components/dashboard/deck-row";
+import { AppHeader } from "@/components/layout/app-header";
+import {
+  ListLoadingSkeleton,
+  StatGridSkeleton,
+} from "@/components/ui/memora-loader";
 import { fetchDashboardData } from "@/lib/dashboard";
-import { clearTokens } from "@/lib/auth-storage";
 import { ROUTES } from "@/lib/routes";
 import type { DashboardDeck, StatsSummary } from "@/lib/types";
 
 function DashboardContent() {
-  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [showArchived, setShowArchived] = useState(false);
@@ -54,33 +54,13 @@ function DashboardContent() {
     void load(showArchived);
   }, [load, showArchived]);
 
-  const logout = () => {
-    clearTokens();
-    router.replace(ROUTES.login);
-  };
-
   const visibleDecks = showArchived
     ? decks
     : decks.filter((deck) => !deck.is_archived);
 
   return (
     <>
-      <header className="memora-app-bar">
-        <MemoraLogo href={ROUTES.dashboard} />
-        <nav className="memora-app-nav">
-          <Link href={ROUTES.dashboard} className="memora-nav-link memora-nav-link-active">
-            Dashboard
-          </Link>
-          <button
-            type="button"
-            className="memora-btn memora-btn-secondary"
-            onClick={logout}
-          >
-            <LogOut size={16} strokeWidth={1.75} aria-hidden />
-            Déconnexion
-          </button>
-        </nav>
-      </header>
+      <AppHeader active="dashboard" />
 
       <main className="memora-page">
         <div className="memora-container">
@@ -128,37 +108,39 @@ function DashboardContent() {
           </div>
 
           <section className="memora-stat-grid">
-            <article className="memora-surface memora-stat-card">
-              <p className="memora-kicker memora-stat-kicker">
-                <Layers size={12} strokeWidth={1.75} aria-hidden />
-                À réviser aujourd&apos;hui
-              </p>
-              <p className="memora-stat-value">{loading ? "—" : totalDue}</p>
-            </article>
-            <article className="memora-surface memora-stat-card">
-              <p className="memora-kicker memora-stat-kicker">
-                <Library size={12} strokeWidth={1.75} aria-hidden />
-                Decks actifs
-              </p>
-              <p className="memora-stat-value">
-                {loading ? "—" : (summary?.total_decks ?? 0)}
-              </p>
-            </article>
-            <article className="memora-surface memora-stat-card">
-              <p className="memora-kicker memora-stat-kicker">
-                <Flame size={12} strokeWidth={1.75} aria-hidden />
-                Streak
-              </p>
-              <p className="memora-stat-value">
-                {loading ? "—" : (
-                  <span className="memora-pill memora-pill-streak">
-                    <Flame size={14} strokeWidth={1.75} aria-hidden />
-                    {summary?.current_streak ?? 0} jour
-                    {(summary?.current_streak ?? 0) > 1 ? "s" : ""}
-                  </span>
-                )}
-              </p>
-            </article>
+            {loading ? (
+              <StatGridSkeleton count={3} />
+            ) : (
+              <>
+                <article className="memora-surface memora-stat-card">
+                  <p className="memora-kicker memora-stat-kicker">
+                    <Layers size={12} strokeWidth={1.75} aria-hidden />
+                    À réviser aujourd&apos;hui
+                  </p>
+                  <p className="memora-stat-value">{totalDue}</p>
+                </article>
+                <article className="memora-surface memora-stat-card">
+                  <p className="memora-kicker memora-stat-kicker">
+                    <Library size={12} strokeWidth={1.75} aria-hidden />
+                    Decks actifs
+                  </p>
+                  <p className="memora-stat-value">{summary?.total_decks ?? 0}</p>
+                </article>
+                <article className="memora-surface memora-stat-card">
+                  <p className="memora-kicker memora-stat-kicker">
+                    <Flame size={12} strokeWidth={1.75} aria-hidden />
+                    Streak
+                  </p>
+                  <p className="memora-stat-value">
+                    <span className="memora-pill memora-pill-streak">
+                      <Flame size={14} strokeWidth={1.75} aria-hidden />
+                      {summary?.current_streak ?? 0} jour
+                      {(summary?.current_streak ?? 0) > 1 ? "s" : ""}
+                    </span>
+                  </p>
+                </article>
+              </>
+            )}
           </section>
 
           <section className="memora-deck-section">
@@ -196,9 +178,11 @@ function DashboardContent() {
             ) : null}
 
             {!error && loading ? (
-              <div className="memora-surface memora-empty-state">
-                <p className="memora-text-muted">Chargement des decks…</p>
-              </div>
+              <ListLoadingSkeleton
+                variant="deck"
+                count={4}
+                label="Chargement des decks…"
+              />
             ) : null}
 
             {!error && !loading && visibleDecks.length === 0 ? (
