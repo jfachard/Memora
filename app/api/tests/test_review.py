@@ -136,6 +136,7 @@ def test_grade_first_review_creates_state_log_and_streak():
 
     async def run():
         with patch("services.review.get_db", return_value=db), \
+             patch("services.review.get_user_timezone", new=AsyncMock(return_value="UTC")), \
              patch("services.review.datetime", FrozenDateTime):
             return await grade_card(CARD_ID, 2, USER_ID)
 
@@ -188,6 +189,7 @@ def test_grade_existing_state_updates_instead_of_insert():
 
     async def run():
         with patch("services.review.get_db", return_value=db), \
+             patch("services.review.get_user_timezone", new=AsyncMock(return_value="UTC")), \
              patch("services.review.datetime", FrozenDateTime):
             return await grade_card(CARD_ID, 2, USER_ID)
 

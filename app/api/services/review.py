@@ -2,6 +2,7 @@ from datetime import datetime, time, timedelta, timezone
 
 from fastapi import HTTPException
 
+from core.timezone_utils import as_utc, local_date_iso
 from db.mongodb import get_db
 from schemas.common import (
     DUE_DEFAULT_LIMIT,
@@ -9,6 +10,7 @@ from schemas.common import (
     clamp_limit,
     clamp_offset,
 )
+from services.auth import get_user_timezone
 from services.deck import get_deck, object_id_or_404
 from services.serialize import normalize_card_doc, normalize_review_state_doc, page_dict
 from services.sm2 import compute_sm2
@@ -16,12 +18,6 @@ from services.sm2 import compute_sm2
 DEFAULT_EASE_FACTOR = 2.5
 DEFAULT_INTERVAL = 0
 DEFAULT_REPETITIONS = 0
-
-
-def as_utc(dt: datetime) -> datetime:
-    if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
 
 
 def start_of_next_day(now: datetime) -> datetime:
@@ -36,8 +32,8 @@ def is_due(next_review_at: datetime | None, now: datetime) -> bool:
     return as_utc(next_review_at) <= as_utc(now)
 
 
-def streak_date(now: datetime) -> str:
-    return as_utc(now).date().isoformat()
+def streak_date(now: datetime, tz_name: str | None = None) -> str:
+    return local_date_iso(now, tz_name)
 
 
 async def _deck_ids_for_user(user_id: str, deck_id: str | None = None) -> list[str]:
@@ -174,11 +170,13 @@ async def grade_card(card_id: str, grade: int, user_id: str) -> dict:
         "reviewed_at": now,
     })
 
+    tz_name = await get_user_timezone(user_id)
+    day = streak_date(now, tz_name)
     await db.study_streaks.update_one(
-        {"user_id": user_id, "date": streak_date(now)},
+        {"user_id": user_id, "date": day},
         {
             "$inc": {"cards_reviewed": 1},
-            "$setOnInsert": {"user_id": user_id, "date": streak_date(now)},
+            "$setOnInsert": {"user_id": user_id, "date": day},
         },
         upsert=True,
     )

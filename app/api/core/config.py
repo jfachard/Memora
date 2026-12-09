@@ -21,6 +21,10 @@ class Settings(BaseSettings):
         "http://localhost:8081,"
         "http://127.0.0.1:8081"
     )
+    # When true, forgot-password responses include reset_token (local/dev/tests).
+    auth_expose_reset_token: bool = False
+    password_reset_expire_minutes: int = 30
+    app_public_url: str = "http://localhost:3000"
 
     @property
     def cors_origin_list(self) -> list[str]:

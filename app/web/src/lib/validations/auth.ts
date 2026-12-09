@@ -30,7 +30,23 @@ export const deleteAccountSchema = z.object({
   password: z.string().min(1, t("validation.passwordRequired")),
 });
 
+export const forgotPasswordSchema = z.object({
+  email: z.email(t("validation.invalidEmail")),
+});
+
+export const resetPasswordSchema = z
+  .object({
+    new_password: z.string().min(8, t("validation.passwordMin")),
+    confirm_password: z.string().min(1, t("validation.passwordRequired")),
+  })
+  .refine((data) => data.new_password === data.confirm_password, {
+    message: t("auth.passwordsDontMatch"),
+    path: ["confirm_password"],
+  });
+
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 export type DeleteAccountInput = z.infer<typeof deleteAccountSchema>;
+export type ForgotPasswordInput = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;

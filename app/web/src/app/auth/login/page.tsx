@@ -78,6 +78,10 @@ export default function LoginPage() {
           />
         </FormField>
 
+        <p className="memora-text-muted" style={{ marginTop: "-4px" }}>
+          <Link href={ROUTES.forgotPassword}>{t("auth.forgotPasswordLink")}</Link>
+        </p>
+
         <button
           type="submit"
           className="memora-btn memora-btn-primary memora-btn-block memora-btn-lg"

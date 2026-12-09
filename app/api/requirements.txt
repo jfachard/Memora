@@ -10,3 +10,4 @@ python-multipart
 cloudinary
 supabase==2.31.0
 pytest
+httpx

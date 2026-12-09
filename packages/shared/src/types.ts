@@ -2,7 +2,20 @@ export type UserProfile = {
   id: string;
   username: string;
   email: string;
+  timezone: string;
   created_at: string;
+};
+
+export type DashboardResponse = {
+  decks: DashboardDeck[];
+  summary: StatsSummary;
+  total_due: number;
+  focus_deck_id: string | null;
+};
+
+export type ForgotPasswordResponse = {
+  message: string;
+  reset_token?: string | null;
 };
 
 export type DeckCategory =

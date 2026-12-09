@@ -65,19 +65,26 @@ export function ReviewSession({ deckId }: ReviewSessionProps) {
 
       try {
         await gradeCard(current._id, grade);
-        setQueue((prev) => prev.slice(1));
         setFlipped(false);
 
-        if (queue.length <= 1) {
-          setComplete(true);
+        // Again (0): requeue at end — matches API 10-min learning step.
+        if (grade === 0) {
+          setQueue((prev) => [...prev.slice(1), current]);
+          return;
         }
+
+        setQueue((prev) => {
+          const next = prev.slice(1);
+          if (next.length === 0) setComplete(true);
+          return next;
+        });
       } catch (err) {
         setError(err instanceof Error ? err.message : t("review.couldntGrade"));
       } finally {
         setGrading(false);
       }
     },
-    [current, flipped, grading, queue.length],
+    [current, flipped, grading],
   );
 
   useEffect(() => {

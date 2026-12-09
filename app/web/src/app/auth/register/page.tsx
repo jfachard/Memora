@@ -15,6 +15,7 @@ import { authRequest } from "@/lib/api";
 import { setTokens } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
+import { detectBrowserTimezone } from "@/lib/timezone";
 import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
 
 export default function RegisterPage() {
@@ -34,7 +35,10 @@ export default function RegisterPage() {
     setApiError(null);
 
     try {
-      const tokens = await authRequest<AuthTokens>(API_PATHS.auth.register, data);
+      const tokens = await authRequest<AuthTokens>(API_PATHS.auth.register, {
+        ...data,
+        timezone: detectBrowserTimezone(),
+      });
       setTokens(tokens);
       router.replace(ROUTES.dashboard);
     } catch (error) {

@@ -1,15 +1,16 @@
 from datetime import date, datetime, timedelta, timezone
 
+from core.timezone_utils import as_utc, local_date_iso, resolve_tz
 from db.mongodb import get_db
-from services.review import as_utc
+from services.auth import get_user_timezone
 
 MASTERED_INTERVAL = 21
 HEATMAP_DAYS = 365
 HISTORY_DAYS = 90
 
 
-def _today(now: datetime) -> date:
-    return as_utc(now).date()
+def _today(now: datetime, tz_name: str | None = None) -> date:
+    return date.fromisoformat(local_date_iso(now, tz_name))
 
 
 def _date_range(end: date, days: int) -> list[date]:
@@ -81,7 +82,8 @@ def _cards_by_category(
 
 async def get_streak_stats(user_id: str) -> dict:
     now = datetime.now(timezone.utc)
-    today = _today(now)
+    tz_name = await get_user_timezone(user_id)
+    today = _today(now, tz_name)
     start = today - timedelta(days=HEATMAP_DAYS - 1)
 
     db = get_db()
@@ -114,11 +116,13 @@ async def get_streak_stats(user_id: str) -> dict:
     }
 
 
-async def get_deck_stats(user_id: str) -> list[dict]:
+async def get_deck_stats(user_id: str, include_archived: bool = False) -> list[dict]:
     db = get_db()
-    decks = await db.decks.find(
-        {"user_id": user_id, "is_archived": False},
-    ).to_list(None)
+    query: dict = {"user_id": user_id}
+    if not include_archived:
+        query["is_archived"] = False
+
+    decks = await db.decks.find(query).to_list(None)
 
     if not decks:
         return []
@@ -157,9 +161,11 @@ async def get_deck_stats(user_id: str) -> list[dict]:
 
 async def get_review_history(user_id: str) -> list[dict]:
     now = datetime.now(timezone.utc)
-    today = _today(now)
+    tz_name = await get_user_timezone(user_id)
+    today = _today(now, tz_name)
     start = today - timedelta(days=HISTORY_DAYS - 1)
-    start_dt = datetime.combine(start, datetime.min.time(), tzinfo=timezone.utc)
+    tz = resolve_tz(tz_name)
+    start_dt = datetime.combine(start, datetime.min.time(), tzinfo=tz).astimezone(timezone.utc)
 
     db = get_db()
     logs = await db.review_logs.find(
@@ -172,7 +178,7 @@ async def get_review_history(user_id: str) -> list[dict]:
 
     counts: dict[str, int] = {}
     for log in logs:
-        day = as_utc(log["reviewed_at"]).date().isoformat()
+        day = local_date_iso(as_utc(log["reviewed_at"]), tz_name)
         counts[day] = counts.get(day, 0) + 1
 
     return [
@@ -183,7 +189,8 @@ async def get_review_history(user_id: str) -> list[dict]:
 
 async def get_summary(user_id: str) -> dict:
     now = datetime.now(timezone.utc)
-    today = _today(now)
+    tz_name = await get_user_timezone(user_id)
+    today = _today(now, tz_name)
 
     db = get_db()
     total_cards_reviewed = await db.review_logs.count_documents({"user_id": user_id})

@@ -6,6 +6,7 @@ async def ensure_indexes() -> None:
 
     await db.users.create_index("email", unique=True)
     await db.users.create_index("username", unique=True)
+    await db.users.create_index("password_reset_token_hash", sparse=True)
 
     await db.decks.create_index([("user_id", 1), ("is_archived", 1)])
     await db.decks.create_index([("user_id", 1), ("created_at", -1)])

@@ -1,13 +1,17 @@
 from datetime import datetime
+from typing import Optional
+
 from pydantic import BaseModel, EmailStr, field_validator
 
-# DTO pour l'inscription — ce que le client envoie
+from core.timezone_utils import is_valid_timezone
+
+
 class RegisterSchema(BaseModel):
     username: str
-    email: EmailStr        # valide automatiquement le format email
+    email: EmailStr
     password: str
+    timezone: Optional[str] = None
 
-    # Equivalent de @MinLength(8)
     @field_validator("password")
     @classmethod
     def password_min_length(cls, v: str) -> str:
@@ -15,7 +19,6 @@ class RegisterSchema(BaseModel):
             raise ValueError("Password must be at least 8 characters")
         return v
 
-    # Equivalent de @MaxLength(20)
     @field_validator("username")
     @classmethod
     def username_max_length(cls, v: str) -> str:
@@ -23,17 +26,27 @@ class RegisterSchema(BaseModel):
             raise ValueError("Username must be at most 20 characters")
         return v
 
-# DTO pour la connexion
+    @field_validator("timezone")
+    @classmethod
+    def timezone_valid(cls, v: Optional[str]) -> Optional[str]:
+        if v is None or not v.strip():
+            return None
+        name = v.strip()
+        if not is_valid_timezone(name):
+            raise ValueError("Invalid timezone")
+        return name
+
+
 class LoginSchema(BaseModel):
     email: EmailStr
     password: str
 
-# Ce que l'API retourne après auth — jamais le password_hash
+
 class TokenSchema(BaseModel):
     access_token: str
     refresh_token: str
 
-# DTO pour le refresh token
+
 class RefreshSchema(BaseModel):
     refresh_token: str
 
@@ -42,7 +55,24 @@ class UserPublicSchema(BaseModel):
     id: str
     username: str
     email: EmailStr
+    timezone: str = "UTC"
     created_at: datetime
+
+
+class UpdateProfileSchema(BaseModel):
+    timezone: Optional[str] = None
+
+    @field_validator("timezone")
+    @classmethod
+    def timezone_valid(cls, v: Optional[str]) -> Optional[str]:
+        if v is None:
+            return v
+        name = v.strip()
+        if not name:
+            raise ValueError("Timezone cannot be empty")
+        if not is_valid_timezone(name):
+            raise ValueError("Invalid timezone")
+        return name
 
 
 class ChangePasswordSchema(BaseModel):
@@ -59,3 +89,24 @@ class ChangePasswordSchema(BaseModel):
 
 class DeleteAccountSchema(BaseModel):
     password: str
+
+
+class ForgotPasswordSchema(BaseModel):
+    email: EmailStr
+
+
+class ForgotPasswordResponseSchema(BaseModel):
+    message: str
+    reset_token: Optional[str] = None
+
+
+class ResetPasswordSchema(BaseModel):
+    token: str
+    new_password: str
+
+    @field_validator("new_password")
+    @classmethod
+    def new_password_min_length(cls, v: str) -> str:
+        if len(v) < 8:
+            raise ValueError("Password must be at least 8 characters")
+        return v

@@ -6,6 +6,7 @@ import { PageLoading } from "@/components/ui/memora-loader";
 import { isAuthenticated } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
+import { syncUserTimezone } from "@/lib/timezone";
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const router = useRouter();
@@ -18,7 +19,9 @@ export function RequireAuth({ children }: { children: ReactNode }) {
     setReady(true);
     if (!authed) {
       router.replace(ROUTES.login);
+      return;
     }
+    void syncUserTimezone();
   }, [router]);
 
   if (!ready || !ok) {

@@ -10,10 +10,10 @@ import { FormField } from "@/components/auth/form-field";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { AppHeader } from "@/components/layout/app-header";
 import { PageLoading } from "@/components/ui/memora-loader";
-import { API_PATHS } from "@memora/shared";
+import { API_PATHS, type AuthTokens } from "@memora/shared";
 
 import { apiFetch } from "@/lib/api";
-import { clearTokens } from "@/lib/auth-storage";
+import { clearTokens, setTokens } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import type { UserProfile } from "@/lib/types";
@@ -65,13 +65,14 @@ function SettingsContent() {
     setPasswordSuccess(null);
     passwordForm.clearErrors("root");
     try {
-      await apiFetch(API_PATHS.auth.changePassword, {
+      const tokens = await apiFetch<AuthTokens>(API_PATHS.auth.changePassword, {
         method: "POST",
         body: JSON.stringify({
           current_password: data.current_password,
           new_password: data.new_password,
         }),
       });
+      setTokens(tokens);
       passwordForm.reset();
       setPasswordSuccess(t("auth.passwordUpdated"));
     } catch (err) {
@@ -151,6 +152,10 @@ function SettingsContent() {
                   <div>
                     <dt>{t("auth.memberSince")}</dt>
                     <dd>{memberSince}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("auth.timezone")}</dt>
+                    <dd>{profile.timezone}</dd>
                   </div>
                 </dl>
               </section>

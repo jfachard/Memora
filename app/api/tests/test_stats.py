@@ -91,6 +91,9 @@ def test_get_streak_stats_shape():
 
     async def run():
         with patch("services.stats.get_db", return_value=db), patch(
+            "services.stats.get_user_timezone",
+            new=AsyncMock(return_value="UTC"),
+        ), patch(
             "services.stats.datetime",
             FrozenDateTime,
         ):
@@ -152,6 +155,9 @@ def test_get_review_history_counts_by_day():
 
     async def run():
         with patch("services.stats.get_db", return_value=db), patch(
+            "services.stats.get_user_timezone",
+            new=AsyncMock(return_value="UTC"),
+        ), patch(
             "services.stats.datetime",
             FrozenDateTime,
         ):
@@ -177,6 +183,9 @@ def test_get_summary_aggregates_counts():
 
     async def run():
         with patch("services.stats.get_db", return_value=db), patch(
+            "services.stats.get_user_timezone",
+            new=AsyncMock(return_value="UTC"),
+        ), patch(
             "services.stats.datetime",
             FrozenDateTime,
         ):

@@ -32,7 +32,12 @@ export const API_PATHS = {
     logout: "/auth/logout",
     me: "/auth/me",
     changePassword: "/auth/change-password",
+    forgotPassword: "/auth/forgot-password",
+    resetPassword: "/auth/reset-password",
     deleteAccount: "/auth/delete-account",
+  },
+  dashboard: {
+    root: (archived = false) => withQuery("/dashboard", { archived }),
   },
   decks: {
     root: "/decks",
