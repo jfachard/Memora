@@ -9,6 +9,8 @@ import { FormField } from "@/components/auth/form-field";
 import { CardContentPreview } from "@/components/deck/card-content-preview";
 import { CardRichEditor } from "@/components/deck/card-rich-editor";
 import { ImageUploadField } from "@/components/deck/image-upload-field";
+import { API_PATHS } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import type { Card } from "@/lib/types";
@@ -88,11 +90,11 @@ export function CardFormModal({
     try {
       const payload = toCardPayload(values);
       const saved = isEdit && card
-        ? await apiFetch<Card>(`/decks/${deckId}/cards/${card._id}`, {
+        ? await apiFetch<Card>(API_PATHS.cards.byId(deckId, card._id), {
             method: "PATCH",
             body: JSON.stringify(payload),
           })
-        : await apiFetch<Card>(`/decks/${deckId}/cards`, {
+        : await apiFetch<Card>(API_PATHS.cards.root(deckId), {
             method: "POST",
             body: JSON.stringify(payload),
           });

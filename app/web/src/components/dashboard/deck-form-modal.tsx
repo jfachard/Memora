@@ -6,6 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Save, X } from "lucide-react";
 import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { FormField } from "@/components/auth/form-field";
+import { API_PATHS } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import type { Deck } from "@/lib/types";
@@ -73,11 +75,11 @@ export function DeckFormModal({
 
     try {
       const next = isEdit
-        ? await apiFetch<Deck>(`/decks/${deck!._id}`, {
+        ? await apiFetch<Deck>(API_PATHS.decks.byId(deck!._id), {
             method: "PATCH",
             body: JSON.stringify(data),
           })
-        : await apiFetch<Deck>("/decks", {
+        : await apiFetch<Deck>(API_PATHS.decks.root, {
             method: "POST",
             body: JSON.stringify(data),
           });

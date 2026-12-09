@@ -1,26 +1,23 @@
+import { API_PATHS } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import type {
   DashboardDeck,
   Deck,
   DeckStat,
-  DueCard,
+  DueSummary,
   StatsSummary,
 } from "@/lib/types";
 
 export async function fetchDashboardData(includeArchived: boolean) {
-  const [decks, deckStats, summary, dueCards] = await Promise.all([
-    apiFetch<Deck[]>(`/decks?archived=${includeArchived}`),
-    apiFetch<DeckStat[]>("/stats/decks"),
-    apiFetch<StatsSummary>("/stats/summary"),
-    apiFetch<DueCard[]>("/review/due"),
+  const [decks, deckStats, summary, dueSummary] = await Promise.all([
+    apiFetch<Deck[]>(API_PATHS.decks.list(includeArchived)),
+    apiFetch<DeckStat[]>(API_PATHS.stats.decks),
+    apiFetch<StatsSummary>(API_PATHS.stats.summary),
+    apiFetch<DueSummary>(API_PATHS.review.dueSummary()),
   ]);
 
   const statsByDeck = new Map(deckStats.map((stat) => [stat.deck_id, stat]));
-  const dueByDeck = new Map<string, number>();
-
-  for (const card of dueCards) {
-    dueByDeck.set(card.deck_id, (dueByDeck.get(card.deck_id) ?? 0) + 1);
-  }
 
   const dashboardDecks: DashboardDeck[] = decks.map((deck) => {
     const stats = statsByDeck.get(deck._id);
@@ -29,7 +26,7 @@ export async function fetchDashboardData(includeArchived: boolean) {
 
     return {
       ...deck,
-      due_count: dueByDeck.get(deck._id) ?? 0,
+      due_count: dueSummary.by_deck[deck._id] ?? 0,
       total,
       mastered,
       learning: stats?.learning ?? 0,
@@ -43,7 +40,7 @@ export async function fetchDashboardData(includeArchived: boolean) {
     return a.title.localeCompare(b.title, "fr");
   });
 
-  const totalDue = dueCards.length;
+  const totalDue = dueSummary.total;
   const focusDeck =
     dashboardDecks.find((deck) => !deck.is_archived && deck.due_count > 0) ??
     null;

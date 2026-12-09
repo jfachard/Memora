@@ -3,7 +3,14 @@ from datetime import datetime, time, timedelta, timezone
 from fastapi import HTTPException
 
 from db.mongodb import get_db
+from schemas.common import (
+    DUE_DEFAULT_LIMIT,
+    DUE_MAX_LIMIT,
+    clamp_limit,
+    clamp_offset,
+)
 from services.deck import get_deck, object_id_or_404
+from services.serialize import normalize_card_doc, normalize_review_state_doc, page_dict
 from services.sm2 import compute_sm2
 
 DEFAULT_EASE_FACTOR = 2.5
@@ -33,26 +40,24 @@ def streak_date(now: datetime) -> str:
     return as_utc(now).date().isoformat()
 
 
-def _serialize(doc: dict) -> dict:
-    if "_id" in doc:
-        doc["_id"] = str(doc["_id"])
-    return doc
+async def _deck_ids_for_user(user_id: str, deck_id: str | None = None) -> list[str]:
+    db = get_db()
+    if deck_id is not None:
+        await get_deck(deck_id, user_id)
+        return [deck_id]
+
+    decks = await db.decks.find(
+        {"user_id": user_id, "is_archived": False},
+        {"_id": 1},
+    ).to_list(None)
+    return [str(deck["_id"]) for deck in decks]
 
 
-async def get_due_cards(user_id: str, deck_id: str | None = None) -> list:
+async def _collect_due_cards(user_id: str, deck_id: str | None = None) -> list[dict]:
     now = datetime.now(timezone.utc)
     db = get_db()
 
-    if deck_id is not None:
-        await get_deck(deck_id, user_id)
-        deck_ids = [deck_id]
-    else:
-        decks = await db.decks.find(
-            {"user_id": user_id, "is_archived": False},
-            {"_id": 1},
-        ).to_list(None)
-        deck_ids = [str(deck["_id"]) for deck in decks]
-
+    deck_ids = await _deck_ids_for_user(user_id, deck_id)
     if not deck_ids:
         return []
 
@@ -66,7 +71,7 @@ async def get_due_cards(user_id: str, deck_id: str | None = None) -> list:
     ).to_list(None)
     state_by_card = {state["card_id"]: state for state in states}
 
-    due = []
+    due: list[dict] = []
     for card in cards:
         cid = str(card["_id"])
         state = state_by_card.get(cid)
@@ -74,9 +79,9 @@ async def get_due_cards(user_id: str, deck_id: str | None = None) -> list:
         if not is_due(next_review_at, now):
             continue
 
-        card["_id"] = cid
-        card["review_state"] = _serialize(state) if state else None
-        due.append(card)
+        normalized = normalize_card_doc(card)
+        normalized["review_state"] = normalize_review_state_doc(state)
+        due.append(normalized)
 
     due.sort(key=_due_sort_key)
     return due
@@ -87,6 +92,29 @@ def _due_sort_key(card: dict):
     if not state or not state.get("next_review_at"):
         return (0, datetime.min.replace(tzinfo=timezone.utc))
     return (1, as_utc(state["next_review_at"]))
+
+
+async def get_due_cards(
+    user_id: str,
+    deck_id: str | None = None,
+    limit: int | None = None,
+    offset: int | None = None,
+) -> dict:
+    page_limit = clamp_limit(limit, DUE_DEFAULT_LIMIT, DUE_MAX_LIMIT)
+    page_offset = clamp_offset(offset)
+    due = await _collect_due_cards(user_id, deck_id)
+    total = len(due)
+    items = due[page_offset: page_offset + page_limit]
+    return page_dict(items, total, page_limit, page_offset)
+
+
+async def get_due_summary(user_id: str, deck_id: str | None = None) -> dict:
+    due = await _collect_due_cards(user_id, deck_id)
+    by_deck: dict[str, int] = {}
+    for card in due:
+        key = card["deck_id"]
+        by_deck[key] = by_deck.get(key, 0) + 1
+    return {"total": len(due), "by_deck": by_deck}
 
 
 async def grade_card(card_id: str, grade: int, user_id: str) -> dict:
@@ -133,8 +161,7 @@ async def grade_card(card_id: str, grade: int, user_id: str) -> dict:
             "user_id": user_id,
             **updates,
         }
-        insert = await db.review_states.insert_one(doc)
-        doc["_id"] = str(insert.inserted_id)
+        await db.review_states.insert_one(doc)
     else:
         await db.review_states.update_one({"_id": state["_id"]}, {"$set": updates})
 

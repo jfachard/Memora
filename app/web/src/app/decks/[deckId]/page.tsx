@@ -25,6 +25,8 @@ import {
   SkeletonPulse,
   StatGridSkeleton,
 } from "@/components/ui/memora-loader";
+import { API_PATHS } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import { htmlToPlainPreview } from "@/lib/card-content";
 import { fetchDeckDetail } from "@/lib/deck-detail";
@@ -100,7 +102,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
     setError(null);
 
     try {
-      await apiFetch(`/decks/${deckId}/cards/${card._id}`, { method: "DELETE" });
+      await apiFetch(API_PATHS.cards.byId(deckId, card._id), { method: "DELETE" });
       setCards((prev) => prev.filter((item) => item._id !== card._id));
       void load();
     } catch (err) {
@@ -115,7 +117,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
     setDeckBusy(true);
     setError(null);
     try {
-      const next = await apiFetch<Deck>(`/decks/${deckId}/archive`, {
+      const next = await apiFetch<Deck>(API_PATHS.decks.archive(deckId), {
         method: "PATCH",
       });
       setDeck(next);
@@ -136,7 +138,7 @@ function DeckDetailContent({ deckId }: { deckId: string }) {
     setDeckBusy(true);
     setError(null);
     try {
-      await apiFetch(`/decks/${deckId}`, { method: "DELETE" });
+      await apiFetch(API_PATHS.decks.byId(deckId), { method: "DELETE" });
       router.replace(ROUTES.dashboard);
     } catch (err) {
       setError(err instanceof Error ? err.message : t("deck.couldntDeleteDeck"));

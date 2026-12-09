@@ -1,8 +1,17 @@
-from fastapi import HTTPException
 from datetime import datetime, timezone
+
+from fastapi import HTTPException
+
 from db.mongodb import get_db
 from schemas.card import CreateCardSchema, UpdateCardSchema
-from services.deck import object_id_or_404, get_deck
+from schemas.common import (
+    CARDS_DEFAULT_LIMIT,
+    CARDS_MAX_LIMIT,
+    clamp_limit,
+    clamp_offset,
+)
+from services.deck import get_deck, object_id_or_404
+from services.serialize import normalize_card_doc, page_dict
 
 
 async def create_card(deck_id: str, data: CreateCardSchema, user_id: str) -> dict:
@@ -21,19 +30,31 @@ async def create_card(deck_id: str, data: CreateCardSchema, user_id: str) -> dic
     }
     result = await db.cards.insert_one(card)
     card["_id"] = str(result.inserted_id)
-    return card
+    return normalize_card_doc(card)
 
 
-async def get_cards(deck_id: str, user_id: str) -> list:
+async def get_cards(
+    deck_id: str,
+    user_id: str,
+    limit: int | None = None,
+    offset: int | None = None,
+) -> dict:
     await get_deck(deck_id, user_id)
 
+    page_limit = clamp_limit(limit, CARDS_DEFAULT_LIMIT, CARDS_MAX_LIMIT)
+    page_offset = clamp_offset(offset)
+
     db = get_db()
-    cursor = db.cards.find({"deck_id": deck_id}).sort("created_at", -1)
-    cards = []
-    async for card in cursor:
-        card["_id"] = str(card["_id"])
-        cards.append(card)
-    return cards
+    query = {"deck_id": deck_id}
+    total = await db.cards.count_documents(query)
+    cursor = (
+        db.cards.find(query)
+        .sort("created_at", -1)
+        .skip(page_offset)
+        .limit(page_limit)
+    )
+    cards = [normalize_card_doc(card) async for card in cursor]
+    return page_dict(cards, total, page_limit, page_offset)
 
 
 async def get_card(deck_id: str, card_id: str, user_id: str) -> dict:
@@ -46,11 +67,15 @@ async def get_card(deck_id: str, card_id: str, user_id: str) -> dict:
     })
     if not card:
         raise HTTPException(status_code=404, detail="Card not found")
-    card["_id"] = str(card["_id"])
-    return card
+    return normalize_card_doc(card)
 
 
-async def update_card(deck_id: str, card_id: str, data: UpdateCardSchema, user_id: str) -> dict:
+async def update_card(
+    deck_id: str,
+    card_id: str,
+    data: UpdateCardSchema,
+    user_id: str,
+) -> dict:
     await get_deck(deck_id, user_id)
 
     updates = data.model_dump(exclude_none=True)
@@ -67,8 +92,7 @@ async def update_card(deck_id: str, card_id: str, data: UpdateCardSchema, user_i
     )
     if not result:
         raise HTTPException(status_code=404, detail="Card not found")
-    result["_id"] = str(result["_id"])
-    return result
+    return normalize_card_doc(result)
 
 
 async def delete_card(deck_id: str, card_id: str, user_id: str) -> dict:
@@ -82,6 +106,7 @@ async def delete_card(deck_id: str, card_id: str, user_id: str) -> dict:
         raise HTTPException(status_code=404, detail="Card not found")
 
     await db.review_states.delete_many({"card_id": card_id})
+    await db.review_logs.delete_many({"card_id": card_id})
     await db.cards.delete_one({"_id": oid})
 
     return {"message": "Card deleted successfully"}

@@ -1,3 +1,5 @@
+import { API_PATHS } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import type {
   DeckStat,
@@ -15,10 +17,10 @@ export type StatsPageData = {
 
 export async function fetchStatsPage(): Promise<StatsPageData> {
   const [streak, decks, history, summary] = await Promise.all([
-    apiFetch<StreakStats>("/stats/streak"),
-    apiFetch<DeckStat[]>("/stats/decks"),
-    apiFetch<ReviewHistoryPoint[]>("/stats/history"),
-    apiFetch<StatsSummary>("/stats/summary"),
+    apiFetch<StreakStats>(API_PATHS.stats.streak),
+    apiFetch<DeckStat[]>(API_PATHS.stats.decks),
+    apiFetch<ReviewHistoryPoint[]>(API_PATHS.stats.history),
+    apiFetch<StatsSummary>(API_PATHS.stats.summary),
   ]);
 
   return { streak, decks, history, summary };

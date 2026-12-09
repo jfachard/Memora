@@ -1,10 +1,9 @@
+import type { AuthTokens } from "@memora/shared";
+
+export type { AuthTokens };
+
 const ACCESS_TOKEN_KEY = "memora_access_token";
 const REFRESH_TOKEN_KEY = "memora_refresh_token";
-
-export type AuthTokens = {
-  access_token: string;
-  refresh_token: string;
-};
 
 export function getAccessToken(): string | null {
   if (typeof window === "undefined") return null;

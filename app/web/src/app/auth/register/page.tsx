@@ -9,8 +9,10 @@ import { UserPlus } from "lucide-react";
 import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { FormField } from "@/components/auth/form-field";
+import { API_PATHS, type AuthTokens } from "@memora/shared";
+
 import { authRequest } from "@/lib/api";
-import { type AuthTokens, setTokens } from "@/lib/auth-storage";
+import { setTokens } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import { registerSchema, type RegisterInput } from "@/lib/validations/auth";
@@ -32,7 +34,7 @@ export default function RegisterPage() {
     setApiError(null);
 
     try {
-      const tokens = await authRequest<AuthTokens>("/auth/register", data);
+      const tokens = await authRequest<AuthTokens>(API_PATHS.auth.register, data);
       setTokens(tokens);
       router.replace(ROUTES.dashboard);
     } catch (error) {

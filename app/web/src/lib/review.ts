@@ -1,3 +1,5 @@
+import { API_PATHS, PAGINATION, type Paginated } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import type { GradeResult, GradeValue, ReviewCard } from "@/lib/types";
@@ -18,12 +20,18 @@ export const GRADE_OPTIONS: {
 ];
 
 export async function fetchDueCards(deckId?: string | null) {
-  const query = deckId ? `?deck_id=${encodeURIComponent(deckId)}` : "";
-  return apiFetch<ReviewCard[]>(`/review/due${query}`);
+  const page = await apiFetch<Paginated<ReviewCard>>(
+    API_PATHS.review.due({
+      deckId,
+      limit: PAGINATION.dueMaxLimit,
+      offset: 0,
+    }),
+  );
+  return page.items;
 }
 
 export async function gradeCard(cardId: string, grade: GradeValue) {
-  return apiFetch<GradeResult>(`/review/${cardId}/grade`, {
+  return apiFetch<GradeResult>(API_PATHS.review.grade(cardId), {
     method: "POST",
     body: JSON.stringify({ grade }),
   });

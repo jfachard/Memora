@@ -10,6 +10,8 @@ import { FormField } from "@/components/auth/form-field";
 import { RequireAuth } from "@/components/auth/require-auth";
 import { AppHeader } from "@/components/layout/app-header";
 import { PageLoading } from "@/components/ui/memora-loader";
+import { API_PATHS } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import { clearTokens } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
@@ -47,7 +49,7 @@ function SettingsContent() {
     setLoading(true);
     setLoadError(null);
     try {
-      setProfile(await apiFetch<UserProfile>("/auth/me"));
+      setProfile(await apiFetch<UserProfile>(API_PATHS.auth.me));
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : t("errors.couldntLoad"));
     } finally {
@@ -63,7 +65,7 @@ function SettingsContent() {
     setPasswordSuccess(null);
     passwordForm.clearErrors("root");
     try {
-      await apiFetch("/auth/change-password", {
+      await apiFetch(API_PATHS.auth.changePassword, {
         method: "POST",
         body: JSON.stringify({
           current_password: data.current_password,
@@ -85,7 +87,7 @@ function SettingsContent() {
     if (!ok) return;
 
     try {
-      await apiFetch("/auth/delete-account", {
+      await apiFetch(API_PATHS.auth.deleteAccount, {
         method: "POST",
         body: JSON.stringify({ password: data.password }),
       });

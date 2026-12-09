@@ -116,9 +116,11 @@ def test_due_includes_new_cards_and_excludes_future():
             return await get_due_cards(USER_ID)
 
     due = asyncio.run(run())
-    assert len(due) == 1
-    assert due[0]["_id"] == CARD_ID
-    assert due[0]["review_state"] is None
+    assert due["total"] == 1
+    assert len(due["items"]) == 1
+    assert due["items"][0]["_id"] == CARD_ID
+    assert due["items"][0]["review_state"] is None
+    assert due["has_more"] is False
 
 
 def test_grade_first_review_creates_state_log_and_streak():

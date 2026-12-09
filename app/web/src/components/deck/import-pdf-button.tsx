@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import { FileUp, LoaderCircle } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
+import { API_PATHS } from "@memora/shared";
+
 import { apiFetch } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import { uploadPdf } from "@/lib/upload";
@@ -31,7 +33,7 @@ export function ImportPdfButton({
 
     try {
       const { url } = await uploadPdf(file);
-      const deck = await apiFetch<Deck>(`/decks/${deckId}`, {
+      const deck = await apiFetch<Deck>(API_PATHS.decks.byId(deckId), {
         method: "PATCH",
         body: JSON.stringify({ source_pdf_url: url }),
       });

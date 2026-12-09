@@ -1,11 +1,13 @@
 from fastapi import APIRouter, Depends, File, UploadFile
-from services import upload as upload_service
+
 from core.dependencies import get_current_user
+from schemas.common import UploadUrlSchema
+from services import upload as upload_service
 
 router = APIRouter(prefix="/upload", tags=["upload"])
 
 
-@router.post("/image")
+@router.post("/image", response_model=UploadUrlSchema)
 async def upload_image(
     file: UploadFile = File(...),
     current_user: dict = Depends(get_current_user),
@@ -13,7 +15,7 @@ async def upload_image(
     return await upload_service.upload_image(file, current_user["sub"])
 
 
-@router.post("/pdf")
+@router.post("/pdf", response_model=UploadUrlSchema)
 async def upload_pdf(
     file: UploadFile = File(...),
     current_user: dict = Depends(get_current_user),

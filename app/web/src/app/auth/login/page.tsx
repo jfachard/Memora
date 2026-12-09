@@ -9,8 +9,10 @@ import { LogIn } from "lucide-react";
 import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { FormField } from "@/components/auth/form-field";
+import { API_PATHS, type AuthTokens } from "@memora/shared";
+
 import { authRequest } from "@/lib/api";
-import { type AuthTokens, setTokens } from "@/lib/auth-storage";
+import { setTokens } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
@@ -32,7 +34,7 @@ export default function LoginPage() {
     setApiError(null);
 
     try {
-      const tokens = await authRequest<AuthTokens>("/auth/login", data);
+      const tokens = await authRequest<AuthTokens>(API_PATHS.auth.login, data);
       setTokens(tokens);
       router.replace(ROUTES.dashboard);
     } catch (error) {

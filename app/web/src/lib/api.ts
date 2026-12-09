@@ -1,3 +1,5 @@
+import { API_PATHS, type AuthTokens } from "@memora/shared";
+
 import { API_URL } from "./config";
 import {
   ApiError,
@@ -5,7 +7,6 @@ import {
   parseApiError,
 } from "./api-error";
 import {
-  type AuthTokens,
   clearTokens,
   getAccessToken,
   getRefreshToken,
@@ -23,7 +24,7 @@ async function refreshAccessToken(): Promise<boolean> {
   }
 
   try {
-    const res = await fetch(`${API_URL}/auth/refresh`, {
+    const res = await fetch(`${API_URL}${API_PATHS.auth.refresh}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refresh_token: refreshToken }),
