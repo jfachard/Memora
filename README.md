@@ -8,7 +8,7 @@ Monorepo:
 | --- | --- | --- |
 | `app/api` | FastAPI + MongoDB | Auth, decks, cards, SM-2 review, stats, uploads |
 | `app/web` | Next.js 16 | Product UI |
-| `app/mobile` | Expo 54 | Mobile client (scaffold) |
+| `app/mobile` | Expo 58 | Mobile client (Expo Router) |
 | `packages/shared` | TypeScript | Shared types, API paths, `createApiClient` |
 
 ## Prerequisites

@@ -13,5 +13,10 @@
   "license": "ISC",
   "devDependencies": {
     "turbo": "^2.10.3"
+  },
+  "overrides": {
+    "react-native": "0.88.2",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.0"
   }
 }
