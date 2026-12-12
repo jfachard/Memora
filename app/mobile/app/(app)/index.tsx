@@ -1,5 +1,7 @@
+import { API_PATHS } from "@memora/shared";
 import { Pressable, Text } from "react-native";
 import { ScreenStub } from "../../src/components/screen-stub";
+import { apiFetch } from "../../src/lib/api";
 import { useAuth } from "../../src/providers/auth-provider";
 
 export default function DashboardScreen() {
@@ -17,11 +19,18 @@ export default function DashboardScreen() {
     >
       <Pressable
         onPress={() => {
-          void clearTokens();
+          void (async () => {
+            try {
+              await apiFetch(API_PATHS.auth.logout, { method: "POST" });
+            } catch {
+              // still clear local session
+            }
+            await clearTokens();
+          })();
         }}
         className="mt-10 self-start rounded-btn bg-chrome px-4 py-3"
       >
-        <Text className="font-sans-medium text-sm text-ink">Sign out (clear token)</Text>
+        <Text className="font-sans-medium text-sm text-ink">Sign out</Text>
       </Pressable>
     </ScreenStub>
   );

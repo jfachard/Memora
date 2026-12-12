@@ -1,39 +1,115 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { API_PATHS, type AuthTokens } from "@memora/shared";
 import { Link } from "expo-router";
-import { Pressable, Text, View } from "react-native";
-import { ScreenStub } from "../../src/components/screen-stub";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
+import { ActivityIndicator, Pressable, Text } from "react-native";
+import { AuthScreen } from "../../src/components/auth/auth-screen";
+import { TextField } from "../../src/components/auth/text-field";
+import { authRequest } from "../../src/lib/api";
+import {
+  loginSchema,
+  type LoginInput,
+} from "../../src/lib/validations/auth";
 import { useAuth } from "../../src/providers/auth-provider";
 
 export default function LoginScreen() {
   const { setTokens } = useAuth();
+  const [apiError, setApiError] = useState<string | null>(null);
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginInput>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "" },
+  });
+
+  const onSubmit = handleSubmit(async (data) => {
+    setApiError(null);
+    try {
+      const tokens = await authRequest<AuthTokens>(API_PATHS.auth.login, data);
+      await setTokens(tokens);
+    } catch (error) {
+      setApiError(
+        error instanceof Error ? error.message : "Couldn't sign in",
+      );
+    }
+  });
 
   return (
-    <ScreenStub
-      title="Memora"
-      subtitle="Login stub — real form in #14"
-    >
-      <View className="mt-10 gap-4">
-        <Pressable
-          onPress={() => {
-            void setTokens({
-              access_token: "dev-access-token",
-              refresh_token: "dev-refresh-token",
-            });
-          }}
-          className="rounded-btn-lg bg-accent px-5 py-3.5"
-        >
-          <Text className="text-center font-sans-semibold text-base text-surface">
-            Simulate login
-          </Text>
-        </Pressable>
-
+    <AuthScreen
+      title="Sign in"
+      subtitle="Keep your streak going."
+      footer={
         <Link href="/auth/register" asChild>
-          <Pressable className="rounded-btn-lg bg-accent-soft px-5 py-3.5">
-            <Text className="text-center font-sans-medium text-base text-accent-ink">
-              Create account
+          <Pressable>
+            <Text className="font-sans text-base text-muted">
+              No account?{" "}
+              <Text className="font-sans-medium text-accent">Create one</Text>
             </Text>
           </Pressable>
         </Link>
-      </View>
-    </ScreenStub>
+      }
+    >
+      {apiError ? (
+        <Text className="rounded-btn bg-learning-bg px-3 py-2.5 font-sans text-sm text-danger">
+          {apiError}
+        </Text>
+      ) : null}
+
+      <Controller
+        control={control}
+        name="email"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <TextField
+            label="Email"
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            keyboardType="email-address"
+            textContentType="emailAddress"
+            autoComplete="email"
+            error={errors.email?.message}
+          />
+        )}
+      />
+
+      <Controller
+        control={control}
+        name="password"
+        render={({ field: { onChange, onBlur, value } }) => (
+          <TextField
+            label="Password"
+            value={value}
+            onChangeText={onChange}
+            onBlur={onBlur}
+            secureTextEntry
+            textContentType="password"
+            autoComplete="password"
+            error={errors.password?.message}
+          />
+        )}
+      />
+
+      <Pressable
+        onPress={() => {
+          void onSubmit();
+        }}
+        disabled={isSubmitting}
+        className={`mt-2 items-center rounded-btn-lg bg-accent px-5 py-3.5 ${
+          isSubmitting ? "opacity-70" : ""
+        }`}
+      >
+        {isSubmitting ? (
+          <ActivityIndicator color="#ffffff" />
+        ) : (
+          <Text className="font-sans-semibold text-base text-surface">
+            Sign in
+          </Text>
+        )}
+      </Pressable>
+    </AuthScreen>
   );
 }
