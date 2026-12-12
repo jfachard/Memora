@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { API_PATHS, type AuthTokens } from "@memora/shared";
 import { Link } from "expo-router";
+import { LogIn, UserPlus } from "lucide-react-native";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { ActivityIndicator, Pressable, Text } from "react-native";
@@ -13,6 +14,7 @@ import {
   type RegisterInput,
 } from "../../src/lib/validations/auth";
 import { useAuth } from "../../src/providers/auth-provider";
+import { colors } from "../../src/theme/tokens";
 
 export default function RegisterScreen() {
   const { setTokens } = useAuth();
@@ -48,7 +50,8 @@ export default function RegisterScreen() {
       subtitle="Username, email, password then you're in."
       footer={
         <Link href="/auth/login" asChild>
-          <Pressable>
+          <Pressable className="flex-row items-center gap-1.5">
+            <LogIn size={16} strokeWidth={1.75} color={colors.accent} />
             <Text className="font-sans text-base text-muted">
               Already have an account?{" "}
               <Text className="font-sans-medium text-accent">Sign in</Text>
@@ -119,16 +122,19 @@ export default function RegisterScreen() {
           void onSubmit();
         }}
         disabled={isSubmitting}
-        className={`mt-2 items-center rounded-btn-lg bg-accent px-5 py-3.5 ${
+        className={`mt-2 flex-row items-center justify-center gap-2 rounded-btn-lg bg-accent px-5 py-3.5 ${
           isSubmitting ? "opacity-70" : ""
         }`}
       >
         {isSubmitting ? (
           <ActivityIndicator color="#ffffff" />
         ) : (
-          <Text className="font-sans-semibold text-base text-surface">
-            Create account
-          </Text>
+          <>
+            <UserPlus size={16} strokeWidth={1.75} color={colors.surface} />
+            <Text className="font-sans-semibold text-base text-surface">
+              Create account
+            </Text>
+          </>
         )}
       </Pressable>
     </AuthScreen>

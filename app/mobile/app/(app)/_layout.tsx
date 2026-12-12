@@ -15,6 +15,10 @@ export default function AppLayout() {
         headerShown: false,
         contentStyle: { backgroundColor: colors.paper },
       }}
-    />
+    >
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="decks/[id]" />
+      <Stack.Screen name="review/[deckId]" />
+    </Stack>
   );
 }

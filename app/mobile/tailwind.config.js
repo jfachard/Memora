@@ -31,6 +31,7 @@ module.exports = {
         "btn-lg": "11px",
         card: "14px",
         sheet: "18px",
+        pill: "9999px",
       },
     },
   },

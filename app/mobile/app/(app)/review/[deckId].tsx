@@ -1,4 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
+import { ArrowLeft, Layers, Sparkles } from "lucide-react-native";
 import { ScreenStub } from "../../../src/components/screen-stub";
 
 export default function ReviewScreen() {
@@ -8,9 +9,10 @@ export default function ReviewScreen() {
     <ScreenStub
       title="Review"
       subtitle={`Stub session for deck “${deckId}” — #16`}
+      icon={Sparkles}
       links={[
-        { href: "/", label: "← Dashboard" },
-        { href: `/decks/${deckId}`, label: "Back to deck →" },
+        { href: "/", label: "Dashboard", icon: ArrowLeft },
+        { href: `/decks/${deckId}`, label: "Back to deck", icon: Layers },
       ]}
     />
   );

@@ -12,6 +12,10 @@ export const colors = {
   chrome: "#efede8",
   learningBg: "#f2ecd6",
   newBg: "#f1efe9",
+  heat: ["#e9e5dc", "#cbe0d4", "#9dc4b0", "#6fa589", "#4f7a66"] as const,
+  mastery: "#4f7a66",
+  learning: "#c4a35a",
+  newSeg: "#d8d3c7",
 } as const;
 
 export const radii = {
