@@ -1,6 +1,7 @@
 {
   "name": "memora",
   "private": true,
+  "packageManager": "npm@11.21.3",
   "workspaces": [
     "app/*",
     "packages/*"

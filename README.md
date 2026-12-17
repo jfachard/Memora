@@ -77,14 +77,12 @@ By default the web app calls `/backend/*`, rewritten by Next to `API_ORIGIN` (de
 
 ### Mobile
 
-Expo scaffold only — depends on `@memora/shared` but has no feature UI yet.
-
 ```bash
 cd app/mobile
 npm start
 ```
 
-Point the future API client at your machine IP / tunnel; CORS already allows `localhost:8081`.
+Set `EXPO_PUBLIC_API_URL` to your machine LAN IP / tunnel / prod API. CORS must allow the Expo origin.
 
 ### Shared package
 
@@ -96,6 +94,58 @@ Point the future API client at your machine IP / tunnel; CORS already allows `lo
 - `createApiClient({ baseUrl, tokenStore })` for web & mobile
 
 Web already consumes it (`transpilePackages: ["@memora/shared"]`).
+
+## Production
+
+Live (Milestone 4):
+
+| Service | URL |
+| --- | --- |
+| API | https://api-production-15760c45.up.railway.app |
+| Web | https://memora-web-beryl.vercel.app |
+
+### API — Railway
+
+Artifacts live in [`app/api`](app/api): `Dockerfile`, `railway.toml`.
+
+1. MongoDB: Railway plugin (`MongoDB` service + `MONGODB_URL=${{MongoDB.MONGO_URL}}`) or Atlas (`0.0.0.0/0` / Railway IPs).
+2. New Railway project → service from this repo, **root directory** `app/api` (Dockerfile builder).
+3. Set env vars (see `app/api/.env.example`):
+
+| Variable | Notes |
+| --- | --- |
+| `MONGODB_URL` / `MONGODB_DB` | Atlas connection string + db name |
+| `JWT_SECRET` | Strong unique secret |
+| `CORS_ORIGINS` | Vercel prod (+ preview) + localhost + Expo origins |
+| `APP_PUBLIC_URL` | Public web URL (password-reset links) |
+| `CLOUDINARY_URL` / `SUPABASE_*` | Optional uploads |
+| `AUTH_EXPOSE_RESET_TOKEN` | `false` in prod |
+
+4. Health: `GET https://<railway-domain>/` → `200` with JSON message. Docs: `/docs`.
+
+Local image smoke:
+
+```bash
+cd app/api
+docker build -t memora-api .
+docker run --rm -p 8000:8000 --env-file .env -e PORT=8000 memora-api
+```
+
+### Web — Vercel
+
+[`app/web/vercel.json`](app/web/vercel.json) installs from the monorepo root and builds with turbo (`--filter=web`).
+
+1. Import the GitHub repo in Vercel.
+2. **Root Directory**: `app/web`.
+3. Env:
+
+| Variable | Value |
+| --- | --- |
+| `API_ORIGIN` | Railway public API URL (no trailing slash) |
+| `NEXT_PUBLIC_API_URL` | `/backend` |
+| `NEXT_PUBLIC_SITE_URL` | Vercel production URL |
+
+Browser traffic stays same-origin via `/backend` → rewrite to `API_ORIGIN`. After the first Vercel URL is known, update Railway `CORS_ORIGINS` + `APP_PUBLIC_URL`.
 
 ## Scripts
 
@@ -123,8 +173,8 @@ Roadmap / nice-to-haves live in GitHub issues labeled [`v2`](https://github.com/
 ```
 Memora/
 ├── app/
-│   ├── api/          # FastAPI
-│   ├── web/          # Next.js
+│   ├── api/          # FastAPI (+ Dockerfile / railway.toml)
+│   ├── web/          # Next.js (+ vercel.json)
 │   └── mobile/       # Expo
 ├── packages/
 │   └── shared/       # @memora/shared
@@ -132,6 +182,7 @@ Memora/
 ├── package.json      # npm workspaces + turbo
 └── turbo.json
 ```
+
 
 ## License
 
