@@ -109,7 +109,7 @@ Live (Milestone 4):
 Artifacts live in [`app/api`](app/api): `Dockerfile`, `railway.toml`.
 
 1. MongoDB: Railway plugin (`MongoDB` service + `MONGODB_URL=${{MongoDB.MONGO_URL}}`) or Atlas (`0.0.0.0/0` / Railway IPs).
-2. New Railway project → service from this repo, **root directory** `app/api` (Dockerfile builder).
+2. New Railway project → service from this repo. For Git deploys set **Root Directory** `app/api` and **Dockerfile** `Dockerfile` (or the service will try Railpack on the monorepo root and fail).
 3. Set env vars (see `app/api/.env.example`):
 
 | Variable | Notes |

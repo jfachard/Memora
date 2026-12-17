@@ -16,7 +16,7 @@ export function MemoraLogo({ href = "/" }: MemoraLogoProps) {
         className="memora-logo-icon"
         priority
       />
-      Memora
+      <span className="memora-logo-text">Memora</span>
     </Link>
   );
 }

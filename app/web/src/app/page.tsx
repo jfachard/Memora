@@ -28,16 +28,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        <div className="memora-container">
-          <HomePillars />
-          <HomeScience />
+        <div className="memora-home-body">
+          <div className="memora-container">
+            <HomePillars />
+            <HomeScience />
 
-          <p className="memora-text-muted memora-home-footer">
-            {t("home.alreadyMember")}{" "}
-            <Link href={ROUTES.login} className="memora-text-accent-ink">
-              {t("home.signIn")}
-            </Link>
-          </p>
+            <p className="memora-text-muted memora-home-footer">
+              {t("home.alreadyMember")}{" "}
+              <Link href={ROUTES.login} className="memora-text-accent-ink">
+                {t("home.signIn")}
+              </Link>
+            </p>
+          </div>
         </div>
       </main>
     </div>
