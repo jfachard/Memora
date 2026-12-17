@@ -301,6 +301,23 @@
     "offlineCopy": "Memora needs a connection for reviews and sync. Reconnect, then try again.",
     "offlineRetry": "Back home"
   },
+  "guide": {
+    "kicker": "Guide",
+    "title": "How to use Memora",
+    "lead": "A short loop: make decks, add cards, review when due, keep the streak.",
+    "stepDeckTitle": "Create a deck",
+    "stepDeckBody": "From the dashboard, tap Create a deck. Pick a title and categories — that's your study pile.",
+    "stepCardsTitle": "Add cards",
+    "stepCardsBody": "Open the deck and add front / back cards. You can use rich text, math, and images when it helps.",
+    "stepReviewTitle": "Start a review",
+    "stepReviewBody": "When cards are due, Start review opens a session. Flip the card, then grade how well you recalled it.",
+    "stepGradesTitle": "Grade honestly",
+    "stepGradesBody": "Again / Hard / Good / Easy. Harder grades come back sooner; easier ones wait longer (SM-2 spacing).",
+    "stepStatsTitle": "Check Stats",
+    "stepStatsBody": "Streak, mastery mix, and your review heatmap live under Stats — useful when the routine feels invisible.",
+    "stepStreakTitle": "Protect the streak",
+    "stepStreakBody": "Review at least once on your local day (timezone in Settings). Miss a day and the streak resets."
+  },
   "common": {
     "loading": "Loading…",
     "retry": "Retry",
@@ -309,6 +326,7 @@
     "appNav": "App",
     "dashboard": "Dashboard",
     "stats": "Stats",
+    "guide": "Guide",
     "settings": "Settings",
     "home": "Home",
     "day": "day",

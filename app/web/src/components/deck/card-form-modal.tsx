@@ -80,13 +80,12 @@ export function CardFormModal({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, card, onClose, reset, clearErrors]);
+  }, [open, card, reset, clearErrors, onClose]);
 
   if (!open) return null;
 
   const onSubmit = handleSubmit(async (values) => {
     clearErrors("root");
-
     try {
       const payload = toCardPayload(values);
       const saved = isEdit && card
@@ -111,7 +110,7 @@ export function CardFormModal({
   return (
     <div className="memora-modal-backdrop" onClick={onClose} role="presentation">
       <div
-        className="memora-modal memora-modal-wide"
+        className="memora-modal memora-modal-wide memora-modal-sheet"
         role="dialog"
         aria-modal="true"
         aria-labelledby="card-form-title"
@@ -136,77 +135,79 @@ export function CardFormModal({
           </button>
         </div>
 
-        <form className="memora-card-form" onSubmit={onSubmit} noValidate>
-          {errors.root?.message ? (
-            <AuthErrorBanner message={errors.root.message} />
-          ) : null}
+        <form className="memora-card-form memora-modal-body" onSubmit={onSubmit} noValidate>
+          <div className="memora-modal-scroll">
+            {errors.root?.message ? (
+              <AuthErrorBanner message={errors.root.message} />
+            ) : null}
 
-          <div className="memora-card-form-grid">
-            <div className="memora-card-form-col">
-              <FormField
-                id="front_text"
-                label={t("card.front")}
-                error={errors.front_text?.message}
-              >
-                <Controller
-                  name="front_text"
-                  control={control}
-                  render={({ field }) => (
-                    <CardRichEditor
-                      id="front_text"
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder={t("card.frontPlaceholder")}
-                      invalid={Boolean(errors.front_text)}
-                    />
-                  )}
+            <div className="memora-card-form-grid">
+              <div className="memora-card-form-col">
+                <FormField
+                  id="front_text"
+                  label={t("card.front")}
+                  error={errors.front_text?.message}
+                >
+                  <Controller
+                    name="front_text"
+                    control={control}
+                    render={({ field }) => (
+                      <CardRichEditor
+                        id="front_text"
+                        value={field.value}
+                        onChange={field.onChange}
+                        placeholder={t("card.frontPlaceholder")}
+                        invalid={Boolean(errors.front_text)}
+                      />
+                    )}
+                  />
+                </FormField>
+
+                <ImageUploadField
+                  label={t("card.frontImage")}
+                  value={frontImage}
+                  onChange={(url) => setValue("front_image_url", url, { shouldDirty: true })}
+                  onClear={() => setValue("front_image_url", "", { shouldDirty: true })}
                 />
-              </FormField>
 
-              <ImageUploadField
-                label={t("card.frontImage")}
-                value={frontImage}
-                onChange={(url) => setValue("front_image_url", url, { shouldDirty: true })}
-                onClear={() => setValue("front_image_url", "", { shouldDirty: true })}
-              />
-
-              <div className="memora-field">
-                <span className="memora-label">{t("card.frontPreview")}</span>
-                <CardContentPreview text={frontText ?? ""} imageUrl={frontImage} />
+                <div className="memora-field">
+                  <span className="memora-label">{t("card.frontPreview")}</span>
+                  <CardContentPreview text={frontText ?? ""} imageUrl={frontImage} />
+                </div>
               </div>
-            </div>
 
-            <div className="memora-card-form-col">
-              <FormField
-                id="back_text"
-                label={t("card.back")}
-                error={errors.back_text?.message}
-              >
-                <Controller
-                  name="back_text"
-                  control={control}
-                  render={({ field }) => (
-                    <CardRichEditor
-                      id="back_text"
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder={t("card.backPlaceholder")}
-                      invalid={Boolean(errors.back_text)}
-                    />
-                  )}
+              <div className="memora-card-form-col">
+                <FormField
+                  id="back_text"
+                  label={t("card.back")}
+                  error={errors.back_text?.message}
+                >
+                  <Controller
+                    name="back_text"
+                    control={control}
+                    render={({ field }) => (
+                      <CardRichEditor
+                        id="back_text"
+                        value={field.value}
+                        onChange={field.onChange}
+                        placeholder={t("card.backPlaceholder")}
+                        invalid={Boolean(errors.back_text)}
+                      />
+                    )}
+                  />
+                </FormField>
+
+                <ImageUploadField
+                  label={t("card.backImage")}
+                  value={backImage}
+                  onChange={(url) => setValue("back_image_url", url, { shouldDirty: true })}
+                  onClear={() => setValue("back_image_url", "", { shouldDirty: true })}
                 />
-              </FormField>
 
-              <ImageUploadField
-                label={t("card.backImage")}
-                value={backImage}
-                onChange={(url) => setValue("back_image_url", url, { shouldDirty: true })}
-                onClear={() => setValue("back_image_url", "", { shouldDirty: true })}
-              />
-
-              <div className="memora-field">
-                <span className="memora-label">{t("card.backPreview")}</span>
-                <CardContentPreview text={backText ?? ""} imageUrl={backImage} />
+                <div className="memora-field">
+                  <span className="memora-label">{t("card.backPreview")}</span>
+                  <CardContentPreview text={backText ?? ""} imageUrl={backImage} />
+                </div>
               </div>
             </div>
           </div>

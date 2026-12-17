@@ -6,6 +6,7 @@ export const ROUTES = {
   resetPassword: "/auth/reset-password",
   dashboard: "/dashboard",
   stats: "/stats",
+  guide: "/guide",
   settings: "/settings",
   review: "/review",
   deck: (deckId: string) => `/decks/${deckId}`,
