@@ -101,11 +101,21 @@ export const rootMetadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: "/brand/memora-icon.jpg", type: "image/jpeg", sizes: "any" },
+      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icons/icon-512.png", type: "image/png", sizes: "512x512" },
     ],
-    shortcut: ["/brand/memora-icon.jpg"],
-    apple: [{ url: "/brand/memora-icon.jpg", sizes: "180x180" }],
+    shortcut: ["/icons/icon-192.png"],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: SITE_NAME,
+  },
+  formatDetection: {
+    telephone: false,
+  },
+  manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     locale: siteConfig.locale,

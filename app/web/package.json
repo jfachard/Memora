@@ -9,8 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@memora/shared": "*",
     "@hookform/resolvers": "^5.9.1",
+    "@memora/shared": "*",
     "@tiptap/extension-placeholder": "^3.35.1",
     "@tiptap/pm": "^3.35.1",
     "@tiptap/react": "^3.35.1",
@@ -27,13 +27,16 @@
     "react-markdown": "^10.1.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
+    "serwist": "^9.6.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@serwist/turbopack": "^9.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
     "tailwindcss": "^4",

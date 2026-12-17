@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { MemoraSerwistProvider } from "@/components/pwa/serwist-provider";
 import { rootMetadata } from "@/lib/seo";
 import "./globals.css";
 
@@ -43,7 +44,7 @@ export default function RootLayout({
         className="memora-body min-h-full flex flex-col"
         suppressHydrationWarning
       >
-        {children}
+        <MemoraSerwistProvider>{children}</MemoraSerwistProvider>
       </body>
     </html>
   );

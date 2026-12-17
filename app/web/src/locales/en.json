@@ -295,6 +295,12 @@
     "newCount": "{count} new",
     "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
   },
+  "pwa": {
+    "offlineKicker": "Offline",
+    "offlineTitle": "You're offline.",
+    "offlineCopy": "Memora needs a connection for reviews and sync. Reconnect, then try again.",
+    "offlineRetry": "Back home"
+  },
   "common": {
     "loading": "Loading…",
     "retry": "Retry",
