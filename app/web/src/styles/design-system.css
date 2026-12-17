@@ -1807,6 +1807,8 @@
   gap: 6px;
 }
 
+/* ——— Mobile floating tab bar (≤720px) ——— */
+
 .memora-tab-bar {
   position: fixed;
   left: 0;

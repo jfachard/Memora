@@ -18,19 +18,22 @@ export type ForgotPasswordResponse = {
   reset_token?: string | null;
 };
 
-export type DeckCategory =
-  | "mathematics"
-  | "history"
-  | "geography"
-  | "science"
-  | "languages"
-  | "literature"
-  | "philosophy"
-  | "law"
-  | "economics"
-  | "computer_science"
-  | "medicine"
-  | "other";
+export const DECK_CATEGORIES = [
+  "mathematics",
+  "history",
+  "geography",
+  "science",
+  "languages",
+  "literature",
+  "philosophy",
+  "law",
+  "economics",
+  "computer_science",
+  "medicine",
+  "other",
+] as const;
+
+export type DeckCategory = (typeof DECK_CATEGORIES)[number];
 
 export type Deck = {
   _id: string;

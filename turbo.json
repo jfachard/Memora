@@ -18,6 +18,9 @@
         "VERCEL_URL",
         "VERCEL_PROJECT_PRODUCTION_URL"
       ]
+    },
+    "test": {
+      "cache": false
     }
   }
 }

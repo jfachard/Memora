@@ -1,20 +1,8 @@
 import { z } from "zod";
+import { DECK_CATEGORIES } from "@memora/shared";
 import { messages, t } from "@/lib/i18n";
 
-export const DECK_CATEGORIES = [
-  "mathematics",
-  "history",
-  "geography",
-  "science",
-  "languages",
-  "literature",
-  "philosophy",
-  "law",
-  "economics",
-  "computer_science",
-  "medicine",
-  "other",
-] as const;
+export { DECK_CATEGORIES };
 
 export const DECK_CATEGORY_LABELS: Record<(typeof DECK_CATEGORIES)[number], string> =
   messages.categories;
@@ -32,13 +20,18 @@ export const createDeckSchema = z.object({
   tags: z
     .string()
     .optional()
-    .transform((value) =>
-      (value ?? "")
-        .split(",")
-        .map((tag) => tag.trim().toLowerCase())
-        .filter(Boolean)
-        .slice(0, 10),
-    ),
+    .transform((value) => {
+      const seen = new Set<string>();
+      const tags: string[] = [];
+      for (const raw of (value ?? "").split(",")) {
+        const tag = raw.trim().toLowerCase();
+        if (!tag || seen.has(tag)) continue;
+        seen.add(tag);
+        tags.push(tag);
+        if (tags.length >= 10) break;
+      }
+      return tags;
+    }),
 });
 
 export type CreateDeckInput = z.input<typeof createDeckSchema>;

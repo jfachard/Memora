@@ -13,10 +13,10 @@ import { PageLoading } from "@/components/ui/memora-loader";
 import { API_PATHS, type AuthTokens } from "@memora/shared";
 
 import { apiFetch } from "@/lib/api";
-import { logoutSession } from "@/lib/auth";
 import { clearTokens, setTokens } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
+import { useSignOut } from "@/lib/use-sign-out";
 import type { UserProfile } from "@/lib/types";
 import {
   changePasswordSchema,
@@ -27,6 +27,7 @@ import {
 
 function SettingsContent() {
   const router = useRouter();
+  const signOut = useSignOut();
   const [loading, setLoading] = useState(true);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -82,11 +83,6 @@ function SettingsContent() {
       });
     }
   });
-
-  const onSignOut = async () => {
-    await logoutSession();
-    router.replace(ROUTES.login);
-  };
 
   const onDeleteAccount = deleteForm.handleSubmit(async (data) => {
     deleteForm.clearErrors("root");
@@ -172,7 +168,7 @@ function SettingsContent() {
                 <button
                   type="button"
                   className="memora-btn memora-btn-secondary"
-                  onClick={() => void onSignOut()}
+                  onClick={() => void signOut()}
                 >
                   <LogOut size={16} strokeWidth={1.75} aria-hidden />
                   {t("auth.signOut")}

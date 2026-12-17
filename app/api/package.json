@@ -1,0 +1,7 @@
+{
+  "name": "api",
+  "private": true,
+  "scripts": {
+    "test": "if [ -x .venv/bin/pytest ]; then .venv/bin/pytest -q; else pytest -q; fi"
+  }
+}
