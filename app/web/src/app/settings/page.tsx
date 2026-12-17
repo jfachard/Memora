@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { KeyRound, Trash2 } from "lucide-react";
+import { KeyRound, LogOut, Trash2 } from "lucide-react";
 import { AuthErrorBanner } from "@/components/auth/auth-error-banner";
 import { FormField } from "@/components/auth/form-field";
 import { RequireAuth } from "@/components/auth/require-auth";
@@ -13,6 +13,7 @@ import { PageLoading } from "@/components/ui/memora-loader";
 import { API_PATHS, type AuthTokens } from "@memora/shared";
 
 import { apiFetch } from "@/lib/api";
+import { logoutSession } from "@/lib/auth";
 import { clearTokens, setTokens } from "@/lib/auth-storage";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
@@ -81,6 +82,11 @@ function SettingsContent() {
       });
     }
   });
+
+  const onSignOut = async () => {
+    await logoutSession();
+    router.replace(ROUTES.login);
+  };
 
   const onDeleteAccount = deleteForm.handleSubmit(async (data) => {
     deleteForm.clearErrors("root");
@@ -158,6 +164,19 @@ function SettingsContent() {
                     <dd>{profile.timezone}</dd>
                   </div>
                 </dl>
+              </section>
+
+              <section className="memora-surface memora-settings-panel">
+                <h2 className="memora-section-title">{t("auth.sessionSection")}</h2>
+                <p className="memora-text-muted">{t("auth.sessionSectionHint")}</p>
+                <button
+                  type="button"
+                  className="memora-btn memora-btn-secondary"
+                  onClick={() => void onSignOut()}
+                >
+                  <LogOut size={16} strokeWidth={1.75} aria-hidden />
+                  {t("auth.signOut")}
+                </button>
               </section>
 
               <section className="memora-surface memora-settings-panel">

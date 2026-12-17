@@ -85,6 +85,8 @@
     "settingsTitle": "Account",
     "settingsSubtitle": "Profile, password, and account deletion.",
     "profileSection": "Profile",
+    "sessionSection": "Session",
+    "sessionSectionHint": "Sign out on this device. Your decks stay on the account.",
     "passwordSection": "Change password",
     "dangerSection": "Danger zone",
     "currentPassword": "Current password",

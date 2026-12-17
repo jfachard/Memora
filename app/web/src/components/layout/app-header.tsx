@@ -14,9 +14,29 @@ import { logoutSession } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 import { ROUTES } from "@/lib/routes";
 
+type NavKey = "dashboard" | "stats" | "guide" | "settings";
+
 type AppHeaderProps = {
-  active?: "dashboard" | "stats" | "guide" | "settings";
+  active?: NavKey;
 };
+
+const PRIMARY: { key: NavKey; href: string; labelKey: "dashboard" | "stats" | "guide" }[] = [
+  { key: "dashboard", href: ROUTES.dashboard, labelKey: "dashboard" },
+  { key: "stats", href: ROUTES.stats, labelKey: "stats" },
+  { key: "guide", href: ROUTES.guide, labelKey: "guide" },
+];
+
+const TABS: {
+  key: NavKey;
+  href: string;
+  labelKey: "dashboard" | "stats" | "guide" | "settings";
+  Icon: typeof LayoutDashboard;
+}[] = [
+  { key: "dashboard", href: ROUTES.dashboard, labelKey: "dashboard", Icon: LayoutDashboard },
+  { key: "stats", href: ROUTES.stats, labelKey: "stats", Icon: ChartColumn },
+  { key: "guide", href: ROUTES.guide, labelKey: "guide", Icon: CircleHelp },
+  { key: "settings", href: ROUTES.settings, labelKey: "settings", Icon: Settings },
+];
 
 export function AppHeader({ active }: AppHeaderProps) {
   const router = useRouter();
@@ -27,55 +47,63 @@ export function AppHeader({ active }: AppHeaderProps) {
   };
 
   return (
-    <header className="memora-app-bar">
-      <MemoraLogo href={ROUTES.dashboard} />
-      <nav className="memora-app-nav" aria-label={t("common.appNav")}>
-        <Link
-          href={ROUTES.dashboard}
-          className={`memora-nav-link${active === "dashboard" ? " memora-nav-link-active" : ""}`}
-          aria-label={t("common.dashboard")}
-          aria-current={active === "dashboard" ? "page" : undefined}
-        >
-          <LayoutDashboard size={16} strokeWidth={1.75} aria-hidden />
-          <span className="memora-nav-label">{t("common.dashboard")}</span>
-        </Link>
-        <Link
-          href={ROUTES.stats}
-          className={`memora-nav-link${active === "stats" ? " memora-nav-link-active" : ""}`}
-          aria-label={t("common.stats")}
-          aria-current={active === "stats" ? "page" : undefined}
-        >
-          <ChartColumn size={16} strokeWidth={1.75} aria-hidden />
-          <span className="memora-nav-label">{t("common.stats")}</span>
-        </Link>
-        <Link
-          href={ROUTES.guide}
-          className={`memora-btn memora-btn-secondary${active === "guide" ? " memora-nav-link-active" : ""}`}
-          aria-label={t("common.guide")}
-          aria-current={active === "guide" ? "page" : undefined}
-        >
-          <CircleHelp size={16} strokeWidth={1.75} aria-hidden />
-          <span className="memora-btn-label">{t("common.guide")}</span>
-        </Link>
-        <Link
-          href={ROUTES.settings}
-          className={`memora-btn memora-btn-secondary${active === "settings" ? " memora-nav-link-active" : ""}`}
-          aria-label={t("common.settings")}
-          aria-current={active === "settings" ? "page" : undefined}
-        >
-          <Settings size={16} strokeWidth={1.75} aria-hidden />
-          <span className="memora-btn-label">{t("common.settings")}</span>
-        </Link>
-        <button
-          type="button"
-          className="memora-btn memora-btn-secondary"
-          onClick={() => void logout()}
-          aria-label={t("auth.signOut")}
-        >
-          <LogOut size={16} strokeWidth={1.75} aria-hidden />
-          <span className="memora-btn-label">{t("auth.signOut")}</span>
-        </button>
+    <>
+      <header className="memora-app-bar">
+        <MemoraLogo href={ROUTES.dashboard} />
+        <nav className="memora-app-nav" aria-label={t("common.appNav")}>
+          <div className="memora-app-nav-primary">
+            {PRIMARY.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={`memora-nav-link${active === item.key ? " memora-nav-link-active" : ""}`}
+                aria-current={active === item.key ? "page" : undefined}
+              >
+                {t(`common.${item.labelKey}`)}
+              </Link>
+            ))}
+          </div>
+          <div className="memora-app-nav-utils">
+            <Link
+              href={ROUTES.settings}
+              className={`memora-nav-link memora-nav-link-quiet${active === "settings" ? " memora-nav-link-active" : ""}`}
+              aria-current={active === "settings" ? "page" : undefined}
+            >
+              <Settings size={16} strokeWidth={1.75} aria-hidden />
+              <span>{t("common.settings")}</span>
+            </Link>
+            <button
+              type="button"
+              className="memora-nav-link memora-nav-link-quiet"
+              onClick={() => void logout()}
+            >
+              <LogOut size={16} strokeWidth={1.75} aria-hidden />
+              <span>{t("auth.signOut")}</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <nav className="memora-tab-bar" aria-label={t("common.appNav")}>
+        <div className="memora-tab-bar-inner">
+          {TABS.map(({ key, href, labelKey, Icon }) => {
+            const isActive = active === key;
+            return (
+              <Link
+                key={key}
+                href={href}
+                className={`memora-tab-item${isActive ? " memora-tab-item-active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                <span className="memora-tab-icon" aria-hidden>
+                  <Icon size={20} strokeWidth={isActive ? 2.15 : 1.7} />
+                </span>
+                <span className="memora-tab-label">{t(`common.${labelKey}`)}</span>
+              </Link>
+            );
+          })}
+        </div>
       </nav>
-    </header>
+    </>
   );
 }
