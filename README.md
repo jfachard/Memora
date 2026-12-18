@@ -1,15 +1,60 @@
-# Memora
+<p align="center">
+  <img src="docs/brand/memora-icon.jpg" alt="Memora icon" width="112" height="112" />
+</p>
 
-Spaced-repetition flashcards without the noise — decks, daily reviews, rich cards (math / images), and a streak that sticks.
+<h1 align="center">Memora</h1>
 
-Monorepo:
+<p align="center">
+  <strong>Remember more. Review less.</strong><br />
+  Spaced-repetition flashcards without the noise.
+</p>
+
+<p align="center">
+  <a href="https://memora-web-beryl.vercel.app">Live app</a>
+  ·
+  <a href="https://api-production-15760c45.up.railway.app/docs">API docs</a>
+  ·
+  <a href="https://github.com/jfachard/Memora/actions/workflows/test.yml">CI</a>
+</p>
+
+---
+
+Memora is a calm flashcard app built around **SM-2 spaced repetition**: you build decks, review what’s due, grade yourself honestly, and the schedule adapts. No gamification spam, no cluttered chrome — just cards, a streak that respects your timezone, and stats when you want them.
+
+**What you get today**
+
+- Decks & cards with rich text, KaTeX math, and images
+- Daily review sessions (Again / Hard / Good / Easy)
+- Dashboard with due counts + focus deck
+- Streak & heatmap stats
+- Web (PWA) + Expo mobile, one FastAPI backend
+
+| | |
+| --- | --- |
+| **Web** | [memora-web-beryl.vercel.app](https://memora-web-beryl.vercel.app) |
+| **API** | [api-production-15760c45.up.railway.app](https://api-production-15760c45.up.railway.app) |
+
+## Monorepo
 
 | Path | Stack | Role |
 | --- | --- | --- |
 | `app/api` | FastAPI + MongoDB | Auth, decks, cards, SM-2 review, stats, uploads |
-| `app/web` | Next.js 16 | Product UI |
+| `app/web` | Next.js 16 | Product UI (+ PWA) |
 | `app/mobile` | Expo 58 | Mobile client (Expo Router) |
 | `packages/shared` | TypeScript | Shared types, API paths, `createApiClient` |
+
+```
+Memora/
+├── app/
+│   ├── api/          # FastAPI (+ Dockerfile / railway.toml)
+│   ├── web/          # Next.js (+ vercel.json)
+│   └── mobile/       # Expo
+├── packages/
+│   └── shared/       # @memora/shared
+├── docs/brand/       # Logo & icon for docs
+├── package.json      # npm workspaces + turbo
+└── turbo.json
+```
 
 ## Prerequisites
 
@@ -95,14 +140,16 @@ Set `EXPO_PUBLIC_API_URL` to your machine LAN IP / tunnel / prod API. CORS must 
 
 Web already consumes it (`transpilePackages: ["@memora/shared"]`).
 
+## Tests
+
+```bash
+# from repo root — shared + web (Vitest) + API (pytest)
+npm test
+```
+
+CI runs the same suites on every push/PR via [`.github/workflows/test.yml`](.github/workflows/test.yml).
+
 ## Production
-
-Live (Milestone 4):
-
-| Service | URL |
-| --- | --- |
-| API | https://api-production-15760c45.up.railway.app |
-| Web | https://memora-web-beryl.vercel.app |
 
 ### API — Railway
 
@@ -153,9 +200,7 @@ Browser traffic stays same-origin via `/backend` → rewrite to `API_ORIGIN`. Af
 # root
 npm run dev      # turbo: workspace `dev` tasks
 npm run build    # turbo: workspace builds
-
-# API tests
-cd app/api && source .venv/bin/activate && pytest
+npm test         # turbo: shared + web + api tests
 ```
 
 ## Product surface (current)
@@ -167,22 +212,6 @@ cd app/api && source .venv/bin/activate && pytest
 - PDF attach (reference only — not card generation yet)
 
 Roadmap / nice-to-haves live in GitHub issues labeled [`v2`](https://github.com/jfachard/Memora/issues?q=is%3Aissue+is%3Aopen+label%3Av2).
-
-## Repo layout
-
-```
-Memora/
-├── app/
-│   ├── api/          # FastAPI (+ Dockerfile / railway.toml)
-│   ├── web/          # Next.js (+ vercel.json)
-│   └── mobile/       # Expo
-├── packages/
-│   └── shared/       # @memora/shared
-├── scripts/          # e.g. create-v2-issues.sh
-├── package.json      # npm workspaces + turbo
-└── turbo.json
-```
-
 
 ## License
 
